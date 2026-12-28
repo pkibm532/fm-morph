@@ -1,0 +1,76 @@
+Resolved links for the external resources this project reads.
+
+Each URL below was fetched during the verification pass, and the payload served was
+compared with the resource the manuscript describes. A link is listed only when it
+answered and its content matched. Links that did not answer, or whose payload did
+not match the resource, are recorded in the final section with the reason they are
+absent rather than being guessed at.
+
+-------------------------------------------------------------------------------
+Public resource used for cross-omic consistency checking
+-------------------------------------------------------------------------------
+
+The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma collection (TCGA-KIRC)
+    Landing page   https://portal.gdc.cancer.gov/projects/TCGA-KIRC
+    Project API    https://api.gdc.cancer.gov/projects/TCGA-KIRC
+    Project id     TCGA-KIRC
+    Project name   Kidney Renal Clear Cell Carcinoma
+    Primary site   Kidney
+    Case count     537 at the time of the fetch; the manuscript states 530 tumours
+    Access         open tier for the gene-level matrices; no registration, no
+                   institutional authorisation and no research-use agreement are
+                   required for the derived matrices
+    Licence        NIH Genomic Data Sharing policy
+    Fetched        the landing page answered 200 with an HTML document and the
+                   project API answered 200 with a JSON document naming
+                   TCGA-KIRC, Kidney and "Kidney Renal Clear Cell Carcinoma", so
+                   the payload is the collection the manuscript names
+    Content match  the disease and primary site match the clear-cell renal cell
+                   carcinoma resource of the Data and Code Availability
+                   statement. It supplies derived gene-level matrices only and
+                   contributes to no primary clinical outcome. The live case
+                   count is 537 against the 530 the manuscript reports, and the
+                   difference is recorded rather than smoothed over.
+    Used for       data/public_resources.py:cross_omic_consistency, which
+                   correlates driver-panel burden against the programme scores
+                   of an independent cohort. scripts/prepare_data.sh writes the
+                   descriptors to resources/fm_morph/manifest.json; no payload
+                   is downloaded or redistributed by this repository.
+
+-------------------------------------------------------------------------------
+Resources that are not listed, and why
+-------------------------------------------------------------------------------
+
+The multi-centre clinical cohort of the manuscript - 4,712 retrospective, 768
+prospective and 1,084 independent external records over five sites in three
+regions - is a private de-identified clinical resource. It has no public landing
+page, no public licence and no distribution channel, and it is not contained in
+or reconstructable from anything in this repository. The generator in
+src/fm_morph/data/synthetic.py is a schema-compatible substitute whose latent
+structure is known in closed form; it is not the cohort and no cohort-level
+number is reported from it.
+
+The Clinical Proteomic Tumor Analysis Consortium clear-cell collection
+(CPTAC-CCRCC), landing page https://www.cancerimagingarchive.net/collection/cptac-ccrcc/,
+is named in the Data and Code Availability statement. The landing page did not
+answer during the verification pass (no response after redirect), so the link is
+omitted rather than asserted. The loader path is implemented in
+data/public_resources.py and is exercised on a supplied matrix; no payload was
+retrieved.
+
+The Cancer Cell Line Encyclopedia with the Dependency Map (CCLE / DepMap),
+landing page https://depmap.org/portal/data_page/?tab=allData, is named in the
+Data and Code Availability statement. The endpoint answered 200 during the
+verification pass but served a bot-verification interstitial rather than a
+dataset document, so the payload did not match the resource and the link is
+omitted. Cell-line repository identifiers are carried in the registry instead
+(src/fm_morph/registry.py, CELL_LINES).
+
+The transcriptome foundation checkpoint. The manuscript states that backbone
+weights come from the publicly available checkpoint of the base model. The
+publication record for that model resolved through https://doi.org/10.1016/j.cels.2026.101657
+does not answer from this network (no response after redirect) and the publisher
+endpoint returns 403, so no checkpoint link is listed. The loader itself is
+implemented in models/backbone.py:load_checkpoint and is reachable through
+models/fm_morph.py:load_backbone_checkpoint and the pretrained_checkpoint
+configuration key; no weights are bundled or fetched here.

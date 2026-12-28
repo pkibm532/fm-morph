@@ -1,0 +1,18 @@
+# FM-MORPH architecture.
+# The tokenisation scheme, the gated-attention ordering and the reliability
+# proxies are the selected configurations of Sec. 4.6, Table S3 and Table S5.
+# Widths and layer counts are engineering defaults (the manuscript reports the
+# aggregate parameter count of Table 5, not the internal widths).
+fusion: gated_attention_before
+tokenisation: intrinsic_dimension_proportional
+core_modality: transcriptome
+reliability: both
+backbone: transcriptome_foundation
+hidden_dim: 128
+attention_heads: 4
+transformer_layers: 6
+transformer_ffn_dim: 512
+dropout: 0.1
+trainable_blocks: 4
+pretrained_checkpoint: ""
+ungated_modalities: []

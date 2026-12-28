@@ -1,0 +1,476 @@
+{
+  "overall": "PARTIALLY_VERIFIED",
+  "cohort": "the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "paper_section": "Sec. 4.4, Eq. (1)-(2)",
+      "statement": "the fused representation is built only from the observed modality set, with no imputation",
+      "code": "models/tokenizers.py:UnifiedTokeniser.forward, models/fm_morph.py:FMMorph.forward",
+      "witnesses": [
+        "execution-data-read",
+        "execution-forward",
+        "control-token-counts"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C2",
+      "paper_section": "Sec. 4.5, Algorithm 1 lines 7-9",
+      "statement": "reliability is the two-proxy logistic map of the reconstruction confidence and the cross-layer agreement, estimated without labels",
+      "code": "models/reliability.py:ReliabilityGate, reconstruction_confidence, cross_layer_agreement",
+      "witnesses": [
+        "execution-forward",
+        "execution-training-loop",
+        "control-programme-effect-sizes"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C3",
+      "paper_section": "Sec. 4.6, Algorithm 1 lines 10-13",
+      "statement": "the gate is multiplicative and applied before attention, with keys and values taken from the gated tokens and a query from the patient context",
+      "code": "models/gated_attention.py:GatedCrossLayerAttention",
+      "witnesses": [
+        "control-gate-removes-a-layer",
+        "control-permutation-equivariance"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C4",
+      "paper_section": "Sec. 4.6, Table S4",
+      "statement": "layers are mapped into one shared token space with intrinsic-dimension-proportional token counts",
+      "code": "models/tokenizers.py:token_counts, UnifiedTokeniser",
+      "witnesses": [
+        "claim-tokenisation-geometry",
+        "control-token-counts"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C5",
+      "paper_section": "Sec. 4.7, Algorithm 1 line 14 and Algorithm 2",
+      "statement": "the aggregate gate drives abstention below 0.35 and the observed layers are ranked by gate value",
+      "code": "models/reliability.py:aggregate_reliability, layer_order, evaluation/predict.py",
+      "witnesses": [
+        "execution-abstention",
+        "execution-attribution"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C6",
+      "paper_section": "Algorithm 1 line 15, Sec. 4.9",
+      "statement": "the objective is weighted BCE plus 0.1 reconstruction plus 0.05 agreement, optimised with AdamW and early stopping",
+      "code": "losses/composite.py:CompositeLoss, training/optim.py, training/trainer.py",
+      "witnesses": [
+        "execution-loss",
+        "execution-parameter-update",
+        "control-weighted-bce"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C7",
+      "paper_section": "Sec. 4.8",
+      "statement": "the primary success criterion is an external AUROC of at least 0.75 with a calibration slope inside 0.88-1.12",
+      "code": "evaluation/paper_tables.py:calibration_slope_criterion",
+      "witnesses": [
+        "claim-primary-criterion"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C8",
+      "paper_section": "Sec. 4.9 and Note 1",
+      "statement": "the split is patient-disjoint and stratified by site and outcome with the declared portion sizes",
+      "code": "data/splitting.py:stratified_patient_split",
+      "witnesses": [
+        "execution-split-integrity",
+        "control-stratified-split"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C9",
+      "paper_section": "Sec. 4.3 and Note 3",
+      "statement": "each layer is preprocessed differently: variance stabilisation, an explicit missingness channel, ordered copy-number levels and site-standardised methylation",
+      "code": "data/preprocessing.py:fit_preprocessing, transform_layer",
+      "witnesses": [
+        "execution-data-read",
+        "control-deconvolution-round-trip",
+        "control-molecular-features"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C10",
+      "paper_section": "Sec. 4.5-4.6 and Appendix A",
+      "statement": "the gated aggregator minimises the expected calibration error in the class of permutation-equivariant monotonic aggregators",
+      "code": "evaluation/theory.py",
+      "witnesses": [
+        "control-gls-optimality",
+        "control-gated-weight-limit",
+        "control-identifiability-rank",
+        "control-monotone-identification"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C11",
+      "paper_section": "Sec. 4.10",
+      "statement": "discrimination is AUROC and AUPRC with patient-level bootstrap intervals, calibration is slope, intercept, Brier and calibration error, and utility is net benefit and net reclassification",
+      "code": "metrics/discrimination.py, metrics/calibration.py, metrics/decision.py, metrics/bootstrap.py",
+      "witnesses": [
+        "control-rank-auroc",
+        "control-calibration-slope",
+        "control-net-benefit",
+        "control-calibration-error",
+        "execution-scoring"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C12",
+      "paper_section": "Sec. 2.10, Tables S13-S16",
+      "statement": "the refractory phenotype is the conjunction of low angiogenic and high myeloid-suppressive activity and is tested for regimen invariance",
+      "code": "evaluation/phenotype.py",
+      "witnesses": [
+        "execution-phenotype",
+        "claim-stratum-ordering"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C13",
+      "paper_section": "Sec. 2.7, Tables S17-S18",
+      "statement": "the reader study compares clinician alone, model alone and clinician with model by paired bootstrap",
+      "code": "evaluation/reader_study.py:reader_study",
+      "witnesses": [
+        "execution-reader-study"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C14",
+      "paper_section": "Sec. 2.11, Table 5",
+      "statement": "the distilled variant is reported on the constraint axis under a pre-specified parity margin",
+      "code": "models/distillation.py, evaluation/cost.py:parity_assessment",
+      "witnesses": [
+        "execution-cost-parity",
+        "claim-cost-arithmetic"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C15",
+      "paper_section": "Sec. 2.6 and 2.8, Tables 4 and S6",
+      "statement": "systematic modality removal trades discrimination for abstention rather than for wrong answers",
+      "code": "evaluation/robustness.py, evaluation/predict.py:abstention_report",
+      "witnesses": [
+        "execution-robustness",
+        "claim-sweep-monotonicity"
+      ],
+      "verification": "PASS"
+    }
+  ],
+  "cohort_dependent_claims": [
+    {
+      "claim_id": "table1-cohort-composition",
+      "paper_section": "Table 1",
+      "statement": "cohort composition, outcome ascertainment and modality availability",
+      "code": "data/synthetic.py:generate_cohort",
+      "verification": "BLOCKED",
+      "reason": "cohort composition, outcome ascertainment and modality availability cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table2-primary-comparison",
+      "paper_section": "Table 2",
+      "statement": "primary comparison, calibration and decision-curve analysis",
+      "code": "evaluation/baselines.py:fit_and_score_baselines",
+      "verification": "BLOCKED",
+      "reason": "primary comparison, calibration and decision-curve analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table3-ablation",
+      "paper_section": "Table 3",
+      "statement": "component ablation, interaction ratio and run dispersion",
+      "code": "models/variants.py:apply_variant",
+      "verification": "BLOCKED",
+      "reason": "component ablation, interaction ratio and run dispersion cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table4-generalisation",
+      "paper_section": "Table 4",
+      "statement": "generalisation axes and systematic modality removal",
+      "code": "evaluation/robustness.py:modality_removal_sweep",
+      "verification": "BLOCKED",
+      "reason": "generalisation axes and systematic modality removal cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table5-cost",
+      "paper_section": "Table 5",
+      "statement": "computational cost and parity assessment",
+      "code": "evaluation/cost.py:cost_row",
+      "verification": "BLOCKED",
+      "reason": "computational cost and parity assessment cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table6-external-validation",
+      "paper_section": "Table 6",
+      "statement": "independent external validation and multi-centre consistency",
+      "code": "metrics/heterogeneity.py:heterogeneity_i_squared",
+      "verification": "BLOCKED",
+      "reason": "independent external validation and multi-centre consistency cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table7-scaling",
+      "paper_section": "Table 7",
+      "statement": "scaling behaviour, label efficiency and freezing schedule",
+      "code": "evaluation/scaling.py:scaling_table",
+      "verification": "BLOCKED",
+      "reason": "scaling behaviour, label efficiency and freezing schedule cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s1-ensemble",
+      "paper_section": "Table S1",
+      "statement": "ensemble and run-to-run analysis",
+      "code": "evaluation/ensembling.py:ensemble_summary",
+      "verification": "BLOCKED",
+      "reason": "ensemble and run-to-run analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s2-architecture",
+      "paper_section": "Table S2",
+      "statement": "architecture and core-layer design analysis",
+      "code": "models/variants.py:VARIANT_CORE",
+      "verification": "BLOCKED",
+      "reason": "architecture and core-layer design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s3-fusion",
+      "paper_section": "Table S3",
+      "statement": "fusion design analysis",
+      "code": "models/gated_attention.py:GatedCrossLayerAttention",
+      "verification": "BLOCKED",
+      "reason": "fusion design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s4-tokenisation",
+      "paper_section": "Table S4",
+      "statement": "unified layer tokenisation design analysis",
+      "code": "models/tokenizers.py:token_counts",
+      "verification": "BLOCKED",
+      "reason": "unified layer tokenisation design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s5-reliability",
+      "paper_section": "Table S5",
+      "statement": "reliability-estimator design analysis",
+      "code": "models/reliability.py:ReliabilityGate",
+      "verification": "BLOCKED",
+      "reason": "reliability-estimator design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s6-abstention",
+      "paper_section": "Table S6",
+      "statement": "abstention-threshold sensitivity analysis",
+      "code": "evaluation/predict.py:abstention_report",
+      "verification": "BLOCKED",
+      "reason": "abstention-threshold sensitivity analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s7-per-run",
+      "paper_section": "Table S7",
+      "statement": "per-run performance across all primary metrics",
+      "code": "evaluation/ensembling.py:run_dispersion",
+      "verification": "BLOCKED",
+      "reason": "per-run performance across all primary metrics cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s8-missing-modality",
+      "paper_section": "Table S8",
+      "statement": "observed-set use against imputation",
+      "code": "evaluation/robustness.py:imputation_comparison",
+      "verification": "BLOCKED",
+      "reason": "observed-set use against imputation cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s9-assay-noise",
+      "paper_section": "Table S9",
+      "statement": "assay noise, coverage and platform sensitivity",
+      "code": "evaluation/robustness.py:assay_noise_sweep",
+      "verification": "BLOCKED",
+      "reason": "assay noise, coverage and platform sensitivity cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s10-calibration",
+      "paper_section": "Table S10",
+      "statement": "calibration and decision-curve diagnostics",
+      "code": "evaluation/calibration_report.py:calibration_diagnostics",
+      "verification": "BLOCKED",
+      "reason": "calibration and decision-curve diagnostics cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s11-failure-modes",
+      "paper_section": "Table S11",
+      "statement": "failure-mode enumeration and error slices",
+      "code": "evaluation/subgroups.py:error_slices",
+      "verification": "BLOCKED",
+      "reason": "failure-mode enumeration and error slices cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s12-gate-attribution",
+      "paper_section": "Table S12",
+      "statement": "cross-modal attention and reliability-gate attribution",
+      "code": "models/reliability.py:layer_order",
+      "verification": "BLOCKED",
+      "reason": "cross-modal attention and reliability-gate attribution cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s13-programme",
+      "paper_section": "Table S13",
+      "statement": "programme-level attribution and pathway enrichment",
+      "code": "evaluation/phenotype.py:programme_attribution",
+      "verification": "BLOCKED",
+      "reason": "programme-level attribution and pathway enrichment cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s14-immune-strata",
+      "paper_section": "Table S14",
+      "statement": "immune-microenvironment stratification",
+      "code": "evaluation/phenotype.py:stratum_table",
+      "verification": "BLOCKED",
+      "reason": "immune-microenvironment stratification cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s15-silent-mode",
+      "paper_section": "Table S15",
+      "statement": "silent-mode implementation and workflow metrics",
+      "code": "evaluation/implementation_study.py:silent_mode_metrics",
+      "verification": "BLOCKED",
+      "reason": "silent-mode implementation and workflow metrics cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s16-regimen",
+      "paper_section": "Table S16",
+      "statement": "treatment-regimen interaction and invariance test",
+      "code": "evaluation/phenotype.py:regimen_invariance",
+      "verification": "BLOCKED",
+      "reason": "treatment-regimen interaction and invariance test cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s17-readers",
+      "paper_section": "Table S17",
+      "statement": "reader study design and per-reader performance",
+      "code": "evaluation/reader_study.py:reader_study",
+      "verification": "BLOCKED",
+      "reason": "reader study design and per-reader performance cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s18-team",
+      "paper_section": "Table S18",
+      "statement": "human-artificial-intelligence team comparison",
+      "code": "evaluation/reader_study.py:reader_study",
+      "verification": "BLOCKED",
+      "reason": "human-artificial-intelligence team comparison cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s20-site-breakdown",
+      "paper_section": "Table S20",
+      "statement": "per-site breakdown of the retrospective cohort",
+      "code": "metrics/heterogeneity.py:site_dispersion",
+      "verification": "BLOCKED",
+      "reason": "per-site breakdown of the retrospective cohort cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s21-cases",
+      "paper_section": "Table S21",
+      "statement": "structured clinical case analysis",
+      "code": "evaluation/predict.py:score_with_attribution",
+      "verification": "BLOCKED",
+      "reason": "structured clinical case analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "table-s19-mechanistic",
+      "paper_section": "sec. 2",
+      "statement": "the mechanism is implemented and unit tested, but the mechanistic arm reports wet-laboratory readouts from authenticated cell lines",
+      "code": "data/public_resources.py:cell_line_provenance",
+      "verification": "NOT_RUN",
+      "reason": "the mechanism is implemented and unit tested, but the mechanistic arm reports wet-laboratory readouts from authenticated cell lines; the cell-line identifiers and the reported effect sizes are carried in the registry, but no assay is run here; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "figure-programme-attribution",
+      "paper_section": "sec. 2",
+      "statement": "the mechanism is implemented and unit tested, but the programme-attribution figure plots cohort measurements against the model's own programme outputs and needs the private cohort",
+      "code": "evaluation/phenotype.py:programme_attribution",
+      "verification": "NOT_RUN",
+      "reason": "the mechanism is implemented and unit tested, but the programme-attribution figure plots cohort measurements against the model's own programme outputs and needs the private cohort; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "figure-calibration-decision",
+      "paper_section": "sec. 2",
+      "statement": "the mechanism is implemented and unit tested, but the calibration and decision-curve figures need the private external cohort",
+      "code": "evaluation/calibration_report.py:calibration_diagnostics",
+      "verification": "NOT_RUN",
+      "reason": "the mechanism is implemented and unit tested, but the calibration and decision-curve figures need the private external cohort; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    },
+    {
+      "claim_id": "figure-gate-values",
+      "paper_section": "sec. 2",
+      "statement": "the mechanism is implemented and unit tested, but the gate-value heat map needs the private retrospective cohort",
+      "code": "models/reliability.py:layer_order",
+      "verification": "NOT_RUN",
+      "reason": "the mechanism is implemented and unit tested, but the gate-value heat map needs the private retrospective cohort; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+    }
+  ],
+  "deviations": [
+    {
+      "paper_location": "Table 1 versus Sec. 4.9",
+      "departure": "the partition is patient-disjoint and stratified by site and outcome rather than site-disjoint",
+      "justification": "Sec. 4.9 states that a site contributes to only one portion, but the declared portions 3,298 / 706 / 708 cannot be formed from whole sites of sizes 1,284, 1,108, 947, 823 and 550 over five sites; the reported sizes are reachable only by splitting inside sites, which is what data/splitting.py does"
+    },
+    {
+      "paper_location": "Table S13 versus Table S14",
+      "departure": "the combined-phenotype prevalence and the stratum share are reported as measured, not reconciled",
+      "justification": "Table S13 gives the combined phenotype in 61.4% of refractory and 22.8% of control records, which at the cohort event rate implies an overall prevalence of 0.330, while Table S14 places the same cell at 1,128 / 4,712 = 0.239 of the cohort; the two cannot both hold, so evaluation/paper_tables.py reports the residual"
+    },
+    {
+      "paper_location": "Table 6, prospective operating point",
+      "departure": "the reported PPV and NPV are not reproduced from the reported event rate",
+      "justification": "inverting the predictive-value definitions at sensitivity 0.711 and specificity 0.842 gives prevalence 0.308 from PPV and 0.311 from NPV, against a prospective event rate of 0.237; the closed-form check passes and the implied prevalence is reported beside it rather than the reported pair being adjusted"
+    },
+    {
+      "paper_location": "Sec. 4.5, the divergence metric",
+      "departure": "the cross-layer divergence is a bounded tanh-difference norm",
+      "justification": "the manuscript fixes the divergence as a normalised distance between a layer's programme vector and the mean of the others but does not name the metric; a bounded form is used so the agreement proxy is comparable across layers"
+    },
+    {
+      "paper_location": "Sec. 4.5, the marker panel",
+      "departure": "the gene-to-programme partition is a declared fixed index partition",
+      "justification": "the manuscript names the three programme axes but does not publish the marker panel used by the deconvolution layer; the partition is fixed, deterministic and exposed in data/deconvolution.py"
+    },
+    {
+      "paper_location": "Sec. 4.6, the backbone checkpoint",
+      "departure": "the backbone runs from a fresh initialisation unless a checkpoint path is configured",
+      "justification": "the manuscript states that backbone weights are loaded from a publicly available checkpoint; the loader is implemented in models/backbone.py:load_checkpoint and exercised by models/fm_morph.py:load_backbone_checkpoint, but no checkpoint is bundled or fetched here, so the default run trains the backbone"
+    },
+    {
+      "paper_location": "Sec. 4.9, optimisation details",
+      "departure": "the step size, schedule horizon, weight decay, batch size and epoch count are engineering defaults",
+      "justification": "the manuscript reports AdamW, early stopping and five runs but none of these quantities; defaults live in configs/train/default.yaml and are restated in every experiment configuration"
+    },
+    {
+      "paper_location": "Table S2, two-stage supervised pretraining",
+      "departure": "the two-stage supervised pretraining row is not runnable here",
+      "justification": "the alternative needs an unlabelled corpus of comparable scale, which the manuscript describes but does not deposit; the row is recorded as NOT_RUN"
+    }
+  ],
+  "counts": {
+    "PASS": 60,
+    "FAIL": 0,
+    "NOT_RUN": 6,
+    "BLOCKED": 28
+  }
+}

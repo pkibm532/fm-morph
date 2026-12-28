@@ -1,0 +1,61 @@
+Third-party notices
+
+This repository contains source code only. No patient record, no molecular
+matrix and no third-party dataset is redistributed here. The external inputs the
+code reads are listed in dataset_urls.txt together with their access terms; the
+attributions below are reproduced so that the origin of every external input and
+every bundled dependency stays visible.
+
+1. The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma collection
+   (TCGA-KIRC), project id TCGA-KIRC, project name "Kidney Renal Clear Cell
+   Carcinoma".
+   Landing page: https://portal.gdc.cancer.gov/projects/TCGA-KIRC
+   Project API: https://api.gdc.cancer.gov/projects/TCGA-KIRC
+   Distributed by the Genomic Data Commons under the NIH Genomic Data Sharing
+   policy. The gene-level matrices are open tier: no registration, institutional
+   authorisation or research-use agreement is required for them. Inside this
+   project the collection is read only for cross-omic consistency checking; it
+   supplies no primary clinical outcome and contributes to no reported
+   discrimination figure.
+   Primary publication: The Cancer Genome Atlas Research Network.
+   Comprehensive molecular characterization of clear cell renal cell carcinoma.
+   Nature 499, 43-49 (2013).
+
+2. PyTorch. BSD 3-Clause License. https://github.com/pytorch/pytorch
+
+3. NumPy. BSD 3-Clause License. https://github.com/numpy/numpy
+
+4. SciPy. BSD 3-Clause License. https://github.com/scipy/scipy
+
+5. scikit-learn. BSD 3-Clause License. https://github.com/scikit-learn/scikit-learn
+
+6. PyYAML. MIT License. https://github.com/yaml/pyyaml
+
+7. pytest. MIT License. https://github.com/pytest-dev/pytest
+
+8. Ruff. MIT License. https://github.com/astral-sh/ruff
+
+9. Black. MIT License. https://github.com/psf/black
+
+10. isort. MIT License. https://github.com/PyCQA/isort
+
+11. mypy. MIT License. https://github.com/python/mypy
+
+12. The de-identified multi-centre clinical cohort described in the manuscript
+    (4,712 retrospective, 768 prospective and 1,084 independent external records
+    over five sites in three regions) is a private resource. It is held by the
+    contributing sites, is not distributed through any repository, carries no
+    public licence and is not included in or reconstructable from anything in
+    this repository. Derived matrices are available from the corresponding author
+    on reasonable request under the contributing sites' data-sharing agreements.
+
+13. Cell-line repository identifiers of the mechanistic arm (786-O / CRL-1932,
+    A-498 / HTB-44, Caki-1 / HTB-46, ACHN / CRL-1611) are recorded in
+    src/fm_morph/registry.py for provenance. The lines were obtained from a
+    public repository; no cell material, no assay readout and no image is
+    redistributed here.
+
+Third-party names, dataset titles, DOIs and package names are the property of
+their issuing bodies. The licences of the external resources govern any use of
+those resources and are not altered by this repository's MIT licence, which
+covers only the code in this repository.

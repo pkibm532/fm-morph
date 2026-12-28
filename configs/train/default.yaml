@@ -1,0 +1,24 @@
+# Optimisation.
+# Algorithm 1 fixes the two auxiliary weights (0.1 and 0.05) and the abstention
+# threshold (0.35); Sec. 4.9 fixes AdamW, early stopping on the internal
+# validation fold and five runs. The step size, schedule horizon, weight decay,
+# batch size, grad accumulation and epoch count are engineering defaults,
+# because the manuscript reports none of them.
+batch_size: 32
+grad_accumulation: 4
+world_size: 1
+epochs: 60
+learning_rate: 0.0003
+weight_decay: 0.01
+warmup_fraction: 0.05
+scheduler: cosine
+precision: bf16
+grad_clip: 1.0
+early_stopping_patience: 8
+mask_fraction: 0.15
+lambda_reconstruction: 0.1
+lambda_agreement: 0.05
+abstention_threshold: 0.35
+runs: 5
+distill_temperature: 2.0
+oversample_positive: 1.0

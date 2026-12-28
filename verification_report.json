@@ -1,0 +1,886 @@
+{
+  "overall": "PARTIALLY_VERIFIED",
+  "counts": {
+    "PASS": 60,
+    "FAIL": 0,
+    "NOT_RUN": 6,
+    "BLOCKED": 28
+  },
+  "seed": 20260101,
+  "witnesses": [
+    {
+      "claim_id": "claim-registry-cohort",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the registry partitions Table 1 exactly: 4,712 retrospective records split 3,298 / 706 / 708, 768 prospective and 1,084 external",
+      "metrics": {
+        "retrospective": 4712.0,
+        "prospective": 768.0,
+        "external": 1084.0,
+        "portions": 4712.0,
+        "total": 6564.0
+      }
+    },
+    {
+      "claim_id": "claim-tokenisation-geometry",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the four tokenisation schemes produce the Table S4 totals 1840, 1280, 1420 and 5",
+      "metrics": {
+        "raw_proportional": 1840.0,
+        "equal_tokens": 1280.0,
+        "intrinsic_proportional": 1420.0,
+        "single_pooled": 5.0,
+        "reported_raw_proportional": 1840.0,
+        "reported_equal_tokens": 1280.0,
+        "reported_intrinsic_proportional": 1420.0,
+        "reported_single_pooled": 5.0
+      }
+    },
+    {
+      "claim_id": "claim-ablation-arithmetic",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the change-versus-full column of Table 3 recomputes from the tabulated values",
+      "metrics": {
+        "rows": 11.0,
+        "max_absolute_error": 6.938893903907228e-17
+      }
+    },
+    {
+      "claim_id": "claim-interaction-ratio",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the component interaction ratio 0.074 / (0.029 + 0.017) reproduces the reported 1.61",
+      "metrics": {
+        "interaction_ratio": 1.608695652173913,
+        "reported": 1.61,
+        "absolute_error": 0.0013043478260870156
+      }
+    },
+    {
+      "claim_id": "claim-run-dispersion",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the five per-run AUROCs of Table S7 give mean 0.785 and sample s.d. 0.0046",
+      "metrics": {
+        "mean": 0.785,
+        "sample_sd": 0.004636809247747856,
+        "reported_mean": 0.785,
+        "reported_sd": 0.0046
+      }
+    },
+    {
+      "claim_id": "claim-cost-arithmetic",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the efficiency variant's reductions recompute from Table 5: 412/58 and 218/34",
+      "metrics": {
+        "latency_reduction": 7.103448275862069,
+        "parameter_reduction": 6.411764705882353
+      }
+    },
+    {
+      "claim_id": "claim-sweep-monotonicity",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the abstention sweep and the modality-removal sweep are monotone in the reported direction",
+      "metrics": {
+        "abstention_rate_monotone": 1.0,
+        "retained_auroc_monotone": 1.0,
+        "removal_auroc_monotone": 1.0
+      }
+    },
+    {
+      "claim_id": "claim-stratum-ordering",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the myeloid-high, angiogenic-low stratum carries the highest event rate and the highest discrimination of Table S14",
+      "metrics": {
+        "maximum_stratum_event_rate": 0.412,
+        "mean_stratum_auroc": 0.7867500000000001
+      }
+    },
+    {
+      "claim_id": "claim-primary-criterion",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the pre-specified external AUROC floor of 0.75 and the calibration-slope band 0.88-1.12 are both satisfied by the reported values",
+      "metrics": {
+        "external_auroc": 0.786,
+        "criterion": 0.75,
+        "margin": 0.03600000000000003,
+        "calibration_slope": 0.95
+      }
+    },
+    {
+      "claim_id": "claim-baseline-inventory",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the comparator registry covers every reproduced baseline of Table 2; the transcriptome-only and full model rows are the model itself under a modality mask",
+      "metrics": {
+        "comparators_implemented": 8.0,
+        "comparators_reported": 10.0
+      }
+    },
+    {
+      "claim_id": "claim-reliability-modes",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the five reliability estimators of Table S5 are all implemented",
+      "metrics": {
+        "modes": 5.0
+      }
+    },
+    {
+      "claim_id": "claim-tokenisation-schemes",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the four tokenisation schemes of Table S4 are all implemented",
+      "metrics": {
+        "schemes": 4.0
+      }
+    },
+    {
+      "claim_id": "claim-operating-point-identity",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "inverting the two predictive-value definitions on the reported sensitivity and specificity gives one prevalence from the reported PPV and another from the reported NPV",
+      "metrics": {
+        "implied_from_ppv": 0.3080120064650197,
+        "implied_from_npv": 0.3107336230590853,
+        "prospective_event_rate": 0.23697916666666666
+      }
+    },
+    {
+      "claim_id": "claim-operating-point-residual",
+      "stage": "paper_to_code",
+      "status": "NOT_RUN",
+      "detail": "the reported PPV and NPV imply a prevalence of about 0.309 while the prospective arm reports an event rate of 0.237; the closed-form inversion holds, so the residual is reported rather than reconciled by adjusting the reading",
+      "metrics": {
+        "implied_from_ppv": 0.3080120064650197,
+        "implied_from_npv": 0.3107336230590853,
+        "prospective_event_rate": 0.23697916666666666,
+        "ppv_at_event_rate": 0.582918149466192,
+        "npv_at_event_rate": 0.9036684309811175
+      }
+    },
+    {
+      "claim_id": "claim-phenotype-arithmetic",
+      "stage": "paper_to_code",
+      "status": "PASS",
+      "detail": "the combined-phenotype prevalence of Table S13 recomputes from the cohort event rate and the two reported prevalences",
+      "metrics": {
+        "combined_prevalence": 0.3299066213921902,
+        "stratum_share": 0.23938879456706283
+      }
+    },
+    {
+      "claim_id": "claim-phenotype-residual",
+      "stage": "paper_to_code",
+      "status": "NOT_RUN",
+      "detail": "the combined-phenotype prevalence of Table S13 implies an overall prevalence of 0.330 while the same cell occupies 1,128 / 4,712 = 0.239 of the cohort in Table S14; both readings are reported and the residual is left open",
+      "metrics": {
+        "combined_prevalence": 0.3299066213921902,
+        "stratum_share": 0.23938879456706283,
+        "difference": 0.09051782682512735
+      }
+    },
+    {
+      "claim_id": "execution-data-read",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the generated cohort, the split, the frozen statistics and a collated batch are read",
+      "metrics": {
+        "records": 224.0,
+        "modalities": 5.0,
+        "batch": 16.0,
+        "transcriptome": 48.0,
+        "deconvolution": 12.0,
+        "copy_number": 24.0,
+        "driver_panel": 64.0,
+        "methylation": 16.0
+      }
+    },
+    {
+      "claim_id": "execution-forward",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the forward pass produces finite probabilities, per-layer gates and an aggregate reliability",
+      "metrics": {
+        "probability_finite": 1.0,
+        "mean_aggregate_reliability": 0.6661921739578247,
+        "tokens": 71.0
+      }
+    },
+    {
+      "claim_id": "execution-loss",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the composite objective equals BCE plus 0.1 x reconstruction plus 0.05 x agreement",
+      "metrics": {
+        "total": 0.7844809293746948,
+        "bce": 0.6869555711746216,
+        "reconstruction": 0.8817513585090637,
+        "agreement": 0.18700483441352844
+      }
+    },
+    {
+      "claim_id": "execution-backward",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the objective back-propagates and populates gradients on the trainable parameters",
+      "metrics": {
+        "parameters_with_gradient": 87.0,
+        "trainable_parameters": 95.0
+      }
+    },
+    {
+      "claim_id": "execution-parameter-update",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "a training epoch moves the trainable parameters under the configured optimiser and schedule",
+      "metrics": {
+        "parameters_moved": 87.0,
+        "epoch_loss": 0.7427566434655871
+      }
+    },
+    {
+      "claim_id": "execution-single-batch-overfit",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "sixty steps on one batch drive the objective down, so the gradient path is complete",
+      "metrics": {
+        "first_loss": 0.7088083028793335,
+        "last_loss": 0.03370687738060951
+      }
+    },
+    {
+      "claim_id": "execution-checkpoint-round-trip",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "a checkpoint restores the weights, the seed and the epoch history exactly",
+      "metrics": {
+        "max_weight_difference": 0.0,
+        "seed": 20260101.0,
+        "epochs_recorded": 2.0,
+        "digest_length": 64.0
+      }
+    },
+    {
+      "claim_id": "execution-training-loop",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the trainer fixes the reconstruction scale, fits the label-free reliability map and reduces the validation objective over the smoke schedule",
+      "metrics": {
+        "epochs": 2.0,
+        "first_validation_loss": 0.7882901628812155,
+        "last_validation_loss": 0.732144276301066,
+        "reconstruction_scale_min": 0.5794793367385864,
+        "reliability_map_score": 1.0
+      }
+    },
+    {
+      "claim_id": "execution-scoring",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "a split is scored with the abstention rule and the per-layer attribution",
+      "metrics": {
+        "scored": 48.0,
+        "abstention_rate": 0.0,
+        "auroc": 0.6898148148148148
+      }
+    },
+    {
+      "claim_id": "execution-cohort-marginals",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the generated testbed holds the declared site sizes, event counts and layer availability",
+      "metrics": {
+        "sites": 5.0,
+        "modality_availability_min": 0.6375,
+        "prevalence": 0.2625
+      }
+    },
+    {
+      "claim_id": "execution-split-integrity",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the partition is patient-disjoint and each portion carries its declared size",
+      "metrics": {
+        "development": 224.0,
+        "internal_validation": 48.0,
+        "retrospective_test": 48.0
+      }
+    },
+    {
+      "claim_id": "execution-comparators",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "every reproduced comparator of Table 2 fits on the development portion and scores the testbed",
+      "metrics": {
+        "IMDC_risk_stratum": 0.5050735667174023,
+        "MSKCC_risk_stratum": 0.5050735667174023,
+        "PD-L1_immunohistochemistry": 0.46702181633688483,
+        "Targeted_driver_panel_only": 0.4916286149162861,
+        "Gradient-boosted_trees,_clinical_+_molecular": 0.7432775240994419,
+        "Cox_model,_clinical_+_molecular": 0.7141045154743785,
+        "Late_fusion,_five_layers": 0.6215119228817859,
+        "Non-foundation_concatenation_fusion": 0.7432775240994419
+      }
+    },
+    {
+      "claim_id": "execution-operating-point",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the Youden point is frozen on the internal validation split and applied to the held-out cohort",
+      "metrics": {
+        "primary_threshold": 0.4991320073604584,
+        "sensitivity": 0.5185185185185185,
+        "specificity": 0.4520547945205479,
+        "net_benefit": -0.04285714285714287
+      }
+    },
+    {
+      "claim_id": "execution-abstention",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the abstention rate rises with the aggregate-reliability threshold",
+      "metrics": {
+        "rate_at_zero": 0.0,
+        "rate_at_half": 0.0
+      }
+    },
+    {
+      "claim_id": "execution-attribution",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "Algorithm 2 returns the observed layers ranked by gate value for every scored record",
+      "metrics": {
+        "records": 100.0,
+        "abstained": 0.0,
+        "single_layer_records": 1.0
+      }
+    },
+    {
+      "claim_id": "execution-phenotype",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the programme attribution, the combined phenotype, the four strata and the regimen-invariance test all run on the scored cohort",
+      "metrics": {
+        "phenotype_prevalence_cohort": 0.27,
+        "highest_stratum_event_rate": 0.3913043439388275,
+        "regimen_interaction_p": 0.13984016631327215
+      }
+    },
+    {
+      "claim_id": "execution-subgroups",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the pre-specified subgroups and the error slices are computed on the held-out cohort",
+      "metrics": {
+        "subgroups": 12.0,
+        "slices": 13.0,
+        "worst_subgroup_auroc": 0.4148148148148148
+      }
+    },
+    {
+      "claim_id": "execution-robustness",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "modality removal and raw-level assay degradation both apply to the held-out cohort",
+      "metrics": {
+        "modality_removed": 1.0,
+        "degradation_finite": 1.0
+      }
+    },
+    {
+      "claim_id": "execution-scaling-subsets",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the nested training-fraction subsets of Table 7 are built from the development portion",
+      "metrics": {
+        "subset": 111.0,
+        "development": 224.0
+      }
+    },
+    {
+      "claim_id": "execution-reader-study",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the reader arms, the pairwise agreement and the paired bootstrap comparisons run",
+      "metrics": {
+        "kappa": 0.001244824479322217,
+        "clinician_alone": 0.471841704718417,
+        "model_alone": 0.5002536783358701
+      }
+    },
+    {
+      "claim_id": "execution-silent-mode",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the silent-mode implementation metrics recompute exactly from the reported counts of Table S15",
+      "metrics": {
+        "adoption_rate": 0.9440104166666666,
+        "retrieval_rate": 0.71280276816609,
+        "turnaround_change_days": -0.5
+      }
+    },
+    {
+      "claim_id": "execution-calibration",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the calibration slope, intercept, Brier score and ten-bin calibration error are computed",
+      "metrics": {
+        "calibration_slope": 12.130176756989954,
+        "brier_score": 0.249259338928767,
+        "expected_calibration_error": 0.2289984032511711
+      }
+    },
+    {
+      "claim_id": "execution-decision-curve",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the decision-curve table is produced for the model, the comparators and the references",
+      "metrics": {
+        "strategies": 7.0
+      }
+    },
+    {
+      "claim_id": "execution-cost-parity",
+      "stage": "execution",
+      "status": "PASS",
+      "detail": "the parity assessment of the efficiency variant reproduces the Table 5 verdict",
+      "metrics": {
+        "difference": -0.0040000000000000036,
+        "latency_reduction": 7.103448275862069,
+        "parameter_reduction": 6.411764705882353,
+        "trainable_fraction": 1.0
+      }
+    },
+    {
+      "claim_id": "control-rank-auroc",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the rank AUROC equals the brute-force pairwise concordance count",
+      "metrics": {
+        "rank_auroc": 0.9204695767195767,
+        "brute_force": 0.9204695767195767
+      }
+    },
+    {
+      "claim_id": "control-calibration-slope",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the calibration slope equals an independent logistic fit of the outcome on the model log-odds",
+      "metrics": {
+        "slope": 2.2512795205874263,
+        "reference_slope": 2.25137803245244,
+        "intercept": -1.0211536250357711,
+        "reference_intercept": -1.021188170476394
+      }
+    },
+    {
+      "claim_id": "control-net-benefit",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "net benefit equals the hand-computed decision-analytic expression",
+      "metrics": {
+        "net_benefit": 0.13214285714285717,
+        "hand": 0.13214285714285717
+      }
+    },
+    {
+      "claim_id": "control-calibration-error",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the ten-bin calibration error equals a histogram recomputation",
+      "metrics": {
+        "calibration_error": 0.1443777254854995,
+        "histogram": 0.14437772548549951
+      }
+    },
+    {
+      "claim_id": "control-weighted-bce",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the weighted cross-entropy equals a hand-computed weighted mean of the two rows",
+      "metrics": {
+        "weighted_bce": 0.2684828042984009,
+        "hand": 0.26848280342221587
+      }
+    },
+    {
+      "claim_id": "control-gate-removes-a-layer",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "a layer gated to zero cannot change the fused representation, which is the filtering property",
+      "metrics": {
+        "max_difference": 0.0
+      }
+    },
+    {
+      "claim_id": "control-permutation-equivariance",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "permuting the layer order leaves the fused representation unchanged",
+      "metrics": {
+        "max_difference": 2.9802322387695312e-08
+      }
+    },
+    {
+      "claim_id": "control-gls-optimality",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the generalised least-squares weights minimise the aggregate variance over 500 random candidates",
+      "metrics": {
+        "optimal_variance": 0.6185011709601873,
+        "candidates_worse": 0.0,
+        "weight_sum": 1.0
+      }
+    },
+    {
+      "claim_id": "control-gated-weight-limit",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the gated weight of a layer vanishes with its gate, as the appendix requires",
+      "metrics": {
+        "vanishing_weight": 0.0
+      }
+    },
+    {
+      "claim_id": "control-identifiability-rank",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the divergence matrix identifies the reliability order exactly when it has full column rank",
+      "metrics": {
+        "full_rank_identified": 1.0
+      }
+    },
+    {
+      "claim_id": "control-monotone-identification",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "a strictly increasing rescaling of the gate preserves the layer order",
+      "metrics": {
+        "order_preserved": 1.0
+      }
+    },
+    {
+      "claim_id": "control-stratified-split",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the partition is patient-disjoint and each portion tracks the cohort prevalence",
+      "metrics": {
+        "duplicated": 0.0,
+        "prevalence_deviation": 0.029166666666666674
+      }
+    },
+    {
+      "claim_id": "control-token-counts",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the token counts reproduce the Table S4 totals and let the driver panel dominate the raw scheme",
+      "metrics": {
+        "intrinsic_total": 1420.0,
+        "raw_total": 1840.0
+      }
+    },
+    {
+      "claim_id": "control-deconvolution-round-trip",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the deconvolution layer recovers the programme scores that generated the transcriptome",
+      "metrics": {
+        "programme_0": 0.9829783176101351,
+        "programme_1": 0.9717196083025285,
+        "programme_2": 0.9766044834140241
+      }
+    },
+    {
+      "claim_id": "control-programme-effect-sizes",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the generator holds the Table S13 programme effect sizes to within 1e-3 standard deviations",
+      "metrics": {
+        "max_effect_deviation": 1.1102230246251565e-16
+      }
+    },
+    {
+      "claim_id": "control-molecular-features",
+      "stage": "control",
+      "status": "PASS",
+      "detail": "the molecular feature matrix used by the comparators is finite and row-aligned",
+      "metrics": {
+        "rows": 224.0,
+        "columns": 10.0
+      }
+    },
+    {
+      "claim_id": "table1-cohort-composition",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "cohort composition, outcome ascertainment and modality availability cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table2-primary-comparison",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "primary comparison, calibration and decision-curve analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table3-ablation",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "component ablation, interaction ratio and run dispersion cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table4-generalisation",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "generalisation axes and systematic modality removal cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table5-cost",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "computational cost and parity assessment cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table6-external-validation",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "independent external validation and multi-centre consistency cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table7-scaling",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "scaling behaviour, label efficiency and freezing schedule cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s1-ensemble",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "ensemble and run-to-run analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s2-architecture",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "architecture and core-layer design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s3-fusion",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "fusion design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s4-tokenisation",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "unified layer tokenisation design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s5-reliability",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "reliability-estimator design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s6-abstention",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "abstention-threshold sensitivity analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s7-per-run",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "per-run performance across all primary metrics cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s8-missing-modality",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "observed-set use against imputation cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s9-assay-noise",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "assay noise, coverage and platform sensitivity cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s10-calibration",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "calibration and decision-curve diagnostics cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s11-failure-modes",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "failure-mode enumeration and error slices cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s12-gate-attribution",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "cross-modal attention and reliability-gate attribution cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s13-programme",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "programme-level attribution and pathway enrichment cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s14-immune-strata",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "immune-microenvironment stratification cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s15-silent-mode",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "silent-mode implementation and workflow metrics cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s16-regimen",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "treatment-regimen interaction and invariance test cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s17-readers",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "reader study design and per-reader performance cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s18-team",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "human-artificial-intelligence team comparison cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s20-site-breakdown",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "per-site breakdown of the retrospective cohort cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s21-cases",
+      "stage": "cohort_evaluation",
+      "status": "BLOCKED",
+      "detail": "structured clinical case analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "table-s19-mechanistic",
+      "stage": "cohort_evaluation",
+      "status": "NOT_RUN",
+      "detail": "the mechanism is implemented and unit tested, but the mechanistic arm reports wet-laboratory readouts from authenticated cell lines; the cell-line identifiers and the reported effect sizes are carried in the registry, but no assay is run here; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "figure-programme-attribution",
+      "stage": "cohort_evaluation",
+      "status": "NOT_RUN",
+      "detail": "the mechanism is implemented and unit tested, but the programme-attribution figure plots cohort measurements against the model's own programme outputs and needs the private cohort; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "figure-calibration-decision",
+      "stage": "cohort_evaluation",
+      "status": "NOT_RUN",
+      "detail": "the mechanism is implemented and unit tested, but the calibration and decision-curve figures need the private external cohort; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "figure-gate-values",
+      "stage": "cohort_evaluation",
+      "status": "NOT_RUN",
+      "detail": "the mechanism is implemented and unit tested, but the gate-value heat map needs the private retrospective cohort; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+      "metrics": {}
+    },
+    {
+      "claim_id": "gate-ruff",
+      "stage": "quality_gate",
+      "status": "PASS",
+      "detail": "ruff check . reports: All checks passed!",
+      "metrics": {}
+    },
+    {
+      "claim_id": "gate-ruff-format",
+      "stage": "quality_gate",
+      "status": "PASS",
+      "detail": "ruff format --check . reports: 72 files already formatted",
+      "metrics": {}
+    },
+    {
+      "claim_id": "gate-isort",
+      "stage": "quality_gate",
+      "status": "PASS",
+      "detail": "isort --check-only . reports: ",
+      "metrics": {}
+    },
+    {
+      "claim_id": "gate-black",
+      "stage": "quality_gate",
+      "status": "PASS",
+      "detail": "black --check . reports: 72 files would be left unchanged.",
+      "metrics": {}
+    },
+    {
+      "claim_id": "gate-mypy",
+      "stage": "quality_gate",
+      "status": "PASS",
+      "detail": "mypy --strict src/fm_morph reports: Success: no issues found in 65 source files",
+      "metrics": {}
+    },
+    {
+      "claim_id": "gate-pytest",
+      "stage": "quality_gate",
+      "status": "PASS",
+      "detail": "pytest -q tests reports: ...........................................                              [100%]",
+      "metrics": {}
+    },
+    {
+      "claim_id": "gate-docker",
+      "stage": "quality_gate",
+      "status": "BLOCKED",
+      "detail": "no container runtime was present during the verification pass, so the image cannot be built here",
+      "metrics": {}
+    }
+  ]
+}

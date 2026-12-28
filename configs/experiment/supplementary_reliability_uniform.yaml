@@ -1,0 +1,53 @@
+# Table S5: uniform reliability estimator.
+name: supplementary_reliability_uniform
+seed: 20260101
+device: auto
+deterministic: true
+bootstrap_resamples: 1000
+
+data:
+  cohort_source: synthetic
+  synthetic_patients: 4712
+  prospective_patients: 768
+  external_patients: 1084
+  split_seed: 20260101
+  development: 3298
+  internal_validation: 706
+  retrospective_test: 708
+  expression_genes: 480
+  driver_genes: 450
+  copy_number_segments: 320
+  copy_number_states: 8
+  methylation_probes: 100
+  deconvolution_features: 40
+  missingness_mode: observed
+  imputation: none
+
+model:
+  fusion: gated_attention_before
+  tokenisation: intrinsic_dimension_proportional
+  core_modality: transcriptome
+  reliability: uniform
+  hidden_dim: 128
+  attention_heads: 4
+  transformer_layers: 6
+  transformer_ffn_dim: 512
+  dropout: 0.1
+  trainable_blocks: 4
+
+train:
+  batch_size: 32
+  grad_accumulation: 4
+  world_size: 1
+  epochs: 60
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  warmup_fraction: 0.05
+  scheduler: cosine
+  precision: bf16
+  grad_clip: 1.0
+  early_stopping_patience: 8
+  lambda_reconstruction: 0.1
+  lambda_agreement: 0.05
+  abstention_threshold: 0.35
+  runs: 5

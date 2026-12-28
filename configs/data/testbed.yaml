@@ -1,0 +1,19 @@
+# Cohort shape and layer widths.
+# Cohort sizes, event counts and modality availability are read from the
+# manuscript: Table 1 (accrual, events, availability) and Sec. 2.1 (portions).
+cohort_source: synthetic
+synthetic_patients: 4712
+prospective_patients: 768
+external_patients: 1084
+split_seed: 20260101
+development: 3298
+internal_validation: 706
+retrospective_test: 708
+expression_genes: 480
+driver_genes: 450
+copy_number_segments: 320
+copy_number_states: 8
+methylation_probes: 100
+deconvolution_features: 40
+missingness_mode: observed
+imputation: none

@@ -1,0 +1,12 @@
+torch==2.11.0
+numpy==2.4.3
+scipy==1.17.1
+scikit-learn==1.8.0
+PyYAML==6.0.2
+
+pytest==8.3.4
+pytest-cov==6.0.0
+mypy==1.15.0
+ruff==0.9.6
+black==25.1.0
+isort==6.0.0
