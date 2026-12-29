@@ -2054,7 +2054,7 @@ def write_integrity_manifest() -> dict[str, Any]:
         relative = path.relative_to(ROOT)
         if any(part in skip_directories for part in relative.parts):
             continue
-        if relative.name == "integrity_manifest.json":
+        if relative.name in {"integrity_manifest.json", ".DS_Store"}:
             continue
         payload = path.read_bytes()
         entry: dict[str, Any] = {

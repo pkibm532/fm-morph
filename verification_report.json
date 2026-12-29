@@ -196,7 +196,7 @@
       "detail": "the forward pass produces finite probabilities, per-layer gates and an aggregate reliability",
       "metrics": {
         "probability_finite": 1.0,
-        "mean_aggregate_reliability": 0.6571720242500305,
+        "mean_aggregate_reliability": 0.6528446674346924,
         "tokens": 71.0
       }
     },
@@ -206,10 +206,10 @@
       "status": "PASS",
       "detail": "the composite objective equals BCE plus 0.1 x reconstruction plus 0.05 x agreement",
       "metrics": {
-        "total": 0.784534215927124,
-        "bce": 0.6836229562759399,
-        "reconstruction": 0.9105857610702515,
-        "agreement": 0.19705435633659363
+        "total": 0.8066500425338745,
+        "bce": 0.6950080394744873,
+        "reconstruction": 1.0256396532058716,
+        "agreement": 0.18156059086322784
       }
     },
     {
@@ -238,8 +238,8 @@
       "status": "PASS",
       "detail": "sixty steps on one batch drive the objective down, so the gradient path is complete",
       "metrics": {
-        "first_loss": 0.7283385992050171,
-        "last_loss": 0.04518996924161911
+        "first_loss": 0.7840999960899353,
+        "last_loss": 0.08680522441864014
       }
     },
     {
@@ -275,7 +275,7 @@
       "metrics": {
         "scored": 48.0,
         "abstention_rate": 0.0,
-        "auroc": 0.7824074074074074
+        "auroc": 0.4513888888888889
       }
     },
     {
