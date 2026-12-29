@@ -1,8 +1,3 @@
-"""AdamW with decay applied to weights only.
-
-Ref: Algorithm 1 line 16.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Iterable
@@ -21,7 +16,6 @@ def _no_decay(name: str) -> bool:
 
 
 def build_optimizer(module: nn.Module, learning_rate: float, weight_decay: float) -> Optimizer:
-    """Build AdamW with two parameter groups, splitting weights from the rest."""
     decay: list[nn.Parameter] = []
     no_decay: list[nn.Parameter] = []
     for name, parameter in module.named_parameters():

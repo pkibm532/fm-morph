@@ -1,12 +1,3 @@
-"""Discrimination metrics.
-
-The area under the receiver-operating-characteristic curve is computed from the
-rank statistic, which equals the pairwise concordance count, and the area under
-the precision-recall curve from average precision.
-
-Ref: Sec. 4.10.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -15,7 +6,6 @@ from fm_morph.utils.numerics import as_float_array, rankdata_average
 
 
 def area_under_roc(labels: np.ndarray, scores: np.ndarray) -> float:
-    """Area under the ROC curve via the Mann-Whitney rank statistic."""
     target = as_float_array(labels)
     values = as_float_array(scores)
     if target.shape != values.shape:
@@ -31,7 +21,6 @@ def area_under_roc(labels: np.ndarray, scores: np.ndarray) -> float:
 
 
 def area_under_precision_recall(labels: np.ndarray, scores: np.ndarray) -> float:
-    """Average precision, the area under the precision-recall curve."""
     target = as_float_array(labels)
     values = as_float_array(scores)
     positives = int((target == 1).sum())
@@ -47,7 +36,6 @@ def area_under_precision_recall(labels: np.ndarray, scores: np.ndarray) -> float
 def sensitivity_specificity(
     labels: np.ndarray, scores: np.ndarray, threshold: float
 ) -> tuple[float, float]:
-    """Sensitivity and specificity at a probability threshold."""
     target = as_float_array(labels)
     values = as_float_array(scores)
     predicted = values >= threshold
@@ -56,22 +44,17 @@ def sensitivity_specificity(
     true_negative = float(((predicted == 0) & (target == 0)).sum())
     false_positive = float(((predicted == 1) & (target == 0)).sum())
     sensitivity = (
-        true_positive / (true_positive + false_negative)
-        if (true_positive + false_negative)
-        else 0.0
+        true_positive / (true_positive + false_negative) if true_positive + false_negative else 0.0
     )
     specificity = (
-        true_negative / (true_negative + false_positive)
-        if (true_negative + false_positive)
-        else 0.0
+        true_negative / (true_negative + false_positive) if true_negative + false_positive else 0.0
     )
-    return sensitivity, specificity
+    return (sensitivity, specificity)
 
 
 def confusion_at_threshold(
     labels: np.ndarray, scores: np.ndarray, threshold: float
 ) -> dict[str, int]:
-    """Two-by-two table at a probability threshold."""
     target = as_float_array(labels)
     values = as_float_array(scores)
     predicted = values >= threshold
@@ -84,7 +67,6 @@ def confusion_at_threshold(
 
 
 def roc_curve(labels: np.ndarray, scores: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Operating points of the ROC curve at every distinct score."""
     target = as_float_array(labels)
     values = as_float_array(scores)
     thresholds = np.unique(values)[::-1]
@@ -94,4 +76,4 @@ def roc_curve(labels: np.ndarray, scores: np.ndarray) -> tuple[np.ndarray, np.nd
         sensitivities[index], specificities[index] = sensitivity_specificity(
             target, values, float(cut)
         )
-    return thresholds, sensitivities, specificities
+    return (thresholds, sensitivities, specificities)

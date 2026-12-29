@@ -1,14 +1,3 @@
-"""Cross-modal gated attention fusion (CGA-Fuse).
-
-The reliability gate is multiplicative and applied before attention, so an
-unreliable layer is filtered rather than reweighted: it cannot influence the
-attention weights, and its contribution can be driven to zero. The query comes
-from the patient-level context vector and the keys and values from the gated
-tokens.
-
-Ref: Sec. 4.6, Algorithm 1 lines 10-13 and Table 10.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -24,7 +13,6 @@ PLAIN_ATTENTION = "plain_attention"
 ADDITIVE_GATING = "additive_gating"
 CONCATENATION = "concatenation"
 LATE_FUSION = "late_fusion"
-
 FUSION_STRATEGIES: tuple[str, ...] = (
     GATED_BEFORE,
     GATED_AFTER,
@@ -37,16 +25,12 @@ FUSION_STRATEGIES: tuple[str, ...] = (
 
 @dataclass(frozen=True)
 class FusionOutput:
-    """Fused representation, attention weights and the gate actually applied."""
-
     fused: Tensor
     attention: Tensor
     gate_applied: Tensor
 
 
 class GatedCrossLayerAttention(nn.Module):
-    """Permutation-equivariant, monotonic aggregation over layer tokens."""
-
     def __init__(self, hidden_dim: int, mode: str = GATED_BEFORE) -> None:
         super().__init__()
         if mode not in FUSION_STRATEGIES:
@@ -84,14 +68,13 @@ class GatedCrossLayerAttention(nn.Module):
     ) -> tuple[Tensor, Tensor]:
         query = self.query(context).unsqueeze(1)
         keys = self.key(tokens)
-        logits = torch.matmul(query, keys.transpose(1, 2)).squeeze(1) / (self.hidden_dim**0.5)
+        logits = torch.matmul(query, keys.transpose(1, 2)).squeeze(1) / self.hidden_dim**0.5
         weights = self._masked_attention(logits, token_valid)
         values = self.value(tokens)
         fused = torch.bmm(weights.unsqueeze(1), values).squeeze(1)
-        return fused, weights
+        return (fused, weights)
 
     def _layer_pool(self, tokens: Tensor, layer_of_token: Tensor) -> Tensor:
-        """Mean token of each layer, shaped ``(batch, layers, hidden)``."""
         batch = tokens.shape[0]
         pooled = torch.zeros(
             batch, self.layer_count, self.hidden_dim, device=tokens.device, dtype=tokens.dtype
@@ -136,7 +119,6 @@ class GatedCrossLayerAttention(nn.Module):
             return self._concatenation(tokens, layer_of_token, observed)
         if self.mode == LATE_FUSION:
             return self._late_fusion(tokens, layer_of_token, observed)
-
         additive = self.mode == ADDITIVE_GATING
         gated = self._gated_tokens(tokens, layer_of_token, gate, additive)
         context = gated.mean(dim=1) + self.context.unsqueeze(0)
@@ -144,7 +126,7 @@ class GatedCrossLayerAttention(nn.Module):
         if self.mode == GATED_AFTER:
             layer_gate = gate[:, layer_of_token]
             weights = self._masked_attention(
-                torch.log(weights.clamp_min(1e-9)) + torch.log(layer_gate.clamp_min(1e-9)),
+                torch.log(weights.clamp_min(1e-09)) + torch.log(layer_gate.clamp_min(1e-09)),
                 token_valid,
             )
             values = self.value(tokens)

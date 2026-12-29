@@ -1,17 +1,3 @@
-"""Public-cohort registry, eligibility, outcome construction and loaders.
-
-The retrospective supporting cohort (4,712 records) and the independent external
-cohort (1,084 records) are assembled from publicly available, openly accessible
-data: TCGA-KIRC, CPTAC-CCRCC, ICGC RECA-EU, cBioPortal studies, public GEO and
-ArrayExpress series, and published supplementary transcriptomes of eligible
-first-line combination trials. This module records those sources with their
-contributed counts, implements the inclusion criteria and the six-month primary
-refractoriness rule of Sec. 4.1-4.2 and Notes 1-2, and reads or writes the
-derived feature matrices and labels used by the pipeline.
-
-Ref: Sec. 4.1-4.2, Note 1, Note 2, Tables 1 and 23, Data Availability.
-"""
-
 from __future__ import annotations
 
 import calendar
@@ -34,8 +20,6 @@ DERIVED_FORMAT: Final[str] = "fm-morph-derived-v1"
 
 @dataclass(frozen=True)
 class SourceAccession:
-    """One named public accession or supplementary source."""
-
     accession: str
     collection: str
     repository: str
@@ -45,8 +29,6 @@ class SourceAccession:
 
 @dataclass(frozen=True)
 class SourceCollection:
-    """One public source collection, with its declared record count."""
-
     key: str
     title: str
     repository_class: str
@@ -112,7 +94,6 @@ SOURCE_COLLECTIONS: Final[tuple[SourceCollection, ...]] = (
         311,
     ),
 )
-
 SOURCE_ACCESSIONS: Final[tuple[SourceAccession, ...]] = (
     SourceAccession("TCGA-KIRC", "collection_1", "GDC", 530, "open-tier gene-level matrices"),
     SourceAccession("CPTAC-CCRCC", "collection_1", "TCIA", 110, "open public release"),
@@ -167,13 +148,10 @@ SOURCE_ACCESSIONS: Final[tuple[SourceAccession, ...]] = (
     SourceAccession("GSE29609", "external_H", "GEO", 39),
     SourceAccession("GSE12606", "external_H", "GEO", 6),
 )
-
 CURATION_NOTES: Final[tuple[tuple[str, str], ...]] = (
     (
         "GSE105288 / GSE105261",
-        "SuperSeries and SubSeries pair; GSE105261 is listed in External source H and "
-        "GSE105288 in Collection 1. The loader deduplicates on patient/sample accession so a "
-        "record cannot enter two cohorts.",
+        "SuperSeries and SubSeries pair; GSE105261 is listed in External source H and GSE105288 in Collection 1. The loader deduplicates on patient/sample accession so a record cannot enter two cohorts.",
     ),
     ("GSE76207", "the series reports samples; 59 patients contribute one record each."),
     ("GSE85258", "primary and metastatic samples from paired patients count once per patient."),
@@ -182,11 +160,9 @@ CURATION_NOTES: Final[tuple[tuple[str, str], ...]] = (
     ("GSE53000", "9 patients despite 54 sampled tumour regions; counted per patient."),
     (
         "JAVELIN Renal 101",
-        "442 combination-arm patients are counted; the other 108 Collection 5 records come "
-        "from published supplementary transcriptomes of other eligible first-line trials.",
+        "442 combination-arm patients are counted; the other 108 Collection 5 records come from published supplementary transcriptomes of other eligible first-line trials.",
     ),
 )
-
 _SITE_CODES: Final[dict[str, str]] = {
     "collection_1": "A",
     "collection_2": "B",
@@ -201,7 +177,6 @@ _REGIONS: Final[dict[str, str]] = {
     **{site.code: site.region for site in registry.SITES},
     **{site.code: "external" for site in registry.EXTERNAL_SITES},
 }
-
 INEFFECTIVENESS_REASONS: Final[frozenset[str]] = frozenset(
     {
         "inefficacy",
@@ -220,8 +195,6 @@ UNKNOWN_REASONS: Final[frozenset[str]] = frozenset({"", "unknown", "missing", "n
 
 @dataclass(frozen=True)
 class CuratedRecord:
-    """Curated public-source metadata before eligibility and outcome construction."""
-
     patient_id: str
     accession: str
     collection: str
@@ -231,7 +204,7 @@ class CuratedRecord:
     metastatic: bool = True
     first_line: bool = True
     prior_systemic_therapy: bool = False
-    single_agent_first_line: bool = False
+    single_drug_first_line: bool = False
     follow_up_months: float = 6.0
     specimen_date: dt.date | None = None
     assay_qc_passed: bool = True
@@ -248,7 +221,6 @@ class CuratedRecord:
 
 
 def source_manifest() -> dict[str, object]:
-    """Descriptors of every public source collection, accession and curation note."""
     return {
         "collections": [
             {
@@ -275,12 +247,10 @@ def source_manifest() -> dict[str, object]:
 
 
 def collection_totals() -> dict[str, int]:
-    """Declared record count per collection, keyed by collection."""
     return {collection.key: collection.records for collection in SOURCE_COLLECTIONS}
 
 
 def accession_record_sums() -> dict[str, int]:
-    """Sum of named accessions per collection where accessions are itemised."""
     totals: dict[str, int] = {}
     for accession in SOURCE_ACCESSIONS:
         totals[accession.collection] = totals.get(accession.collection, 0) + accession.records
@@ -296,7 +266,6 @@ def _add_months(value: dt.date, months: int) -> dt.date:
 
 
 def within_six_months(index_date: dt.date, event_date: dt.date) -> bool:
-    """Whether ``event_date`` lies in the six-month outcome window."""
     return index_date <= event_date <= _add_months(index_date, registry.OUTCOME_WINDOW_MONTHS)
 
 
@@ -305,7 +274,6 @@ def _normalise(value: str) -> str:
 
 
 def normalise_response(value: str) -> str:
-    """Map a RECIST response field to its two-letter code."""
     raw = _normalise(value)
     aliases = {
         "progressive_disease": "PD",
@@ -318,8 +286,7 @@ def normalise_response(value: str) -> str:
 
 
 def is_eligible(record: CuratedRecord) -> bool:
-    """Apply the study inclusion criteria of Sec. 4.1."""
-    if not record.first_line or record.prior_systemic_therapy or record.single_agent_first_line:
+    if not record.first_line or record.prior_systemic_therapy or record.single_drug_first_line:
         return False
     if record.regimen not in registry.REGIMENS:
         return False
@@ -338,27 +305,16 @@ def is_eligible(record: CuratedRecord) -> bool:
 
 
 def classify_outcome(record: CuratedRecord) -> dict[str, int | float | bool]:
-    """Apply the six-month primary refractoriness rule of Note 2.
-
-    A record is refractory when the first-restaging response is progressive
-    disease, or stable disease without subsequent shrinkage validated at the
-    second restaging, and the first-line treatment is stopped for
-    ineffectiveness rather than toxicity within the six-month window. Records
-    stopped for toxicity are not refractory and are flagged separately. When
-    the discontinuation reason is unknown, the record is classified by the
-    treatment end date only if that date lies inside the window.
-    """
     first = normalise_response(record.response_first)
     second = normalise_response(record.response_second)
     if first == "PD":
         refractory_response = second not in {"PR", "CR"}
     elif first == "SD":
-        refractory_response = second in {"SD", "PD"} and not record.subsequent_shrinkage
+        refractory_response = second in {"SD", "PD"} and (not record.subsequent_shrinkage)
     elif first in {"PR", "CR"}:
         refractory_response = False
     else:
         raise ValueError(f"unrecognised first-restaging response {record.response_first!r}")
-
     reason = _normalise(record.discontinuation_reason)
     toxicity = reason in TOXICITY_REASONS
     if reason in INEFFECTIVENESS_REASONS:
@@ -371,7 +327,7 @@ def classify_outcome(record: CuratedRecord) -> dict[str, int | float | bool]:
         within_window = True
     else:
         within_window = within_six_months(record.index_date, record.discontinuation_date)
-    label = int(refractory_response and ineffective and within_window and not toxicity)
+    label = int(refractory_response and ineffective and within_window and (not toxicity))
     return {
         "label": label,
         "refractory_response": refractory_response,
@@ -382,7 +338,6 @@ def classify_outcome(record: CuratedRecord) -> dict[str, int | float | bool]:
 
 
 def primary_refractory_label(record: CuratedRecord) -> int:
-    """Binary six-month primary refractoriness label for one record."""
     return int(cast(int, classify_outcome(record)["label"]))
 
 
@@ -421,7 +376,7 @@ def _parse_record(row: Mapping[str, str]) -> CuratedRecord:
         metastatic=_parse_bool(row.get("metastatic", ""), True),
         first_line=_parse_bool(row.get("first_line", ""), True),
         prior_systemic_therapy=_parse_bool(row.get("prior_systemic_therapy", ""), False),
-        single_agent_first_line=_parse_bool(row.get("single_agent_first_line", ""), False),
+        single_drug_first_line=_parse_bool(row.get("single_drug_first_line", ""), False),
         follow_up_months=float(row.get("follow_up_months", "6") or 6.0),
         specimen_date=_parse_optional_date(row.get("specimen_date", "")),
         assay_qc_passed=_parse_bool(row.get("assay_qc_passed", ""), True),
@@ -448,19 +403,8 @@ def _region_of(collection: str) -> str:
 
 
 def assemble_public_cohort(
-    metadata_csv: pathlib.Path,
-    features_npz: pathlib.Path,
-    cohort_name: str,
+    metadata_csv: pathlib.Path, features_npz: pathlib.Path, cohort_name: str
 ) -> schema.Cohort:
-    """Read curated public metadata and derived matrices, filter and label them.
-
-    The CSV carries one row per curated record with the columns of
-    :class:`CuratedRecord`. The ``.npz`` carries one array per modality aligned
-    to the CSV row order (values for unobserved layers may be ``NaN``) and a
-    ``programme_scores`` array of shape ``(n_records, 3)``. Eligibility and the
-    outcome label are applied here, so the raw curation and the derived label
-    stay separable.
-    """
     with metadata_csv.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     with np.load(features_npz, allow_pickle=False) as payload:
@@ -503,7 +447,6 @@ def assemble_public_cohort(
 def write_derived_cohorts(
     cohorts: Mapping[str, schema.Cohort], directory: pathlib.Path
 ) -> dict[str, object]:
-    """Write derived feature matrices and labels in the released v1 layout."""
     directory.mkdir(parents=True, exist_ok=True)
     manifest_cohorts: dict[str, object] = {}
     for name in sorted(cohorts):
@@ -568,16 +511,12 @@ def write_derived_cohorts(
             "features": features_name,
             "patients": len(cohort.records),
         }
-    manifest: dict[str, object] = {
-        "format": DERIVED_FORMAT,
-        "cohorts": manifest_cohorts,
-    }
+    manifest: dict[str, object] = {"format": DERIVED_FORMAT, "cohorts": manifest_cohorts}
     write_json_atomic(directory / "manifest.json", manifest)
     return manifest
 
 
 def read_derived_cohorts(directory: pathlib.Path) -> dict[str, schema.Cohort]:
-    """Read the derived feature matrices and labels written by this module."""
     manifest = cast(dict[str, Any], read_json(directory / "manifest.json"))
     if manifest.get("format") != DERIVED_FORMAT:
         raise ValueError(f"unsupported derived cohort format {manifest.get('format')!r}")

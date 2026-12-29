@@ -1,8 +1,3 @@
-"""Calibration diagnostics for a scored cohort.
-
-Ref: Sec. 4.10, Table 2 and Table 17.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -18,11 +13,8 @@ from fm_morph.training.loops import Scores
 
 
 def calibration_diagnostics(
-    scores: Scores,
-    reference: np.ndarray | None = None,
-    bins: int = 10,
+    scores: Scores, reference: np.ndarray | None = None, bins: int = 10
 ) -> dict[str, float]:
-    """Slope, intercept, Brier score, skill score, calibration error and curve."""
     slope, intercept = calibration_slope_intercept(scores.label, scores.probability)
     diagnostics = {
         "calibration_slope": slope,
@@ -47,6 +39,5 @@ def calibration_diagnostics(
 
 
 def calibration_by_bin(scores: Scores, bins: int = 10) -> list[dict[str, float]]:
-    """Predicted against observed proportion for each calibration bin."""
     predicted, observed = calibration_curve(scores.label, scores.probability, bins)
     return [{"predicted": float(p), "observed": float(o)} for p, o in zip(predicted, observed)]

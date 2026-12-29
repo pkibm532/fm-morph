@@ -1,13 +1,3 @@
-"""Operating-point selection and application.
-
-The primary operating point maximises the Youden index on the internal
-validation split and is frozen before the independent external cohort is
-scored. The harm-aware alternative, which prices a false negative above a false
-positive, is reported beside it.
-
-Ref: Sec. 2.8, Sec. 4.7.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -25,8 +15,6 @@ from fm_morph.training.loops import Scores
 
 @dataclass(frozen=True)
 class FrozenOperatingPoint:
-    """The selected threshold and the two reported points."""
-
     primary_threshold: float
     primary_sensitivity: float
     primary_specificity: float
@@ -41,7 +29,6 @@ def freeze_operating_point(
     harm_aware_target_specificity: float = 0.878,
     cohort_name: str = "internal_validation",
 ) -> FrozenOperatingPoint:
-    """Select the primary and harm-aware points on the internal validation split."""
     primary = youden_operating_point(selection.label, selection.probability)
     harm = harm_aware_operating_point(
         selection.label, selection.probability, harm_aware_target_specificity
@@ -58,7 +45,6 @@ def freeze_operating_point(
 
 
 def apply_frozen_point(scores: Scores, point: FrozenOperatingPoint) -> dict[str, float]:
-    """Sensitivity, specificity, predictive values and net benefit at the point."""
     from fm_morph.metrics.decision import net_benefit
 
     sensitivity, specificity = sensitivity_specificity(
@@ -66,7 +52,7 @@ def apply_frozen_point(scores: Scores, point: FrozenOperatingPoint) -> dict[str,
     )
     prevalence = float(np.mean(scores.label)) if scores.label.shape[0] else 0.0
     values = predictive_values(sensitivity, specificity, prevalence)
-    values["net_benefit"] = net_benefit(scores.label, scores.probability, 0.30)
+    values["net_benefit"] = net_benefit(scores.label, scores.probability, 0.3)
     values["threshold"] = point.primary_threshold
     return values
 

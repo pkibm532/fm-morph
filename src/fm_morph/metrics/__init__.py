@@ -1,5 +1,3 @@
-"""Discrimination, calibration, decision-curve and inference metrics."""
-
 from fm_morph.metrics.bootstrap import (
     bootstrap_ci,
     paired_bootstrap_difference,
@@ -14,11 +12,7 @@ from fm_morph.metrics.calibration import (
     calibration_slope_intercept,
     expected_calibration_error,
 )
-from fm_morph.metrics.decision import (
-    decision_curve,
-    net_benefit,
-    net_reclassification_improvement,
-)
+from fm_morph.metrics.decision import decision_curve, net_benefit, net_reclassification_improvement
 from fm_morph.metrics.discrimination import (
     area_under_precision_recall,
     area_under_roc,

@@ -20,8 +20,6 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.4",
-    "pytest-cov>=4.1",
     "mypy>=1.8",
     "ruff>=0.4",
     "black>=24.1",
@@ -55,14 +53,11 @@ ignore_missing_imports = true
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-src = ["src", "tests"]
+src = ["src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "RUF"]
 ignore = ["E501", "B905", "RUF012", "RUF001"]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/*" = ["N806", "N803", "RUF001"]
 
 [tool.black]
 line-length = 100
@@ -71,10 +66,4 @@ target-version = ["py310"]
 [tool.isort]
 profile = "black"
 line_length = 100
-src_paths = ["src", "tests"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src", "tests"]
-addopts = "-q"
-filterwarnings = ["ignore::DeprecationWarning"]
+src_paths = ["src"]

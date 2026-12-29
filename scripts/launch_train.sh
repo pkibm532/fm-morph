@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Train one configuration. Set FM_MORPH_GPUS to the process count for torchrun.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

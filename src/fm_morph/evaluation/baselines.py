@@ -1,12 +1,3 @@
-"""Comparator models.
-
-Every comparator is fitted on the identical patient-level split with the
-identical metric set. Quoted standard-of-care strata are applied from their
-published definitions; reproduced baselines are fitted here.
-
-Ref: Sec. 2.2 and Sec. 4.10.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -23,11 +14,10 @@ from fm_morph.data.schema import Cohort, PatientRecord
 from fm_morph.utils.numerics import logistic
 
 IMDC_SCORE = {"favourable": 0.34, "intermediate": 0.52, "poor": 0.68}
-MSKCC_SCORE = {"favourable": 0.31, "intermediate": 0.50, "poor": 0.66}
+MSKCC_SCORE = {"favourable": 0.31, "intermediate": 0.5, "poor": 0.66}
 
 
 def clinical_features(records: tuple[PatientRecord, ...]) -> np.ndarray:
-    """Clinical and risk-stratum descriptors used by the clinical comparators."""
     rows = []
     for record in records:
         rows.append(
@@ -44,10 +34,8 @@ def clinical_features(records: tuple[PatientRecord, ...]) -> np.ndarray:
 
 
 def molecular_features(
-    records: tuple[PatientRecord, ...],
-    statistics: PreprocessingStatistics,
+    records: tuple[PatientRecord, ...], statistics: PreprocessingStatistics
 ) -> np.ndarray:
-    """Layer-level aggregates, one block per observed layer."""
     rows = []
     for record in records:
         vector: list[float] = []
@@ -68,8 +56,6 @@ def modality_block(features: np.ndarray, modality: str) -> np.ndarray:
 
 @dataclass(frozen=True)
 class BaselineSpec:
-    """One comparator: its name, whether it is quoted or reproduced, and its fitter."""
-
     name: str
     quoted: bool
     builder: Callable[[], Callable[[np.ndarray, np.ndarray], Callable[[np.ndarray], np.ndarray]]]
@@ -103,14 +89,6 @@ class _GradientBoosted:
 
 
 class _CoxProportionalHazards:
-    """Breslow partial likelihood fitted by Newton steps on the risk scale.
-
-    The endpoint is binary, so the event indicator carries the ordering: events
-    are placed before non-events and the partial likelihood reduces to a
-    conditional logistic form, which is the degenerate case of the same
-    estimator.
-    """
-
     def __init__(self, iterations: int = 200, learning_rate: float = 0.1) -> None:
         self.iterations = iterations
         self.learning_rate = learning_rate
@@ -164,14 +142,9 @@ class _LateFusion:
 def _quoted(
     table: dict[str, float],
 ) -> Callable[[], Callable[[np.ndarray, np.ndarray], Callable[[np.ndarray], np.ndarray]]]:
-    """A quoted risk-stratum definition, applied rather than fitted.
-
-    The clinical feature block encodes the stratum as two indicators: column 0
-    marks poor risk, column 1 marks favourable risk and the remainder is the
-    intermediate stratum.
-    """
 
     def builder() -> Callable[[np.ndarray, np.ndarray], Callable[[np.ndarray], np.ndarray]]:
+
         def fit(features: np.ndarray, label: np.ndarray) -> Callable[[np.ndarray], np.ndarray]:
             del features, label
 
@@ -190,13 +163,6 @@ def _quoted(
 
 
 def _pdl1() -> Callable[[np.ndarray, np.ndarray], Callable[[np.ndarray], np.ndarray]]:
-    """Single-marker comparator.
-
-    ENGINEERING_DEFAULT: PD-L1 immunohistochemistry is not one of the five
-    molecular layers, so the comparator is scored from the myeloid programme
-    block of the deconvolution layer, which is the available single marker that
-    carries the same direction of effect.
-    """
 
     def fit(features: np.ndarray, label: np.ndarray) -> Callable[[np.ndarray], np.ndarray]:
         block = modality_block(features, registry.DECONVOLUTION)
@@ -250,7 +216,6 @@ BASELINE_REGISTRY: tuple[BaselineSpec, ...] = (
 def combined_features(
     records: tuple[PatientRecord, ...], statistics: PreprocessingStatistics
 ) -> np.ndarray:
-    """Clinical and molecular features side by side, the documented comparator input."""
     return np.concatenate(
         [clinical_features(records), molecular_features(records, statistics)], axis=1
     )
@@ -262,7 +227,6 @@ def fit_and_score_baselines(
     statistics: PreprocessingStatistics,
     include: tuple[str, ...] | None = None,
 ) -> dict[str, np.ndarray]:
-    """Fit every comparator on the training portion and score the test portion."""
     train_features = combined_features(train.records, statistics)
     test_features = combined_features(test.records, statistics)
     outputs: dict[str, np.ndarray] = {}

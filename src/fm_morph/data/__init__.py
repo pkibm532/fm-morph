@@ -1,4 +1,4 @@
-"""Cohort schema, synthetic generator, preprocessing, splitting and loaders."""
+from __future__ import annotations
 
 from fm_morph.data.dataset import ModalityBatch, MultiOmicsDataset, collate_records, record_tensor
 from fm_morph.data.deconvolution import (
@@ -41,15 +41,6 @@ from fm_morph.data.splitting import (
     split_cohort,
     stratified_patient_split,
 )
-from fm_morph.data.synthetic import (
-    SyntheticCohortParameters,
-    calibrate_latent_correlation,
-    generate_cohort,
-    largest_remainder,
-    phenotype_mask,
-    phenotype_prevalence_from_latent,
-    stratum_event_rate_from_latent,
-)
 
 __all__ = [
     "CURATION_NOTES",
@@ -66,21 +57,15 @@ __all__ = [
     "PreprocessingStatistics",
     "ResourceDescriptor",
     "SplitAssignment",
-    "SyntheticCohortParameters",
     "assemble_public_cohort",
-    "calibrate_latent_correlation",
     "classify_outcome",
     "collate_records",
     "collection_totals",
     "cross_omic_consistency",
     "feature_widths",
     "fit_preprocessing",
-    "generate_cohort",
     "is_eligible",
-    "largest_remainder",
     "leakage_report",
-    "phenotype_mask",
-    "phenotype_prevalence_from_latent",
     "primary_refractory_label",
     "programme_scores",
     "raw_dimensions",
@@ -90,7 +75,6 @@ __all__ = [
     "split_cohort",
     "standardise_scores",
     "stratified_patient_split",
-    "stratum_event_rate_from_latent",
     "transform_layer",
     "transform_record",
     "variance_stabilise",

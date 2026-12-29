@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# Resolve the public resource descriptors and create the working directories.
-# No patient-level payload is downloaded or redistributed. When the curated
-# public-source tables are provided through FM_MORPH_PUBLIC_RETROSPECTIVE_CSV,
-# FM_MORPH_PUBLIC_RETROSPECTIVE_NPZ, FM_MORPH_PUBLIC_EXTERNAL_CSV and
-# FM_MORPH_PUBLIC_EXTERNAL_NPZ, the derived feature matrices and labels are
-# assembled locally under data/derived/.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -12,7 +12,7 @@ RUN apt-get update \
 
 COPY requirements.txt environment.yml ./
 RUN pip install --upgrade pip \
-    && grep -v -E '^(pytest|mypy|ruff|black|isort)' requirements.txt > runtime-requirements.txt \
+    && grep -v -E '^(mypy|ruff|black|isort)' requirements.txt > runtime-requirements.txt \
     && pip install -r runtime-requirements.txt \
     && rm runtime-requirements.txt
 
@@ -20,7 +20,6 @@ COPY pyproject.toml README.md LICENSE NOTICE ./
 COPY src ./src
 COPY configs ./configs
 COPY scripts ./scripts
-COPY tests ./tests
 
 RUN pip install -e .
 

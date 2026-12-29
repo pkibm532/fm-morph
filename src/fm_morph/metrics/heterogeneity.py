@@ -1,19 +1,9 @@
-"""Between-collection heterogeneity and dispersion.
-
-The source-collection consistency summary of Table 6 reports the spread of the
-source-level areas and the share of variance attributable to between-source
-heterogeneity.
-
-Ref: Sec. 2.3 and Table 6.
-"""
-
 from __future__ import annotations
 
 import numpy as np
 
 
 def site_dispersion(effects: np.ndarray) -> float:
-    """Maximum minus minimum of the site-level estimates."""
     values = np.asarray(effects, dtype=np.float64)
     if values.size == 0:
         return 0.0
@@ -21,7 +11,6 @@ def site_dispersion(effects: np.ndarray) -> float:
 
 
 def heterogeneity_i_squared(effects: np.ndarray, variances: np.ndarray) -> dict[str, float]:
-    """DerSimonian-Laird I-squared from per-site effects and their variances."""
     values = np.asarray(effects, dtype=np.float64)
     within = np.asarray(variances, dtype=np.float64)
     if values.shape != within.shape:
@@ -46,7 +35,6 @@ def heterogeneity_i_squared(effects: np.ndarray, variances: np.ndarray) -> dict[
 
 
 def pooled_effect(effects: np.ndarray, variances: np.ndarray) -> float:
-    """Inverse-variance pooled estimate across sites."""
     values = np.asarray(effects, dtype=np.float64)
     within = np.asarray(variances, dtype=np.float64)
     weights = 1.0 / np.clip(within, 1e-12, None)

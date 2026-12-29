@@ -1,5 +1,3 @@
-"""Numerical helpers shared by the metrics and evaluation stacks."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -17,12 +15,11 @@ def logistic(linear: np.ndarray | float) -> np.ndarray:
 
 
 def logit(probability: np.ndarray) -> np.ndarray:
-    clipped = np.clip(np.asarray(probability, dtype=np.float64), 1e-9, 1.0 - 1e-9)
+    clipped = np.clip(np.asarray(probability, dtype=np.float64), 1e-09, 1.0 - 1e-09)
     return np.log(clipped / (1.0 - clipped))
 
 
 def rankdata_average(values: np.ndarray) -> np.ndarray:
-    """Average ranks with ties receiving the mean of their position block."""
     order = np.argsort(values, kind="mergesort")
     ranks = np.empty(values.shape[0], dtype=np.float64)
     sorted_values = values[order]

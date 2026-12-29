@@ -1,8 +1,5 @@
-"""Typed experiment configuration loaded from YAML with dotted overrides."""
-
 from __future__ import annotations
 
-import dataclasses
 import pathlib
 from dataclasses import dataclass, field
 from typing import Any, TypeVar
@@ -14,10 +11,7 @@ T = TypeVar("T")
 
 @dataclass(frozen=True)
 class DataConfig:
-    """Cohort and preprocessing settings."""
-
-    cohort_source: str = "synthetic"
-    synthetic_patients: int = 4712
+    derived_dir: str = "data/derived"
     external_patients: int = 1084
     split_seed: int = 20260101
     development: int = 3298
@@ -32,13 +26,10 @@ class DataConfig:
     missingness_mode: str = "observed"
     imputation: str = "none"
     drop_modalities: tuple[str, ...] = ()
-    derived_dir: str = ""
 
 
 @dataclass(frozen=True)
 class ModelConfig:
-    """FM-MORPH architecture settings."""
-
     fusion: str = "gated_attention_before"
     tokenisation: str = "intrinsic_dimension_proportional"
     core_modality: str = "transcriptome"
@@ -58,14 +49,12 @@ class ModelConfig:
 
 @dataclass(frozen=True)
 class TrainConfig:
-    """Optimisation settings."""
-
     batch_size: int = 32
     grad_accumulation: int = 4
     world_size: int = 1
     epochs: int = 60
-    learning_rate: float = 3e-4
-    weight_decay: float = 1e-2
+    learning_rate: float = 0.0003
+    weight_decay: float = 0.01
     warmup_fraction: float = 0.05
     scheduler: str = "cosine"
     precision: str = "bf16"
@@ -82,8 +71,6 @@ class TrainConfig:
 
 @dataclass(frozen=True)
 class ExperimentConfig:
-    """One named experiment."""
-
     name: str = "main"
     seed: int = 20260101
     device: str = "cpu"
@@ -95,7 +82,6 @@ class ExperimentConfig:
 
 
 def _coerce(value: Any) -> Any:
-    """Cast dotted-override strings to the type of the field they replace."""
     if not isinstance(value, str):
         return value
     lowered = value.lower()
@@ -116,7 +102,7 @@ def _coerce(value: Any) -> Any:
 
 
 def _build(cls: type[T], payload: dict[str, Any]) -> T:
-    names = {field.name for field in dataclasses.fields(cls)}  # type: ignore[arg-type]
+    names = set(getattr(cls, "__dataclass_fields__", {}))
     unknown = set(payload) - names
     if unknown:
         raise KeyError(f"{cls.__name__} received unknown keys: {sorted(unknown)}")
@@ -139,7 +125,6 @@ def _apply_override(payload: dict[str, Any], dotted: str) -> None:
 
 
 def load_config(path: pathlib.Path, overrides: tuple[str, ...] = ()) -> ExperimentConfig:
-    """Read a YAML configuration and apply dotted overrides."""
     payload = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
         raise TypeError(f"{path} does not contain a mapping at the top level")

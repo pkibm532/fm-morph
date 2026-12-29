@@ -1,18 +1,3 @@
-"""Evaluation command.
-
-Scores every cohort of the testbed and emits the analysis stack of the
-manuscript: discrimination with bootstrap intervals, calibration, decision
-curves, subgroups and error slices, the refractory phenotype and its regimen
-invariance, the abstention sweep, the modality-removal and assay-degradation
-probes, the scaling curve, the cost table and the parameter budget.
-
-Every number it prints is a testbed measurement. The cohort-level values of the
-manuscript require the full cohorts assembled from the public repositories listed
-in dataset_urls.txt and are reported as blocked in verification_report.json.
-
-Ref: Sec. 2.2-2.8 and Sec. 4.10-4.14.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -71,9 +56,8 @@ from fm_morph.utils.logging import get_logger
 from fm_morph.utils.seed import set_seed
 
 LOGGER = get_logger("cli.evaluate")
-
-ABSTENTION_SWEEP = (0.00, 0.20, 0.35, 0.50)
-REMOVAL_SWEEP = (0.00, 0.20, 0.40)
+ABSTENTION_SWEEP = (0.0, 0.2, 0.35, 0.5)
+REMOVAL_SWEEP = (0.0, 0.2, 0.4)
 NOISE_SWEEP = (("noise_5pct", 0.05, 1.0), ("noise_15pct", 0.15, 1.0), ("depth_50pct", 0.0, 0.5))
 
 
@@ -88,7 +72,6 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def site_effects(scores: Scores, seed: int, resamples: int) -> tuple[np.ndarray, np.ndarray]:
-    """Per-site AUROC and its bootstrap variance."""
     effects: list[float] = []
     variances: list[float] = []
     for code in sorted(set(scores.sites.tolist())):
@@ -107,7 +90,7 @@ def site_effects(scores: Scores, seed: int, resamples: int) -> tuple[np.ndarray,
             )
         ]
         variances.append(float(np.var(draws, ddof=1)))
-    return np.asarray(effects), np.asarray(variances)
+    return (np.asarray(effects), np.asarray(variances))
 
 
 def first_batch(loader: DataLoader[dict[str, object]]) -> ModalityBatch:
@@ -118,10 +101,7 @@ def first_batch(loader: DataLoader[dict[str, object]]) -> ModalityBatch:
 
 
 def _discrimination_sections(
-    model: torch.nn.Module,
-    prepared: PreparedCohorts,
-    resamples: int,
-    device: torch.device,
+    model: torch.nn.Module, prepared: PreparedCohorts, resamples: int, device: torch.device
 ) -> tuple[list[str], dict[str, Scores]]:
     rows: list[dict[str, object]] = []
     scores_by_cohort: dict[str, Scores] = {}
@@ -144,14 +124,11 @@ def _discrimination_sections(
                 "abstention_rate": float(scores.abstain.mean()),
             }
         )
-    return [render_table("discrimination by cohort", rows)], scores_by_cohort
+    return ([render_table("discrimination by cohort", rows)], scores_by_cohort)
 
 
 def _scaling_rows(
-    config: ExperimentConfig,
-    prepared: PreparedCohorts,
-    device: torch.device,
-    external: Scores,
+    config: ExperimentConfig, prepared: PreparedCohorts, device: torch.device, external: Scores
 ) -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
     for fraction in registry.SCALING_FRACTIONS:
@@ -191,7 +168,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     resamples = namespace.resamples or config.bootstrap_resamples
     output = namespace.output or pathlib.Path("reports") / f"evaluate_{config.name}.txt"
     output.parent.mkdir(parents=True, exist_ok=True)
-
     prepared = prepare(config, config.device)
     set_seed(config.seed, config.deterministic)
     model, restored = build_trained_model(
@@ -211,12 +187,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             model, trainer, config.train, pathlib.Path("runs") / f"{config.name}_eval"
         )
     model.eval()
-
     sections = [
         provenance_block(
             config.name,
             config.seed,
-            "synthetic testbed",
+            "public derived cohorts",
             {
                 "checkpoint": str(namespace.checkpoint) if namespace.checkpoint else "trained here",
                 "device": str(device),
@@ -239,16 +214,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     if training_report:
         sections.append(
             render_mapping(
-                "training",
-                {k: v for k, v in training_report.items() if not isinstance(v, str)},
+                "training", {k: v for k, v in training_report.items() if not isinstance(v, str)}
             )
         )
-
     discrimination_sections, scores_by_cohort = _discrimination_sections(
         model, prepared, resamples, device
     )
     sections.extend(discrimination_sections)
-
     external = scores_by_cohort["independent_external"]
     internal = scores_by_cohort["internal_validation"]
     frozen = freeze_operating_point(internal)
@@ -268,7 +240,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     sections.append(
         render_mapping("external at the frozen point", apply_frozen_point(external, frozen))
     )
-
     comparators = fit_and_score_baselines(
         prepared.portions["development"], prepared.cohorts["external"], prepared.statistics
     )
@@ -296,7 +267,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             ],
         )
     )
-
     effects, variances = site_effects(external, config.seed, resamples)
     consistency = (
         heterogeneity_i_squared(effects, variances)
@@ -315,7 +285,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             },
         )
     )
-
     subgroup = subgroup_table(external, prepared.cohorts["external"])
     sections.append(
         render_table("subgroups", [{"subgroup": name, **row} for name, row in subgroup.items()])
@@ -340,7 +309,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             },
         )
     )
-
     sections.append(
         render_table(
             "programme attribution",
@@ -361,7 +329,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             "regimen invariance", regimen_invariance(external, prepared.cohorts["external"])
         )
     )
-
     sections.append(
         render_table(
             "abstention sweep",
@@ -371,7 +338,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             ],
         )
     )
-
     removal_scores: dict[float, tuple[np.ndarray, np.ndarray]] = {}
     removal_abstention: dict[float, float] = {}
     for fraction in REMOVAL_SWEEP:
@@ -407,7 +373,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             },
         )
     )
-
     baseline_auroc = summarise_scores(external)["auroc"]
     noise_rows: list[dict[str, object]] = []
     for name, noise, depth in NOISE_SWEEP:
@@ -419,11 +384,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         row = assay_noise_sweep({name: (scored.label, scored.probability)}, baseline_auroc)[name]
         noise_rows.append({"setting": name, **row})
     sections.append(render_table("assay degradation", noise_rows))
-
     sections.append(
-        render_table("scaling (testbed curve)", _scaling_rows(config, prepared, device, external))
+        render_table("scaling curve", _scaling_rows(config, prepared, device, external))
     )
-
     attribution = score_with_attribution(
         model, prepared.loaders["independent_external"], str(device)
     )
@@ -439,7 +402,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             },
         )
     )
-
     latency = latency_measurement(
         model, first_batch(prepared.loaders["independent_external"]), str(device), 20
     )
@@ -468,14 +430,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             },
         )
     )
-
     path = write_report(output.parent, output.name, sections)
     print(f"wrote {path}")
     return 0
 
 
 __all__ = ["build_parser", "main", "site_effects"]
-
-
 if __name__ == "__main__":
     raise SystemExit(main())

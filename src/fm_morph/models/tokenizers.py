@@ -1,35 +1,39 @@
-"""Unified layer tokenisation.
-
-Every layer is mapped into one shared token space. The number of tokens a layer
-receives follows the tokenisation scheme: raw-dimensionality proportional,
-equal tokens per layer, intrinsic-dimension proportional (the selected scheme)
-or a single pooled token per layer.
-
-Ref: Sec. 4.6 and Table 11.
-"""
-
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import torch
 from torch import Tensor, nn
 
 from fm_morph import registry
-from fm_morph.data.synthetic import largest_remainder
+
+
+def largest_remainder(total: int, weights: dict[str, int]) -> dict[str, int]:
+    declared = sum(weights.values())
+    if declared <= 0:
+        raise ValueError("weights must carry a positive total")
+    raw = {key: value / declared * total for key, value in weights.items()}
+    integer = {key: math.floor(value) for key, value in raw.items()}
+    deficit = total - sum(integer.values())
+    for key in sorted(raw, key=lambda item: (-(raw[item] - integer[item]), item)):
+        if deficit == 0:
+            break
+        integer[key] += 1
+        deficit -= 1
+    return integer
+
 
 RAW_PROPORTIONAL = "raw_dimensionality_proportional"
 EQUAL_TOKENS = "equal_tokens_per_layer"
 INTRINSIC_PROPORTIONAL = "intrinsic_dimension_proportional"
 SINGLE_POOLED = "single_pooled_token"
-
 TOKENISATION_SCHEMES: tuple[str, ...] = (
     RAW_PROPORTIONAL,
     EQUAL_TOKENS,
     INTRINSIC_PROPORTIONAL,
     SINGLE_POOLED,
 )
-
 _SCHEME_TOTALS: dict[str, int] = {
     RAW_PROPORTIONAL: registry.TOKENS_RAW_PROPORTIONAL,
     EQUAL_TOKENS: registry.TOKENS_EQUAL_PER_LAYER,
@@ -39,7 +43,6 @@ _SCHEME_TOTALS: dict[str, int] = {
 
 
 def scheme_weights(scheme: str, raw_widths: dict[str, int]) -> dict[str, int]:
-    """Relative token budget of each layer under a tokenisation scheme."""
     if scheme == RAW_PROPORTIONAL:
         return {modality: max(1, raw_widths[modality]) for modality in registry.MODALITIES}
     if scheme == EQUAL_TOKENS:
@@ -55,7 +58,6 @@ def scheme_weights(scheme: str, raw_widths: dict[str, int]) -> dict[str, int]:
 
 
 def token_counts(scheme: str, raw_widths: dict[str, int], scale: float = 1.0) -> dict[str, int]:
-    """Per-layer token counts for a patient with every layer observed."""
     if scheme == SINGLE_POOLED:
         return dict.fromkeys(registry.MODALITIES, 1)
     weights = scheme_weights(scheme, raw_widths)
@@ -65,8 +67,6 @@ def token_counts(scheme: str, raw_widths: dict[str, int], scale: float = 1.0) ->
 
 @dataclass(frozen=True)
 class TokenisedLayers:
-    """Flat token sequence with the layer each token came from."""
-
     tokens: Tensor
     layer_of_token: Tensor
     token_valid: Tensor
@@ -77,8 +77,6 @@ class TokenisedLayers:
 
 
 class LayerAdapter(nn.Module):
-    """Maps one layer's measurement vector to a fixed number of tokens."""
-
     def __init__(self, in_dim: int, tokens: int, hidden_dim: int) -> None:
         super().__init__()
         self.in_dim = in_dim
@@ -102,8 +100,6 @@ class LayerAdapter(nn.Module):
 
 
 class UnifiedTokeniser(nn.Module):
-    """Shared token space across the five molecular layers."""
-
     def __init__(
         self,
         raw_widths: dict[str, int],
@@ -150,17 +146,8 @@ class UnifiedTokeniser(nn.Module):
         return adapter
 
     def forward(
-        self,
-        features: dict[str, Tensor],
-        observed: Tensor,
-        core_tokens: Tensor,
+        self, features: dict[str, Tensor], observed: Tensor, core_tokens: Tensor
     ) -> TokenisedLayers:
-        """Build the flat token sequence.
-
-        ``core_tokens`` carries the core layer's backbone tokens of shape
-        ``(batch, core_width, hidden)``; every other layer is adapted from its
-        raw measurement through a dimension-proportional adapter.
-        """
         blocks: list[Tensor] = []
         layer_of_token: list[int] = []
         valid_blocks: list[Tensor] = []
@@ -185,7 +172,6 @@ class UnifiedTokeniser(nn.Module):
     def reconstruct_supporting(
         self, features: dict[str, Tensor], observed: Tensor, masks: dict[str, Tensor]
     ) -> dict[str, Tensor]:
-        """Decode each supporting layer from its own masked input."""
         predictions: dict[str, Tensor] = {}
         for modality in registry.MODALITIES:
             if modality == self.core_modality:
@@ -199,7 +185,6 @@ class UnifiedTokeniser(nn.Module):
     def layer_programmes(
         self, features: dict[str, Tensor], observed: Tensor, core_programmes: Tensor
     ) -> Tensor:
-        """Programme vector proposed by each layer, shaped ``(batch, layers, 3)``."""
         batch = core_programmes.shape[0]
         output = torch.zeros(
             batch,

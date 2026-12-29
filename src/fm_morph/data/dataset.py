@@ -1,15 +1,7 @@
-"""Torch dataset and collation over multi-omics records.
-
-A record is presented as one zero-filled vector per layer plus an observation
-mask, so the fusion consumes only the layers that were measured.
-
-Ref: Sec. 4.3-4.4.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import cast
+from typing import Any, cast
 
 import numpy as np
 import torch
@@ -23,8 +15,6 @@ from fm_morph.data.schema import Cohort, PatientRecord
 
 @dataclass(frozen=True)
 class ModalityBatch:
-    """A collated mini-batch."""
-
     features: dict[str, Tensor]
     mask: Tensor
     label: Tensor
@@ -48,13 +38,8 @@ class ModalityBatch:
 
 
 class MultiOmicsDataset(Dataset[dict[str, object]]):
-    """One item per patient record; missing layers are zero with mask zero."""
-
     def __init__(
-        self,
-        records: Cohort,
-        statistics: PreprocessingStatistics,
-        widths: dict[str, int],
+        self, records: Cohort, statistics: PreprocessingStatistics, widths: dict[str, int]
     ) -> None:
         self.records = records.records
         self.statistics = statistics
@@ -88,14 +73,18 @@ class MultiOmicsDataset(Dataset[dict[str, object]]):
 
 
 def collate_records(items: list[dict[str, object]]) -> ModalityBatch:
-    """Stack per-record dictionaries into one batch."""
     first = items[0]
     feature_map = first["features"]
     if not isinstance(feature_map, dict):
         raise TypeError("record features must be a mapping")
     names = list(feature_map)
     features = {
-        name: torch.stack([torch.as_tensor(item["features"][name]) for item in items])  # type: ignore[index]
+        name: torch.stack(
+            [
+                torch.as_tensor(cast(Any, cast(dict[str, Any], item["features"])[name]))
+                for item in items
+            ]
+        )
         for name in names
     }
     mask = torch.stack([torch.as_tensor(item["mask"]) for item in items])
@@ -114,6 +103,5 @@ def collate_records(items: list[dict[str, object]]) -> ModalityBatch:
 def record_tensor(
     record: PatientRecord, statistics: PreprocessingStatistics, widths: dict[str, int]
 ) -> ModalityBatch:
-    """Wrap a single record as a batch of one, for inference-time scoring."""
     dataset = MultiOmicsDataset(Cohort("single", (record,)), statistics, widths)
     return collate_records([dataset[0]])

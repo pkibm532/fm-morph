@@ -1,13 +1,3 @@
-"""Robustness probes: modality removal, assay degradation and imputation.
-
-Systematic modality removal is applied at the patient level to the stated
-fraction of randomly selected records and the removed layer is not imputed.
-Assay noise is applied at the raw measurement level before preprocessing so the
-model sees the degradation the way it would in practice.
-
-Ref: Sec. 2.6, Tables 4, S8 and S9.
-"""
-
 from __future__ import annotations
 
 import dataclasses
@@ -22,11 +12,6 @@ from fm_morph.training.loops import Scores
 def remove_modalities(
     cohort: Cohort, fraction: float, seed: int, modalities: tuple[str, ...] | None = None
 ) -> Cohort:
-    """Drop a random subset of observed layers from the stated record fraction.
-
-    The removed layer is not imputed: the record simply carries fewer observed
-    layers, which is what the fusion consumes.
-    """
     if not 0.0 <= fraction < 1.0:
         raise ValueError("fraction must lie in [0, 1)")
     rng = np.random.default_rng(seed)
@@ -35,7 +20,7 @@ def remove_modalities(
     records = []
     for index, record in enumerate(cohort.records):
         droppable = tuple(modality for modality in record.observed if modality in targets)
-        if not chosen[index] or len(record.observed) <= 1 or not droppable:
+        if not chosen[index] or len(record.observed) <= 1 or (not droppable):
             records.append(record)
             continue
         dropped = droppable[int(rng.integers(0, len(droppable)))]
@@ -51,7 +36,6 @@ def remove_modalities(
 
 
 def drop_modality(cohort: Cohort, modalities: tuple[str, ...]) -> Cohort:
-    """Remove the named layers from every record that observes them."""
     records = []
     for record in cohort.records:
         kept = tuple(modality for modality in record.observed if modality not in modalities)
@@ -73,7 +57,6 @@ def modality_removal_sweep(
     abstention_by_fraction: dict[float, float],
     floor: float = registry.USEFULNESS_FLOOR,
 ) -> dict[str, dict[str, float]]:
-    """Discrimination, abstention rate and floor verdict per missing fraction."""
     from fm_morph.metrics.discrimination import area_under_roc
 
     table: dict[str, dict[str, float]] = {}
@@ -90,7 +73,6 @@ def modality_removal_sweep(
 def degrade_measurements(
     cohort: Cohort, relative_noise: float = 0.0, depth_fraction: float = 1.0, seed: int = 0
 ) -> Cohort:
-    """Inject relative noise into every layer and downsample expression depth."""
     if not 0.0 < depth_fraction <= 1.0:
         raise ValueError("depth_fraction must lie in (0, 1]")
     rng = np.random.default_rng(seed)
@@ -107,7 +89,7 @@ def degrade_measurements(
             if relative_noise > 0.0:
                 scale = np.abs(values) * relative_noise
                 values = values + rng.normal(0.0, 1.0, size=values.shape) * np.clip(
-                    scale, 1e-6, None
+                    scale, 1e-06, None
                 )
             layers[modality] = values
         records.append(dataclasses.replace(record, layers=layers))
@@ -115,10 +97,8 @@ def degrade_measurements(
 
 
 def assay_noise_sweep(
-    score_by_setting: dict[str, tuple[np.ndarray, np.ndarray]],
-    baseline_auroc: float,
+    score_by_setting: dict[str, tuple[np.ndarray, np.ndarray]], baseline_auroc: float
 ) -> dict[str, dict[str, float]]:
-    """Discrimination change per perturbation setting."""
     from fm_morph.metrics.discrimination import area_under_roc
 
     table: dict[str, dict[str, float]] = {}
@@ -131,7 +111,6 @@ def assay_noise_sweep(
 def imputation_comparison(
     observed_auroc: dict[str, float], imputed_auroc: dict[str, float]
 ) -> dict[str, dict[str, float]]:
-    """Observed-set use against imputation, layer by layer, with the difference."""
     table: dict[str, dict[str, float]] = {}
     for layer in observed_auroc:
         if layer not in imputed_auroc:
@@ -145,7 +124,6 @@ def imputation_comparison(
 
 
 def minimum_viable_set(table: dict[str, dict[str, float]]) -> dict[str, float]:
-    """Smallest layer count whose discrimination stays above the usefulness floor."""
     admissible = [
         (int(row["layers"]), row["auroc"])
         for row in table.values()
@@ -158,7 +136,6 @@ def minimum_viable_set(table: dict[str, dict[str, float]]) -> dict[str, float]:
 
 
 def summarise_scores(scores: Scores) -> dict[str, float]:
-    """AUROC and abstention rate of a scored split."""
     from fm_morph.metrics.discrimination import area_under_roc
 
     return {

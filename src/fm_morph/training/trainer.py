@@ -1,13 +1,3 @@
-"""Training driver.
-
-The trainer fixes the reconstruction scale on the development split, fits the
-label-free reliability map, then trains the composite objective with early
-stopping on the internal validation fold. The seed is stored in every
-checkpoint and every resumed run restores it.
-
-Ref: Algorithm 1, Sec. 4.9.
-"""
-
 from __future__ import annotations
 
 import pathlib
@@ -32,8 +22,6 @@ from fm_morph.utils.seed import set_seed
 
 @dataclass
 class TrainHistory:
-    """Per-epoch records and the early-stopping outcome."""
-
     epochs: list[dict[str, float]] = field(default_factory=list)
     best_epoch: int = 0
     best_metric: float = float("inf")
@@ -53,8 +41,6 @@ def _materialise(
 
 
 class Trainer:
-    """Owns the optimisation loop and the checkpoint contract."""
-
     def __init__(
         self,
         model: FMMorph,
@@ -86,7 +72,6 @@ class Trainer:
         self.generator = torch.Generator().manual_seed(seed)
 
     def prepare(self, batches: int = 8) -> dict[str, float]:
-        """Fix the reconstruction scale and fit the label-free reliability map."""
         sample: list[ModalityBatch] = []
         for index, batch in enumerate(self.train_loader):
             sample.append(batch)
@@ -140,7 +125,7 @@ class Trainer:
                 "learning_rate": float(self.optimizer.param_groups[0]["lr"]),
             }
             history.epochs.append(record)
-            if validation["total"] < history.best_metric - 1e-6:
+            if validation["total"] < history.best_metric - 1e-06:
                 history.best_metric = validation["total"]
                 history.best_epoch = epoch
                 patience = 0
@@ -182,12 +167,8 @@ class Trainer:
 
 
 def run_training(
-    model: FMMorph,
-    trainer: Trainer,
-    config: TrainConfig,
-    output_directory: pathlib.Path,
+    model: FMMorph, trainer: Trainer, config: TrainConfig, output_directory: pathlib.Path
 ) -> tuple[TrainHistory, dict[str, float | str]]:
-    """Prepare, fit, checkpoint and report for one training run."""
     preparation = trainer.prepare()
     history = trainer.fit()
     digest = trainer.checkpoint(
@@ -202,4 +183,4 @@ def run_training(
         "validation_abstention_rate": float(np.mean(scores.abstain)),
         "run_count": float(registry.TRAINING_RUNS),
     }
-    return history, report
+    return (history, report)

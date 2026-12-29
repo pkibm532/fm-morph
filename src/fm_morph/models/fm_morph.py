@@ -1,14 +1,3 @@
-"""FM-MORPH: reliability-gated cross-modal attention over a foundation backbone.
-
-The model computes layer tokens, estimates a per-patient per-layer reliability
-from two label-free proxies, gates the tokens multiplicatively before attention,
-fuses them, and maps the fused representation to a shallow head that produces
-the log-hazard of six-month primary refractoriness. The aggregate gate also
-drives the abstention rule.
-
-Ref: Sec. 4.4-4.7, Algorithm 1 and Algorithm 2.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -18,11 +7,7 @@ from torch import Tensor, nn
 
 from fm_morph import registry
 from fm_morph.models.backbone import BackboneConfig, TranscriptomeFoundation, mask_vector
-from fm_morph.models.gated_attention import (
-    GATED_BEFORE,
-    FusionOutput,
-    GatedCrossLayerAttention,
-)
+from fm_morph.models.gated_attention import GATED_BEFORE, FusionOutput, GatedCrossLayerAttention
 from fm_morph.models.reliability import (
     BOTH,
     RELIABILITY_MODES,
@@ -36,8 +21,6 @@ from fm_morph.models.tokenizers import INTRINSIC_PROPORTIONAL, UnifiedTokeniser
 
 @dataclass(frozen=True)
 class FMMorphConfig:
-    """Complete architecture description."""
-
     widths: dict[str, int] = field(default_factory=dict)
     hidden_dim: int = 128
     backbone_layers: int = 6
@@ -58,8 +41,6 @@ class FMMorphConfig:
 
 @dataclass(frozen=True)
 class FMMorphOutput:
-    """Everything the losses, metrics and attribution paths consume."""
-
     logit: Tensor
     prob: Tensor
     gate: Tensor
@@ -78,8 +59,6 @@ class FMMorphOutput:
 
 
 class FMMorph(nn.Module):
-    """Reliability-gated multi-omics fusion network."""
-
     reconstruction_scale: Tensor
     ungated: Tensor
 
@@ -127,7 +106,6 @@ class FMMorph(nn.Module):
         self.backbone.freeze_blocks(config.trainable_blocks)
 
     def load_backbone_checkpoint(self, path: str) -> dict[str, object]:
-        """Load the public backbone checkpoint; no-op when the path is empty."""
         if not path:
             return {"path": "", "loaded_keys": 0, "missing_keys": 0, "unexpected_keys": 0}
         return self.backbone.load_checkpoint(path)
@@ -144,7 +122,6 @@ class FMMorph(nn.Module):
     def _reconstruction(
         self, features: dict[str, Tensor], observed: Tensor, shared_mask: dict[str, Tensor]
     ) -> tuple[Tensor, Tensor]:
-        """Per-layer masked-reconstruction mean squared error and validity."""
         batch = observed.shape[0]
         mse = torch.zeros(batch, len(registry.MODALITIES), device=observed.device)
         core = self.core_modality
@@ -160,7 +137,6 @@ class FMMorph(nn.Module):
         target = torch.gather(core_features, 1, positions.unsqueeze(0).expand(batch, -1))
         core_mse = ((predicted - target) ** 2).mean(dim=1, keepdim=True)
         mse[:, core_index] = (core_mse * core_valid).squeeze(1)
-
         decoded = self.tokeniser.reconstruct_supporting(features, observed, shared_mask)
         for modality, prediction in decoded.items():
             index = registry.MODALITY_INDEX[modality]
@@ -170,7 +146,7 @@ class FMMorph(nn.Module):
             denominator = mask.sum().clamp_min(1.0)
             layer_mse = (difference**2).sum(dim=1, keepdim=True) / denominator
             mse[:, index] = (layer_mse * validity).squeeze(1)
-        return mse, observed
+        return (mse, observed)
 
     def forward(
         self,
@@ -194,22 +170,18 @@ class FMMorph(nn.Module):
         mask_expanded = core_mask.unsqueeze(0).expand(core_features.shape[0], -1)
         core_tokens = self.backbone.tokenise(masked_core, mask_expanded)
         core_hidden = self.backbone.encode(core_tokens)
-
         tokenised = self.tokeniser(features, observed, core_hidden)
         reconstruction_mse, _ = self._reconstruction(features, observed, shared_mask)
         core_programmes = self.backbone.programme_scores(core_hidden)
         layer_programmes = self.tokeniser.layer_programmes(features, observed, core_programmes)
         agreement_divergence = 1.0 - cross_layer_agreement(layer_programmes, observed)
-
         scale = self.reconstruction_scale.to(reconstruction_mse.dtype)
         proxies = ReliabilityProxies(
-            reconstruction=torch.exp(-reconstruction_mse / scale.clamp_min(1e-6)),
+            reconstruction=torch.exp(-reconstruction_mse / scale.clamp_min(1e-06)),
             agreement=1.0 - agreement_divergence,
             observed=observed,
         )
         gate = self.reliability(proxies) * observed
-        # A layer listed as ungated contributes without a gate, which is the
-        # "+ methylation without gating" row of Table 3.
         gate = gate * (1.0 - self.ungated.unsqueeze(0)) + self.ungated.unsqueeze(0) * observed
         fusion: FusionOutput = self.fusion(
             tokenised.tokens, tokenised.layer_of_token, tokenised.token_valid, gate, observed
@@ -236,7 +208,6 @@ class FMMorph(nn.Module):
         batches: list[tuple[dict[str, Tensor], Tensor]],
         generator: torch.Generator | None = None,
     ) -> Tensor:
-        """Fix the per-layer reconstruction scale on the training split once."""
         totals = torch.zeros(len(registry.MODALITIES))
         counts = torch.zeros(len(registry.MODALITIES))
         for features, observed in batches:
@@ -255,18 +226,13 @@ class FMMorph(nn.Module):
     def fit_reliability_map(
         self, batches: list[tuple[dict[str, Tensor], Tensor]]
     ) -> dict[str, float]:
-        """Fit the two-parameter logistic map of the gate without labels.
-
-        The map is fitted to the reconstruction proxy, so no outcome label is
-        touched and the gate stays independently auditable.
-        """
         scale = self.reconstruction_scale
         reconstruction: list[Tensor] = []
         agreement: list[Tensor] = []
         with torch.no_grad():
             for features, observed in batches:
                 output = self.forward(features, observed)
-                reconstruction.append(1.0 - output.reconstruction_mse / scale.clamp_min(1e-6))
+                reconstruction.append(1.0 - output.reconstruction_mse / scale.clamp_min(1e-06))
                 agreement.append(1.0 - output.agreement_divergence)
         return self.reliability.fit_logistic_map(
             torch.cat(reconstruction, dim=0), torch.cat(agreement, dim=0)

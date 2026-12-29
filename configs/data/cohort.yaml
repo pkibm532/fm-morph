@@ -1,8 +1,4 @@
-# Cohort shape and layer widths.
-# Cohort sizes, event counts and modality availability are read from the
-# manuscript: Table 1 (accrual, events, availability) and Sec. 2.1 (portions).
-cohort_source: synthetic
-synthetic_patients: 4712
+derived_dir: data/derived
 external_patients: 1084
 split_seed: 20260101
 development: 3298

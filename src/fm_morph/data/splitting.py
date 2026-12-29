@@ -1,15 +1,3 @@
-"""Patient and site aware partitioning of the retrospective cohort.
-
-The split is patient-disjoint and stratified by site and outcome so that the
-development, internal-validation and retrospective-test portions carry the
-declared sizes and near-identical event rates. Fitted preprocessing statistics
-and the operating point are held to the portions the manuscript restricts them
-to: development for fitting, internal validation for early stopping and the
-Youden operating point, and the retrospective test portion for reporting.
-
-Ref: Sec. 4.9 and Note 1, Table 1.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -24,8 +12,6 @@ PORTIONS: tuple[str, ...] = ("development", "internal_validation", "retrospectiv
 
 @dataclass(frozen=True)
 class SplitAssignment:
-    """Patient identifiers assigned to each portion of the retrospective arm."""
-
     development: tuple[str, ...]
     internal_validation: tuple[str, ...]
     retrospective_test: tuple[str, ...]
@@ -48,7 +34,6 @@ class SplitAssignment:
 
 
 def _allocate_portion_counts(size: int, shares: tuple[int, ...]) -> tuple[int, ...]:
-    """Split ``size`` items across portions by largest remainder."""
     total = sum(shares)
     raw = np.asarray(shares, dtype=np.float64) / total * size
     integer = np.floor(raw).astype(np.int64)
@@ -66,7 +51,6 @@ DECLARED_PORTION_SIZES: tuple[int, int, int] = (
 
 
 def scaled_portion_sizes(patients: int) -> tuple[int, int, int]:
-    """Portion sizes for a cohort of the given size, by largest remainder."""
     raw = np.asarray(DECLARED_PORTION_SIZES, dtype=np.float64)
     raw = raw / raw.sum() * patients
     integer = np.floor(raw).astype(np.int64)
@@ -77,11 +61,8 @@ def scaled_portion_sizes(patients: int) -> tuple[int, int, int]:
 
 
 def stratified_patient_split(
-    cohort: Cohort,
-    sizes: tuple[int, int, int] | None = None,
-    seed: int = 20260101,
+    cohort: Cohort, sizes: tuple[int, int, int] | None = None, seed: int = 20260101
 ) -> SplitAssignment:
-    """Patient-disjoint, site- and outcome-stratified partition with exact sizes."""
     resolved = sizes if sizes is not None else scaled_portion_sizes(len(cohort.records))
     if sum(resolved) != len(cohort.records):
         raise ValueError(
@@ -92,7 +73,6 @@ def stratified_patient_split(
     buckets: dict[tuple[str, int], list[PatientRecord]] = {}
     for record in cohort.records:
         buckets.setdefault((record.site, record.label), []).append(record)
-
     assignment: dict[str, list[str]] = {name: [] for name in PORTIONS}
     for key in sorted(buckets):
         members = buckets[key]
@@ -105,7 +85,6 @@ def stratified_patient_split(
                 record.patient_id for record in shuffled[offset : offset + count]
             )
             offset += count
-
     assignment = _rebalance(assignment, sizes)
     for name in PORTIONS:
         rng.shuffle(assignment[name])
@@ -119,8 +98,7 @@ def stratified_patient_split(
 def _rebalance(
     assignment: dict[str, list[str]], sizes: tuple[int, int, int]
 ) -> dict[str, list[str]]:
-    """Move single patients between portions until each carries its exact size."""
-    for _ in range(10_000):
+    for _ in range(10000):
         over = []
         under = []
         for name, target in zip(PORTIONS, sizes):
@@ -129,7 +107,7 @@ def _rebalance(
                 over.append((name, gap))
             elif gap < 0:
                 under.append((name, -gap))
-        if not over and not under:
+        if not over and (not under):
             return assignment
         if not over or not under:
             raise RuntimeError("portion sizes are not reachable from the stratified allocation")
@@ -143,7 +121,6 @@ def _rebalance(
 
 
 def split_cohort(cohort: Cohort, assignment: SplitAssignment) -> dict[str, Cohort]:
-    """Materialise each portion as its own cohort."""
     mapping = {record.patient_id: record for record in cohort.records}
     result: dict[str, Cohort] = {}
     for name, members in assignment.as_dict().items():
@@ -152,7 +129,6 @@ def split_cohort(cohort: Cohort, assignment: SplitAssignment) -> dict[str, Cohor
 
 
 def leakage_report(cohort: Cohort, assignment: SplitAssignment) -> dict[str, float]:
-    """Assertions that would fail if a patient were shared between portions."""
     portions = assignment.as_dict()
     counted: dict[str, int] = {}
     for members in portions.values():

@@ -1,13 +1,3 @@
-"""Refractory phenotype: programme attribution, stratification and regimen invariance.
-
-The phenotype is the conjunction of low angiogenic-programme activity and high
-myeloid-suppressive activity, dichotomised at the pre-specified cohort medians.
-Its regimen invariance is tested on the interaction term between the phenotype
-and the regimen stratum.
-
-Ref: Sec. 2.10, Tables S13, S14 and S16.
-"""
-
 from __future__ import annotations
 
 import math
@@ -20,11 +10,6 @@ from fm_morph.training.loops import Scores
 
 
 def programme_attribution(scores: Scores) -> dict[str, dict[str, float]]:
-    """Mean programme score difference between refractory and control records.
-
-    The scores are the model's own layer-mean programme outputs, standardised
-    within cohort.
-    """
     programmes = scores.program_scores
     labels = scores.label.astype(int)
     standardised = (programmes - programmes.mean(axis=0, keepdims=True)) / np.where(
@@ -34,7 +19,7 @@ def programme_attribution(scores: Scores) -> dict[str, dict[str, float]]:
     for index, name in enumerate(registry.PROGRAMMES):
         values = standardised[:, index]
         if labels.sum() == 0 or (labels == 0).sum() == 0:
-            difference, standard_error = 0.0, float("nan")
+            difference, standard_error = (0.0, float("nan"))
         else:
             events = values[labels == 1]
             controls = values[labels == 0]
@@ -57,7 +42,6 @@ def programme_attribution(scores: Scores) -> dict[str, dict[str, float]]:
 
 
 def phenotype_mask(states: np.ndarray) -> np.ndarray:
-    """Myeloid-high, angiogenic-low mask from the two programme columns."""
     myeloid = states[:, 1]
     angiogenic = states[:, 0]
     myeloid_median = float(np.median(myeloid))
@@ -66,7 +50,6 @@ def phenotype_mask(states: np.ndarray) -> np.ndarray:
 
 
 def combined_phenotype_prevalence(scores: Scores) -> dict[str, float]:
-    """Phenotype prevalence in refractory and control records."""
     mask = phenotype_mask(scores.program_scores)
     labels = scores.label.astype(int)
     events = labels == 1
@@ -79,7 +62,6 @@ def combined_phenotype_prevalence(scores: Scores) -> dict[str, float]:
 
 
 def stratum_table(scores: Scores) -> dict[str, dict[str, float]]:
-    """Event rate and discrimination of each programme stratum."""
     states = scores.program_scores
     myeloid = states[:, 1]
     angiogenic = states[:, 0]
@@ -112,7 +94,6 @@ def stratum_table(scores: Scores) -> dict[str, dict[str, float]]:
 
 
 def _odds_ratio(exposed: np.ndarray, outcome: np.ndarray) -> tuple[float, float, float, float]:
-    """Odds ratio with a Woolf log-odds interval for a two-by-two table."""
     table = np.array(
         [
             [int((exposed & (outcome == 1)).sum()), int((exposed & (outcome == 0)).sum())],
@@ -121,7 +102,7 @@ def _odds_ratio(exposed: np.ndarray, outcome: np.ndarray) -> tuple[float, float,
         dtype=np.float64,
     )
     adjusted = table + 0.5
-    odds_ratio = float((adjusted[0, 0] * adjusted[1, 1]) / (adjusted[0, 1] * adjusted[1, 0]))
+    odds_ratio = float(adjusted[0, 0] * adjusted[1, 1] / (adjusted[0, 1] * adjusted[1, 0]))
     log_odds = math.log(odds_ratio)
     standard_error = math.sqrt(float((1.0 / adjusted).sum()))
     return (
@@ -133,7 +114,6 @@ def _odds_ratio(exposed: np.ndarray, outcome: np.ndarray) -> tuple[float, float,
 
 
 def regimen_invariance(scores: Scores, cohort: Cohort) -> dict[str, float]:
-    """Stratum-specific odds ratios, their interaction test and the verdict."""
     mask = phenotype_mask(scores.program_scores)
     outcome = scores.label.astype(int)
     regimens = np.asarray([record.regimen for record in cohort.records], dtype=object)

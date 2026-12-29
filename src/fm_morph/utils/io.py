@@ -1,10 +1,3 @@
-"""Atomic file writes and content digests.
-
-JSON artefacts are written through a temporary file and replaced, and the
-temporary file is made world-readable before the replace so a released
-artefact is not left owner-only.
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -24,11 +17,6 @@ def sha256_file(path: pathlib.Path) -> str:
 
 
 def digest_tensors(tensors: dict[str, Any]) -> str:
-    """Digest tensor payloads rather than container bytes.
-
-    ``torch.save`` embeds container metadata, so a file hash of a checkpoint
-    changes on every write even when the payload is identical.
-    """
     import torch
 
     digest = hashlib.sha256()
@@ -45,7 +33,7 @@ def digest_tensors(tensors: dict[str, Any]) -> str:
     return digest.hexdigest()
 
 
-def write_bytes_atomic(path: pathlib.Path, payload: bytes, mode: int = 0o644) -> str:
+def write_bytes_atomic(path: pathlib.Path, payload: bytes, mode: int = 420) -> str:
     path.parent.mkdir(parents=True, exist_ok=True)
     handle, temporary = tempfile.mkstemp(dir=str(path.parent), prefix=".tmp-", suffix=".part")
     try:

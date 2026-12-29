@@ -1,13 +1,3 @@
-"""Subgroup and error-slice analysis.
-
-Subgroups are pre-specified: risk stratum, regimen class, sarcomatoid
-differentiation, metastatic-site count, prior nephrectomy, site and region. The
-error slices identify where harm concentrates and motivate the harm-aware
-operating point.
-
-Ref: Sec. 2.6, Sec. 4.11, Table 18.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -19,7 +9,6 @@ from fm_morph.training.loops import Scores
 
 
 def subgroup_masks(cohort: Cohort) -> dict[str, np.ndarray]:
-    """Boolean masks for each pre-specified subgroup."""
     records = cohort.records
     imdc = np.asarray([record.imdc for record in records], dtype=object)
     regimen = np.asarray([record.regimen for record in records], dtype=object)
@@ -46,7 +35,6 @@ def subgroup_masks(cohort: Cohort) -> dict[str, np.ndarray]:
 
 
 def subgroup_table(scores: Scores, cohort: Cohort) -> dict[str, dict[str, float]]:
-    """Discrimination and event count per pre-specified subgroup."""
     table: dict[str, dict[str, float]] = {}
     for name, mask in subgroup_masks(cohort).items():
         count = int(mask.sum())
@@ -68,7 +56,6 @@ def subgroup_table(scores: Scores, cohort: Cohort) -> dict[str, dict[str, float]
 
 
 def error_slices(scores: Scores, cohort: Cohort, threshold: float) -> dict[str, dict[str, float]]:
-    """False-negative and false-positive counts inside each slice."""
     slices: dict[str, dict[str, float]] = {}
     for name, mask in subgroup_masks(cohort).items():
         count = int(mask.sum())
@@ -92,7 +79,6 @@ def error_slices(scores: Scores, cohort: Cohort, threshold: float) -> dict[str, 
 def hazardous_collapse(
     table: dict[str, dict[str, float]], floor: float = registry.USEFULNESS_FLOOR
 ) -> list[str]:
-    """Subgroups whose discrimination dips below the usefuless floor."""
     return [
         name for name, row in table.items() if np.isfinite(row["auroc"]) and row["auroc"] < floor
     ]

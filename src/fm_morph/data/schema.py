@@ -1,12 +1,3 @@
-"""Cohort schema.
-
-Every record carries the five molecular layers of Sec. 4.3, the outcome of
-Sec. 4.2 and the clinical descriptors the subgroup analyses stratify on
-(Sec. 4.10).
-
-Ref: Sec. 4.1-4.3, Tables 1, 6 and 18.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -15,18 +6,12 @@ import numpy as np
 
 from fm_morph import registry
 
-COHORTS: tuple[str, ...] = (
-    "retrospective",
-    "external",
-)
-
+COHORTS: tuple[str, ...] = ("retrospective", "external")
 IMDC_STRATA: tuple[str, ...] = ("favourable", "intermediate", "poor")
 
 
 @dataclass(frozen=True)
 class PatientRecord:
-    """One patient-level molecular record."""
-
     patient_id: str
     cohort: str
     site: str
@@ -49,14 +34,11 @@ class PatientRecord:
         return self.layers.get(modality)
 
     def measured_programme_scores(self) -> np.ndarray:
-        """Programme scores on the three axes the phenotype is defined over."""
         return np.asarray(self.programme_scores, dtype=np.float64)
 
 
 @dataclass(frozen=True)
 class Cohort:
-    """A named set of records plus its declared population size."""
-
     name: str
     records: tuple[PatientRecord, ...]
 
@@ -90,7 +72,7 @@ class Cohort:
         keep = np.asarray(mask, dtype=bool)
         if keep.shape[0] != len(self.records):
             raise ValueError("mask length does not match cohort size")
-        return Cohort(self.name, tuple(r for r, k in zip(self.records, keep) if k))
+        return Cohort(self.name, tuple((r for r, k in zip(self.records, keep) if k)))
 
 
 def raw_dimensions(
@@ -100,13 +82,6 @@ def raw_dimensions(
     methylation_probes: int = 100,
     deconvolution_features: int = 40,
 ) -> dict[str, int]:
-    """Raw measurement width of each layer.
-
-    The driver panel carries an explicit missingness channel, so its width is
-    twice the number of assayed genes.
-
-    Ref: Sec. 4.3 and Note 3.
-    """
     return {
         registry.TRANSCRIPTOME: genes,
         registry.DRIVER_PANEL: 2 * driver_genes,

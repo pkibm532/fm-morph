@@ -1,8 +1,3 @@
-"""Decision-curve table across the models and thresholds of Table 17.
-
-Ref: Sec. 4.10 and Table 17.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -17,7 +12,6 @@ def decision_table(
     standard_of_care: np.ndarray,
     thresholds: tuple[float, ...],
 ) -> dict[str, dict[str, float]]:
-    """Net benefit per threshold for the model, the comparators and the references."""
     rows: dict[str, dict[str, float]] = {}
     rows["treat_all"] = {
         f"{cut:.2f}": treat_all_net_benefit(scores.label, cut) for cut in thresholds
@@ -44,7 +38,6 @@ def decision_table(
 
 
 def net_benefit_increment(scores: Scores, baseline: np.ndarray, threshold: float) -> float:
-    """Model net benefit minus a comparator's net benefit at one threshold."""
     return net_benefit(scores.label, scores.probability, threshold) - net_benefit(
         scores.label, baseline, threshold
     )

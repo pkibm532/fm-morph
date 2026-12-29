@@ -31,15 +31,13 @@ every bundled dependency stays visible.
 
 6. PyYAML. MIT License. https://github.com/yaml/pyyaml
 
-7. pytest. MIT License. https://github.com/pytest-dev/pytest
+7. Ruff. MIT License. https://github.com/astral-sh/ruff
 
-8. Ruff. MIT License. https://github.com/astral-sh/ruff
+8. Black. MIT License. https://github.com/psf/black
 
-9. Black. MIT License. https://github.com/psf/black
+9. isort. MIT License. https://github.com/PyCQA/isort
 
-10. isort. MIT License. https://github.com/PyCQA/isort
-
-11. mypy. MIT License. https://github.com/python/mypy
+10. mypy. MIT License. https://github.com/python/mypy
 
 12. The retrospective supporting cohort and the independent external cohort
     described in the manuscript are assembled exclusively from publicly

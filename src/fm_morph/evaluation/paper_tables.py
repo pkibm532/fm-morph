@@ -1,13 +1,3 @@
-"""Arithmetic identities of the reported tables.
-
-These checks recompute the published arithmetic from the published numbers
-rather than from this repository's model, so they test the internal consistency
-of the tables rather than the implementation. Where an identity does not hold,
-the residual is returned beside the reported value instead of being reconciled.
-
-Ref: Tables 2, 3, 5, 6, 7, 8, 11, 13, 14, 15, 16, 17, 20, 21, 22.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -16,7 +6,6 @@ from fm_morph import registry
 
 
 def ablation_change_table() -> list[dict[str, float | str]]:
-    """Recompute the change-versus-full column of Table 3."""
     rows: tuple[tuple[str, float], ...] = (
         ("-CGA-Fuse (concatenation fusion)", registry.ABLATION_REMOVE_FUSION),
         ("-reliability gate (plain cross-layer attention)", registry.ABLATION_REMOVE_GATE),
@@ -37,7 +26,6 @@ def ablation_change_table() -> list[dict[str, float | str]]:
 
 
 def interaction_ratio() -> dict[str, float]:
-    """Full-model gain over the sum of the two single-component gains."""
     fusion_gain = registry.ABLATION_FULL - registry.ABLATION_NEITHER_COMPONENT
     gate_gain = registry.ABLATION_GATE_ONLY - registry.ABLATION_NEITHER_COMPONENT
     tokenisation_gain = registry.ABLATION_TOKENISATION_ONLY - registry.ABLATION_NEITHER_COMPONENT
@@ -53,7 +41,6 @@ def interaction_ratio() -> dict[str, float]:
 
 
 def run_dispersion_arithmetic() -> dict[str, float]:
-    """Mean and sample dispersion of the five per-run external AUROCs."""
     values = np.asarray(registry.PER_RUN_AUROC, dtype=np.float64)
     return {
         "mean": float(values.mean()),
@@ -67,7 +54,6 @@ def run_dispersion_arithmetic() -> dict[str, float]:
 
 
 def cost_reductions() -> dict[str, float]:
-    """Latency and parameter reductions of the efficiency variant."""
     latency = registry.REPORTED_FULL_LATENCY_MS / registry.REPORTED_DISTILLED_LATENCY_MS
     parameters = registry.REPORTED_FULL_PARAMS_M / registry.REPORTED_DISTILLED_PARAMS_M
     return {
@@ -81,7 +67,6 @@ def cost_reductions() -> dict[str, float]:
 
 
 def tokenisation_totals() -> dict[str, float]:
-    """Declared token totals of Table 11."""
     from fm_morph.models.tokenizers import (
         EQUAL_TOKENS,
         INTRINSIC_PROPORTIONAL,
@@ -104,7 +89,6 @@ def tokenisation_totals() -> dict[str, float]:
 
 
 def abstention_monotonicity() -> dict[str, float | bool]:
-    """The abstention sweep should trade abstention rate for retained AUROC."""
     thresholds = np.asarray(registry.ABSTENTION_SWEEP_THRESHOLD)
     rates = np.asarray(registry.ABSTENTION_SWEEP_RATE)
     aurocs = np.asarray(registry.ABSTENTION_SWEEP_AUROC)
@@ -118,7 +102,6 @@ def abstention_monotonicity() -> dict[str, float | bool]:
 
 
 def modality_removal_monotonicity() -> dict[str, float | bool]:
-    """Discrimination should fall and abstention rise as modalities are removed."""
     aurocs = np.asarray(registry.MODALITY_REMOVAL_AUROC)
     abstention = np.asarray(registry.MODALITY_REMOVAL_ABSTENTION)
     return {
@@ -129,7 +112,6 @@ def modality_removal_monotonicity() -> dict[str, float | bool]:
 
 
 def stratum_event_rate_ordering() -> dict[str, float | bool]:
-    """The myeloid-high, angiogenic-low stratum should carry the highest event rate."""
     rates = np.asarray([registry.STRATUM_EVENT_RATE[name] for name in registry.IMMUNE_STRATA])
     return {
         "maximum_stratum": float(rates.max()),
@@ -143,7 +125,6 @@ def stratum_event_rate_ordering() -> dict[str, float | bool]:
 
 
 def scaling_gain_arithmetic() -> list[dict[str, float]]:
-    """Gain over the comparator at each training fraction of Table 7."""
     rows = []
     for fraction, patients, auroc, comparator in zip(
         registry.SCALING_FRACTIONS,
@@ -164,8 +145,7 @@ def scaling_gain_arithmetic() -> list[dict[str, float]]:
 
 
 def decision_curve_increments() -> dict[str, float]:
-    """Model net benefit minus the two comparison strategies at a 0.30 threshold."""
-    index = list(registry.DECISION_THRESHOLDS).index(0.30)
+    index = list(registry.DECISION_THRESHOLDS).index(0.3)
     model = registry.DECISION_NET_BENEFIT["fm_morph"][index]
     non_foundation = registry.DECISION_NET_BENEFIT["non_foundation"][index]
     imdc = registry.DECISION_NET_BENEFIT["imdc"][index]
@@ -178,7 +158,6 @@ def decision_curve_increments() -> dict[str, float]:
 
 
 def phenotype_prevalence_consistency() -> dict[str, float]:
-    """Combined-phenotype prevalence against the stratum share of the same cell."""
     prevalence = registry.PHENOTYPE_PREVALENCE_REFRACTORY
     non_refractory = registry.PHENOTYPE_PREVALENCE_NON_REFRACTORY
     events = registry.RETROSPECTIVE_EVENTS / registry.RETROSPECTIVE_PATIENTS
@@ -195,7 +174,6 @@ def phenotype_prevalence_consistency() -> dict[str, float]:
 
 
 def baseline_stage_deltas() -> dict[str, float]:
-    """External minus development discrimination for each cohort column of Table 2."""
     deltas = {}
     for name, values in registry.BASELINE_AUROC:
         deltas[name] = values[-1] - values[0]
@@ -203,7 +181,6 @@ def baseline_stage_deltas() -> dict[str, float]:
 
 
 def calibration_slope_criterion() -> dict[str, float | bool]:
-    """Whether the external calibration slope lies inside the pre-specified band."""
     lower, upper = registry.CRITERION_CALIBRATION_SLOPE
     slope = registry.REPORTED_CALIBRATION_SLOPE
     auroc_margin = registry.REPORTED_EXTERNAL_AUROC - registry.CRITERION_EXTERNAL_AUROC
@@ -221,11 +198,9 @@ def calibration_slope_criterion() -> dict[str, float | bool]:
 
 
 def normal_ci_half_width() -> float:
-    """Half-width of the reported 95 percent interval for the external AUROC."""
     lower, upper = registry.REPORTED_EXTERNAL_AUROC_CI
     return (upper - lower) / 2.0
 
 
 def distance_between_operating_points() -> float:
-    """Absolute gap between the primary and harm-aware sensitivities."""
     return abs(registry.REPORTED_SENSITIVITY - registry.HARM_AWARE_SENSITIVITY)

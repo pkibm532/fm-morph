@@ -1,15 +1,3 @@
-"""Transcriptome foundation backbone with a masked-token objective.
-
-The backbone is a transformer over gene tokens trained with a masked-token
-reconstruction objective on bulk transcriptomes. It exposes the two things the
-fusion needs: a reconstruction path for the reconstruction-confidence proxy,
-and a programme-score head. Weights are loaded from a public checkpoint when
-one is configured, and the block-freezing schedule of Table 7 varies how many
-top blocks stay trainable.
-
-Ref: Sec. 4.5-4.6, Table 7.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -20,8 +8,6 @@ from torch import Tensor, nn
 
 @dataclass(frozen=True)
 class BackboneConfig:
-    """Backbone geometry."""
-
     genes: int = 480
     hidden_dim: int = 128
     layers: int = 6
@@ -33,8 +19,6 @@ class BackboneConfig:
 
 
 class TransformerBlock(nn.Module):
-    """Pre-norm multi-head self-attention block with a feed-forward path."""
-
     def __init__(self, hidden_dim: int, heads: int, ffn_dim: int, dropout: float) -> None:
         super().__init__()
         self.norm_attention = nn.LayerNorm(hidden_dim)
@@ -57,8 +41,6 @@ class TransformerBlock(nn.Module):
 
 
 class TranscriptomeFoundation(nn.Module):
-    """Gene-token transformer with a masked-token objective and a programme head."""
-
     def __init__(self, config: BackboneConfig) -> None:
         super().__init__()
         self.config = config
@@ -76,7 +58,6 @@ class TranscriptomeFoundation(nn.Module):
         nn.init.normal_(self.mask_token, std=0.02)
 
     def tokenise(self, expression: Tensor, masked: Tensor | None = None) -> Tensor:
-        """Embed gene values as tokens, substituting the mask token where masked."""
         tokens = self.value_projection(expression.unsqueeze(-1)) + self.gene_embedding.unsqueeze(0)
         if masked is not None:
             substitute = masked.unsqueeze(-1).to(tokens.dtype)
@@ -94,7 +75,6 @@ class TranscriptomeFoundation(nn.Module):
         return self.encode(self.tokenise(expression, masked))
 
     def reconstruct(self, hidden: Tensor, positions: Tensor) -> Tensor:
-        """Predict the masked expression value at the given gene positions."""
         index = positions.view(1, -1, 1).expand(hidden.shape[0], -1, hidden.shape[-1])
         gathered = torch.gather(hidden, 1, index)
         decoded: Tensor = self.decoder(gathered).squeeze(-1)
@@ -109,7 +89,6 @@ class TranscriptomeFoundation(nn.Module):
         return scores
 
     def freeze_blocks(self, trainable_blocks: int) -> int:
-        """Freeze all but the top ``trainable_blocks`` blocks; return how many stayed trainable."""
         resolved = max(0, min(trainable_blocks, len(self.blocks)))
         frozen = len(self.blocks) - resolved
         embedding_trainable = frozen == 0
@@ -130,7 +109,6 @@ class TranscriptomeFoundation(nn.Module):
         return int(sum(p.numel() for p in self.parameters()))
 
     def load_checkpoint(self, path: str) -> dict[str, object]:
-        """Load backbone weights from a public checkpoint, reporting what was read."""
         payload = torch.load(path, map_location="cpu", weights_only=False)
         state = payload.get("state_dict", payload) if isinstance(payload, dict) else {}
         if not isinstance(state, dict):
@@ -145,11 +123,6 @@ class TranscriptomeFoundation(nn.Module):
 
 
 def mask_vector(dim: int, fraction: float, generator: torch.Generator | None = None) -> Tensor:
-    """Bernoulli mask over measurement positions, with at least one position set.
-
-    One mask is drawn per layer and per step and shared across the batch, which
-    is the masked-token scheme Algorithm 1 line 7 describes.
-    """
     masked = torch.rand(dim, generator=generator) < fraction
     if not bool(masked.any()):
         masked[torch.randint(0, dim, (1,), generator=generator)] = True

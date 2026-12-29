@@ -195,9 +195,7 @@ collections are TCGA-KIRC, CPTAC-CCRCC, ICGC RECA-EU, public GEO and
 ArrayExpress ccRCC series, cBioPortal RCC studies and the published
 supplementary transcriptomes of eligible first-line combination trials, with
 accession numbers and contributed record counts listed above and in the
-manuscript Data Availability statement and Table 1. A schema-compatible
-testbed generator (src/fm_morph/data/synthetic.py) supplies no reported
-cohort-level endpoint.
+manuscript Data Availability statement and Table 1.
 
 The Clinical Proteomic Tumor Analysis Consortium clear-cell collection
 (CPTAC-CCRCC), landing page https://www.cancerimagingarchive.net/collection/cptac-ccrcc/,

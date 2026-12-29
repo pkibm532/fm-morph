@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Evaluate one configuration; pass a checkpoint path as the second argument to reuse one.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

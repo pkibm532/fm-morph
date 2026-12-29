@@ -1,5 +1,3 @@
-"""Shared utilities: configuration, seeding, logging, atomic I/O and numerics."""
-
 from fm_morph.utils.config import ExperimentConfig, load_config
 from fm_morph.utils.logging import get_logger
 from fm_morph.utils.seed import set_seed

@@ -1,13 +1,3 @@
-"""Operating-point selection and predictive values.
-
-The primary operating point maximises the Youden index on the internal
-validation split and is frozen before the independent external cohort is
-scored. A harm-aware alternative is reported beside it so the basis of the
-choice is explicit.
-
-Ref: Sec. 2.6 and Sec. 4.7.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -17,7 +7,6 @@ from fm_morph.utils.numerics import as_float_array, safe_divide
 
 
 def youden_operating_point(labels: np.ndarray, scores: np.ndarray) -> dict[str, float]:
-    """Threshold maximising sensitivity plus specificity minus one."""
     thresholds, sensitivities, specificities = roc_curve(labels, scores)
     index = int(np.argmax(sensitivities + specificities - 1.0))
     return {
@@ -31,7 +20,6 @@ def youden_operating_point(labels: np.ndarray, scores: np.ndarray) -> dict[str, 
 def harm_aware_operating_point(
     labels: np.ndarray, scores: np.ndarray, target_specificity: float
 ) -> dict[str, float]:
-    """Lowest threshold whose specificity reaches the harm-aware target."""
     thresholds, sensitivities, specificities = roc_curve(labels, scores)
     admissible = np.flatnonzero(specificities >= target_specificity)
     if admissible.shape[0] == 0:
@@ -48,7 +36,6 @@ def harm_aware_operating_point(
 def predictive_values(
     sensitivity: float, specificity: float, prevalence: float
 ) -> dict[str, float]:
-    """Positive and negative predictive value implied by the operating point."""
     true_positive = sensitivity * prevalence
     false_negative = (1.0 - sensitivity) * prevalence
     true_negative = specificity * (1.0 - prevalence)
@@ -65,22 +52,13 @@ def predictive_values(
 def implied_prevalence(
     sensitivity: float, specificity: float, ppv: float, npv: float
 ) -> dict[str, float]:
-    """Prevalence consistent with a reported sensitivity, specificity, PPV and NPV.
-
-    Inverting the two definitions gives two independent closed forms, so the
-    pair can be checked for internal consistency.
-    """
     from_ppv_numerator = ppv * (1.0 - specificity)
     from_ppv = safe_divide(
-        from_ppv_numerator,
-        sensitivity * (1.0 - ppv) + from_ppv_numerator,
-        float("nan"),
+        from_ppv_numerator, sensitivity * (1.0 - ppv) + from_ppv_numerator, float("nan")
     )
     from_npv_numerator = specificity * (1.0 - npv)
     from_npv = safe_divide(
-        from_npv_numerator,
-        from_npv_numerator + npv * (1.0 - sensitivity),
-        float("nan"),
+        from_npv_numerator, from_npv_numerator + npv * (1.0 - sensitivity), float("nan")
     )
     return {"from_ppv": from_ppv, "from_npv": from_npv}
 

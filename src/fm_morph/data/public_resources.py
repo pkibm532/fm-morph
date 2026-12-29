@@ -1,15 +1,3 @@
-"""Public resources the study is assembled from and cross-checks against.
-
-The retrospective supporting cohort and the independent external cohort are
-assembled from the public repositories and published supplementary datasets
-listed in data/public_cohorts.py and dataset_urls.txt. The three resources below
-carry the cross-omic consistency check, the CPTAC contribution to the first
-source collection and the public cell-line expression reference; none of them
-is a restricted or institution-held resource.
-
-Ref: Sec. 4.3, Sec. 4.5 and the Data and Code Availability statements.
-"""
-
 from __future__ import annotations
 
 import pathlib
@@ -22,8 +10,6 @@ from fm_morph import registry
 
 @dataclass(frozen=True)
 class ResourceDescriptor:
-    """Identity and role of one public resource."""
-
     key: str
     title: str
     landing_page: str
@@ -70,12 +56,6 @@ def resource_by_key(key: str) -> ResourceDescriptor:
 def cross_omic_consistency(
     driver_matrix: np.ndarray, programme_scores: np.ndarray
 ) -> dict[str, float]:
-    """Spearman agreement between driver-panel burden and each programme score.
-
-    This is the cross-omic check the manuscript describes: an independent
-    cohort verifies that the layers agree on direction rather than supplying a
-    clinical endpoint.
-    """
     drivers = np.asarray(driver_matrix, dtype=np.float64)
     programmes = np.asarray(programme_scores, dtype=np.float64)
     if drivers.ndim != 2 or programmes.ndim != 2:
@@ -92,7 +72,6 @@ def cross_omic_consistency(
 
 
 def resource_manifest(note: str) -> dict[str, object]:
-    """Descriptors of every external resource, for the preparation script."""
     return {
         "note": note,
         "resources": [
@@ -111,7 +90,6 @@ def resource_manifest(note: str) -> dict[str, object]:
 
 
 def write_resource_manifest(path: pathlib.Path, note: str) -> dict[str, object]:
-    """Write the resource manifest atomically and return it."""
     from fm_morph.utils.io import write_json_atomic
 
     manifest = resource_manifest(note)

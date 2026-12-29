@@ -1,5 +1,3 @@
-"""Logging configuration for library and CLI code."""
-
 from __future__ import annotations
 
 import logging
@@ -9,7 +7,6 @@ _CONFIGURED = False
 
 
 def configure_logging(level: str = "INFO") -> None:
-    """Install a single stream handler on the package logger."""
     global _CONFIGURED
     if _CONFIGURED:
         return
@@ -25,6 +22,5 @@ def configure_logging(level: str = "INFO") -> None:
 
 
 def get_logger(name: str) -> logging.Logger:
-    """Return a namespaced logger, configuring the package once."""
     configure_logging()
     return logging.getLogger(f"fm_morph.{name}")

@@ -1,14 +1,3 @@
-"""Per-layer preprocessing.
-
-Each layer is preprocessed differently by design: the transcriptome is
-variance-stabilised, the driver panel keeps an explicit missingness channel,
-allele-specific copy number is carried as ordered levels and aggregated to the
-gene level, and methylation promoter scores are standardised. All fitted
-statistics come from the training split alone.
-
-Ref: Sec. 4.3 and Note 3.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -21,8 +10,6 @@ from fm_morph.data.schema import Cohort, PatientRecord, raw_dimensions
 
 @dataclass
 class PreprocessingStatistics:
-    """Statistics fitted on the training split and frozen thereafter."""
-
     gene_mean: np.ndarray = field(default_factory=lambda: np.zeros(0))
     gene_scale: np.ndarray = field(default_factory=lambda: np.ones(0))
     methylation_mean: dict[str, np.ndarray] = field(default_factory=dict)
@@ -53,9 +40,8 @@ def _collect(records: tuple[PatientRecord, ...], modality: str) -> np.ndarray | 
 
 
 def variance_stabilise(expression: np.ndarray) -> np.ndarray:
-    """log1p of library-size-scaled counts, the stabilising step of Note 3."""
     matrix = np.asarray(expression, dtype=np.float64)
-    library = np.clip(matrix.sum(axis=1, keepdims=True), 1e-9, None)
+    library = np.clip(matrix.sum(axis=1, keepdims=True), 1e-09, None)
     scaled = matrix / library * float(matrix.shape[1])
     stabilised: np.ndarray = np.log1p(np.clip(scaled, 0.0, None))
     return stabilised
@@ -64,16 +50,13 @@ def variance_stabilise(expression: np.ndarray) -> np.ndarray:
 def fit_preprocessing(
     records: tuple[PatientRecord, ...], site_by_record: dict[str, str]
 ) -> PreprocessingStatistics:
-    """Fit every layer statistic on the training split."""
     statistics = PreprocessingStatistics()
-
     expression = _collect(records, registry.TRANSCRIPTOME)
     if expression is not None:
         stabilised = variance_stabilise(expression)
         statistics.gene_mean = stabilised.mean(axis=0)
         scale = stabilised.std(axis=0)
         statistics.gene_scale = np.where(scale > 0.0, scale, 1.0)
-
     for site in sorted(set(site_by_record.values())):
         subset = tuple(
             record for record in records if site_by_record.get(record.patient_id) == site
@@ -83,12 +66,10 @@ def fit_preprocessing(
             statistics.methylation_mean[site] = methylation.mean(axis=0)
             scale = methylation.std(axis=0)
             statistics.methylation_scale[site] = np.where(scale > 0.0, scale, 1.0)
-
     copy_number = _collect(records, registry.COPY_NUMBER)
     if copy_number is not None:
         statistics.copy_number_mean = float(copy_number.mean())
         statistics.copy_number_scale = float(copy_number.std()) or 1.0
-
     deconvolution = _collect(records, registry.DECONVOLUTION)
     if deconvolution is not None:
         statistics.deconvolution_mean = deconvolution.mean(axis=0)
@@ -98,11 +79,8 @@ def fit_preprocessing(
 
 
 def transform_layer(
-    record: PatientRecord,
-    modality: str,
-    statistics: PreprocessingStatistics,
+    record: PatientRecord, modality: str, statistics: PreprocessingStatistics
 ) -> np.ndarray:
-    """Apply the frozen statistics to one observed layer."""
     layer = record.layer(modality)
     if layer is None:
         raise KeyError(f"record {record.patient_id} does not observe {modality}")
@@ -136,12 +114,10 @@ def transform_layer(
 def transform_record(
     record: PatientRecord, statistics: PreprocessingStatistics
 ) -> dict[str, np.ndarray]:
-    """Apply the frozen statistics to every observed layer of a record."""
     return {modality: transform_layer(record, modality, statistics) for modality in record.observed}
 
 
 def feature_widths(record_cohort: Cohort) -> dict[str, int]:
-    """Raw measurement width of each layer, taken from the widest observed record."""
     widths = dict.fromkeys(registry.MODALITIES, 0)
     for record in record_cohort.records:
         for modality in record.observed:

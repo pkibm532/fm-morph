@@ -1,12 +1,3 @@
-"""Decision-curve analysis and net reclassification.
-
-Net benefit is the standard decision-analytic formulation: the true-positive
-rate minus the false-positive rate scaled by the threshold odds. Net
-reclassification is reported for the primary risk stratum.
-
-Ref: Sec. 4.10 and Table 17.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -16,7 +7,6 @@ from fm_morph.utils.numerics import as_float_array
 
 
 def net_benefit(labels: np.ndarray, scores: np.ndarray, threshold: float) -> float:
-    """Net benefit at a threshold probability."""
     target = as_float_array(labels)
     values = as_float_array(scores)
     if not 0.0 <= threshold < 1.0:
@@ -32,7 +22,6 @@ def net_benefit(labels: np.ndarray, scores: np.ndarray, threshold: float) -> flo
 
 
 def treat_all_net_benefit(labels: np.ndarray, threshold: float) -> float:
-    """Net benefit of treating every patient."""
     target = as_float_array(labels)
     prevalence = float(target.mean()) if target.shape[0] else 0.0
     return prevalence - (1.0 - prevalence) * threshold / (1.0 - threshold)
@@ -41,7 +30,6 @@ def treat_all_net_benefit(labels: np.ndarray, threshold: float) -> float:
 def decision_curve(
     labels: np.ndarray, scores: np.ndarray, thresholds: tuple[float, ...]
 ) -> dict[str, np.ndarray]:
-    """Net benefit of the model, treat-all and treat-none across thresholds."""
     values = np.asarray(thresholds, dtype=np.float64)
     return {
         "threshold": values,
@@ -52,12 +40,8 @@ def decision_curve(
 
 
 def net_reclassification_improvement(
-    labels: np.ndarray,
-    new_scores: np.ndarray,
-    old_scores: np.ndarray,
-    threshold: float,
+    labels: np.ndarray, new_scores: np.ndarray, old_scores: np.ndarray, threshold: float
 ) -> float:
-    """Categorical net reclassification improvement at the operating point."""
     target = as_float_array(labels)
     new_values = as_float_array(new_scores)
     old_values = as_float_array(old_scores)
@@ -71,4 +55,4 @@ def net_reclassification_improvement(
     down_events = float(((new_positive == 0) & (old_positive == 1))[events].mean())
     up_controls = float(((new_positive == 1) & (old_positive == 0))[controls].mean())
     down_controls = float(((new_positive == 0) & (old_positive == 1))[controls].mean())
-    return (up_events - down_events) - (up_controls - down_controls)
+    return up_events - down_events - (up_controls - down_controls)

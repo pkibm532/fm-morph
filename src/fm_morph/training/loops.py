@@ -1,16 +1,7 @@
-"""Train and evaluation passes.
-
-One epoch of training reads a batch, runs the forward pass, computes the
-composite objective, back-propagates, clips the gradient and steps the
-optimiser under the configured precision. Evaluation accumulates scores and the
-per-layer gate values the attribution paths need.
-
-Ref: Algorithm 1 and Sec. 4.9.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any, cast
 
 import numpy as np
 import torch
@@ -27,8 +18,6 @@ from fm_morph.training.amp import precision_context
 
 @dataclass
 class Scores:
-    """Scores and attribution collected over a split."""
-
     probability: np.ndarray
     label: np.ndarray
     gate: np.ndarray
@@ -54,7 +43,6 @@ def train_epoch(
     grad_accumulation: int = 1,
     generator: torch.Generator | None = None,
 ) -> dict[str, float]:
-    """One training epoch; returns the mean objective terms."""
     model.train()
     totals = {"total": 0.0, "bce": 0.0, "reconstruction": 0.0, "agreement": 0.0}
     steps = 0
@@ -71,7 +59,7 @@ def train_epoch(
                 output.observed,
             )
             scaled = breakdown.total / max(1, grad_accumulation)
-        scaled.backward()  # type: ignore[no-untyped-call]
+        cast(Any, scaled).backward()
         if (index + 1) % max(1, grad_accumulation) == 0:
             torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
             optimizer.step()
@@ -90,11 +78,8 @@ def train_epoch(
 
 @torch.no_grad()
 def score_split(
-    model: nn.Module,
-    loader: DataLoader[dict[str, object]],
-    device: torch.device,
+    model: nn.Module, loader: DataLoader[dict[str, object]], device: torch.device
 ) -> Scores:
-    """Score a split with the abstention rule and the layer attribution."""
     model.eval()
     probability: list[np.ndarray] = []
     label: list[np.ndarray] = []
@@ -135,7 +120,6 @@ def evaluate_loss(
     device: torch.device,
     precision: str = "fp32",
 ) -> dict[str, float]:
-    """Mean objective terms over a split without updating parameters."""
     model.eval()
     totals = {"total": 0.0, "bce": 0.0, "reconstruction": 0.0, "agreement": 0.0}
     steps = 0
@@ -164,7 +148,6 @@ def single_batch_overfit(
     device: torch.device,
     steps: int = 200,
 ) -> dict[str, float]:
-    """Repeatedly fit one batch, the shortest check that gradients are wired."""
     moved = batch.to(device)
     model.train()
     first = float("nan")
@@ -179,7 +162,7 @@ def single_batch_overfit(
             output.observed,
         )
         optimizer.zero_grad(set_to_none=True)
-        breakdown.total.backward()  # type: ignore[no-untyped-call]
+        cast(Any, breakdown.total).backward()
         optimizer.step()
         value = float(breakdown.total.detach())
         if step == 0:

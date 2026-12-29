@@ -1,12 +1,3 @@
-"""Atomic checkpointing.
-
-A checkpoint carries the model, optimiser and scheduler state, the epoch and
-step, the seed that produced the run and the metric history, so a resumed run
-restores all of it. Writes go through a temporary file and an atomic replace.
-
-Ref: Sec. 4.9 and Sec. 4.14.
-"""
-
 from __future__ import annotations
 
 import os
@@ -22,8 +13,6 @@ from fm_morph.utils.io import digest_tensors
 
 @dataclass
 class CheckpointState:
-    """Everything a resumed run needs to restore."""
-
     model_state: dict[str, Any]
     optimiser_state: dict[str, Any] | None = None
     scheduler_state: dict[str, Any] | None = None
@@ -36,7 +25,6 @@ class CheckpointState:
 
 
 def save_checkpoint(path: pathlib.Path, state: CheckpointState) -> str:
-    """Write the checkpoint atomically and return the payload digest."""
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "model_state": state.model_state,
@@ -65,7 +53,6 @@ def save_checkpoint(path: pathlib.Path, state: CheckpointState) -> str:
 
 
 def payload_digest(state: CheckpointState) -> str:
-    """Content digest of the tensor payload, independent of container metadata."""
     tensors = {
         key: value for key, value in state.model_state.items() if isinstance(value, torch.Tensor)
     }
@@ -73,7 +60,6 @@ def payload_digest(state: CheckpointState) -> str:
 
 
 def load_checkpoint(path: pathlib.Path, map_location: str = "cpu") -> CheckpointState:
-    """Read a checkpoint written by :func:`save_checkpoint`."""
     payload = torch.load(path, map_location=map_location, weights_only=False)
     if not isinstance(payload, dict):
         raise TypeError("checkpoint payload is not a mapping")

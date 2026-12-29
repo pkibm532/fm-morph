@@ -1,12 +1,3 @@
-"""Inference with abstention and layer attribution.
-
-Algorithm 2 scores a record, obtains the aggregate reliability, and either
-returns the probability with the observed layers ranked by gate value or
-abstains and names the low-reliability layers for clinician review.
-
-Ref: Sec. 4.7 and Algorithm 2.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -21,8 +12,6 @@ from fm_morph.training.loops import Scores, score_split
 
 @dataclass(frozen=True)
 class ScoredRecord:
-    """One scored record with its attribution."""
-
     patient_id: str
     site: str
     probability: float
@@ -37,7 +26,6 @@ def score_with_attribution(
     device: str = "cpu",
     threshold: float = registry.ABSTENTION_THRESHOLD,
 ) -> list[ScoredRecord]:
-    """Score every record of a loader and attach the gate-ranked layer list."""
     import torch
 
     model.eval()
@@ -74,7 +62,6 @@ def score_with_attribution(
 def abstention_report(
     scores: Scores, threshold: float = registry.ABSTENTION_THRESHOLD
 ) -> dict[str, float]:
-    """Abstention rate, retained discrimination and retained sensitivity."""
     from fm_morph.metrics.discrimination import area_under_roc, sensitivity_specificity
     from fm_morph.metrics.operating import youden_operating_point
 

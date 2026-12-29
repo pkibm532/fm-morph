@@ -6,11 +6,8 @@ build/
 dist/
 .venv/
 venv/
-.pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.hypothesis/
-.coverage
 htmlcov/
 .DS_Store
 
@@ -30,5 +27,4 @@ htmlcov/
 *.h5
 *.zip
 
-# Backbone checkpoint cache; download on demand, never redistributed.
 /checkpoints/backbone/

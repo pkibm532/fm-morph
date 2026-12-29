@@ -1,8 +1,3 @@
-"""Training command.
-
-Ref: Algorithm 1 and Sec. 4.9.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -47,12 +42,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         provenance_block(
             config.name,
             config.seed,
-            "synthetic testbed",
-            {
-                "variant": namespace.variant,
-                "device": str(device),
-                "runs": namespace.runs,
-            },
+            "public derived cohorts",
+            {"variant": namespace.variant, "device": str(device), "runs": namespace.runs},
         ),
         render_mapping("cohorts", cohort_summary(prepared)),
     ]

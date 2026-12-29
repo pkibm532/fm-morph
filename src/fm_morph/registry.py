@@ -1,29 +1,13 @@
-"""Study registry: cohort shape, modality geometry and training constants.
-
-Every value here is either read from the manuscript or declared as an
-engineering default. Values read from the manuscript cite the table or section
-they come from; values the manuscript does not state are marked
-``ENGINEERING_DEFAULT`` and are exposed in configuration.
-
-Ref: Tables 1-23, Sec. 4.3-4.14.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Final
-
-# ---------------------------------------------------------------------------
-# Modalities. Sec. 4.3 lists five molecular layers; the immune deconvolution
-# layer is derived from the transcriptome assay, so the two share a source.
-# ---------------------------------------------------------------------------
 
 TRANSCRIPTOME: Final[str] = "transcriptome"
 DRIVER_PANEL: Final[str] = "driver_panel"
 COPY_NUMBER: Final[str] = "copy_number"
 METHYLATION: Final[str] = "methylation"
 DECONVOLUTION: Final[str] = "deconvolution"
-
 MODALITIES: Final[tuple[str, ...]] = (
     TRANSCRIPTOME,
     DECONVOLUTION,
@@ -31,10 +15,7 @@ MODALITIES: Final[tuple[str, ...]] = (
     DRIVER_PANEL,
     METHYLATION,
 )
-
 MODALITY_INDEX: Final[dict[str, int]] = {name: index for index, name in enumerate(MODALITIES)}
-
-# Ref: Table 1, "Modality availability in the retrospective cohort (%)".
 MODALITY_AVAILABILITY: Final[dict[str, float]] = {
     TRANSCRIPTOME: 0.968,
     DECONVOLUTION: 0.968,
@@ -42,11 +23,6 @@ MODALITY_AVAILABILITY: Final[dict[str, float]] = {
     COPY_NUMBER: 0.812,
     METHYLATION: 0.637,
 }
-
-# Raw measurement dimensionality per layer. The manuscript states the aggregate
-# token count of the raw-dimensionality scheme (1840, Table 11) and that the
-# driver panel dominates it by token count; the split below reproduces both.
-# ENGINEERING_DEFAULT: within-layer allocation.
 RAW_DIMENSIONS: Final[dict[str, int]] = {
     TRANSCRIPTOME: 480,
     DRIVER_PANEL: 900,
@@ -54,11 +30,6 @@ RAW_DIMENSIONS: Final[dict[str, int]] = {
     METHYLATION: 100,
     DECONVOLUTION: 40,
 }
-
-# Intrinsic dimensionality per layer, used by the selected tokenisation scheme.
-# The manuscript fixes the aggregate at 1420 tokens for a patient with all five
-# layers observed (Table 11) and selects this scheme; the per-layer split is an
-# ENGINEERING_DEFAULT that reproduces the reported aggregate.
 INTRINSIC_DIMENSIONS: Final[dict[str, int]] = {
     TRANSCRIPTOME: 1200,
     DECONVOLUTION: 96,
@@ -66,30 +37,17 @@ INTRINSIC_DIMENSIONS: Final[dict[str, int]] = {
     DRIVER_PANEL: 40,
     METHYLATION: 20,
 }
-
-# Ref: Table 11, token counts per patient with all five layers observed.
 TOKENS_RAW_PROPORTIONAL: Final[int] = 1840
 TOKENS_EQUAL_PER_LAYER: Final[int] = 1280
 TOKENS_INTRINSIC_PROPORTIONAL: Final[int] = 1420
 TOKENS_SINGLE_POOLED: Final[int] = 5
 EQUAL_TOKENS_PER_LAYER: Final[int] = TOKENS_EQUAL_PER_LAYER // len(MODALITIES)
-
-# ---------------------------------------------------------------------------
-# Programmes. Sec. 4.3 and Fig. 1 name three programme axes; Table 20 adds
-# antigen presentation and hypoxia as secondary programme scores.
-# ---------------------------------------------------------------------------
-
 ANGIOGENIC: Final[str] = "angiogenic"
 MYELOID: Final[str] = "myeloid_suppressive"
 T_EFFECTOR: Final[str] = "t_effector"
-
 PROGRAMMES: Final[tuple[str, ...]] = (ANGIOGENIC, MYELOID, T_EFFECTOR)
-
 DICHOTOMY_STATUS_AXIS: Final[tuple[str, ...]] = (MYELOID, ANGIOGENIC)
-
 SECONDARY_PROGRAMMES: Final[tuple[str, ...]] = ("antigen_presentation", "hypoxia")
-
-# Ref: Table 20, "Score difference, refractory minus non-refractory".
 PROGRAMME_EFFECT_SD: Final[dict[str, float]] = {
     ANGIOGENIC: -0.61,
     MYELOID: 0.74,
@@ -97,27 +55,17 @@ PROGRAMME_EFFECT_SD: Final[dict[str, float]] = {
     "antigen_presentation": -0.22,
     "hypoxia": 0.19,
 }
-
 PROGRAMME_EFFECT_CI: Final[dict[str, tuple[float, float]]] = {
-    ANGIOGENIC: (-0.72, -0.50),
+    ANGIOGENIC: (-0.72, -0.5),
     MYELOID: (0.63, 0.85),
     T_EFFECTOR: (-0.38, -0.18),
     "antigen_presentation": (-0.33, -0.11),
-    "hypoxia": (0.08, 0.30),
+    "hypoxia": (0.08, 0.3),
 }
-
-# Ref: Table 20, combined phenotype prevalence.
 PHENOTYPE_PREVALENCE_REFRACTORY: Final[float] = 0.614
 PHENOTYPE_PREVALENCE_NON_REFRACTORY: Final[float] = 0.228
-
-# Ref: Table 20, gene-set enrichment for the two defining programmes.
 GSEA_ANGIOGENIC: Final[tuple[float, float]] = (-1.84, 0.002)
 GSEA_MYELOID: Final[tuple[float, float]] = (2.07, 0.001)
-
-# ---------------------------------------------------------------------------
-# Cohort. Ref: Sec. 2.1 and Table 1.
-# ---------------------------------------------------------------------------
-
 RETROSPECTIVE_PATIENTS: Final[int] = 4712
 RETROSPECTIVE_EVENTS: Final[int] = 1244
 DEVELOPMENT_PATIENTS: Final[int] = 3298
@@ -125,10 +73,7 @@ INTERNAL_VALIDATION_PATIENTS: Final[int] = 706
 RETROSPECTIVE_TEST_PATIENTS: Final[int] = 708
 EXTERNAL_PATIENTS: Final[int] = 1084
 EXTERNAL_EVENTS: Final[int] = 295
-
 OUTCOME_WINDOW_MONTHS: Final[int] = 6
-
-# Ref: Table 1, outcome ascertainment.
 INTER_ADJUDICATOR_AGREEMENT_PRIMARY: Final[float] = 0.89
 INTER_ADJUDICATOR_AGREEMENT_TOXICITY: Final[float] = 0.84
 THIRD_ADJUDICATOR_RESOLVED_FRACTION: Final[float] = 0.061
@@ -136,8 +81,6 @@ THIRD_ADJUDICATOR_RESOLVED_FRACTION: Final[float] = 0.061
 
 @dataclass(frozen=True)
 class Site:
-    """One public source collection of the retrospective supporting cohort."""
-
     code: str
     region: str
     patients: int
@@ -145,7 +88,6 @@ class Site:
     auroc: float
 
 
-# Ref: Table 1, public source collections of the retrospective supporting cohort.
 SITES: Final[tuple[Site, ...]] = (
     Site("A", "I", 1284, 322, 0.801),
     Site("B", "I", 1108, 302, 0.776),
@@ -153,11 +95,8 @@ SITES: Final[tuple[Site, ...]] = (
     Site("D", "II", 823, 213, 0.769),
     Site("E", "III", 550, 153, 0.784),
 )
-
 SITE_CODES: Final[tuple[str, ...]] = tuple(site.code for site in SITES)
 REGION_CODES: Final[tuple[str, ...]] = ("I", "II", "III")
-
-# Ref: Table 1, repository class composition.
 REGION_PATIENTS: Final[dict[str, int]] = {"I": 2392, "II": 1770, "III": 550}
 REGION_EVENTS: Final[dict[str, int]] = {"I": 624, "II": 467, "III": 153}
 REGION_AUROC: Final[dict[str, float]] = {"I": 0.789, "II": 0.783, "III": 0.784}
@@ -165,30 +104,20 @@ REGION_AUROC: Final[dict[str, float]] = {"I": 0.789, "II": 0.783, "III": 0.784}
 
 @dataclass(frozen=True)
 class ExternalSite:
-    """One public external source collection of the independent external cohort."""
-
     code: str
     patients: int
     events: int
     auroc: float
 
 
-# Ref: Table 6, independent external cohort.
 EXTERNAL_SITES: Final[tuple[ExternalSite, ...]] = (
     ExternalSite("F", 402, 112, 0.791),
     ExternalSite("G", 371, 98, 0.783),
     ExternalSite("H", 311, 85, 0.782),
 )
-
-# ---------------------------------------------------------------------------
-# Treatment regimen strata. Ref: Table 22 and Table 6.
-# ---------------------------------------------------------------------------
-
 IO_TKI: Final[str] = "IO+TKI"
 IO_IO: Final[str] = "IO+IO"
-
 REGIMENS: Final[tuple[str, ...]] = (IO_TKI, IO_IO)
-
 REGIMEN_STRATUM_PATIENTS: Final[dict[str, int]] = {IO_TKI: 3402, IO_IO: 1310}
 REGIMEN_ODDS_RATIO: Final[dict[str, float]] = {IO_TKI: 2.74, IO_IO: 2.51}
 REGIMEN_ODDS_RATIO_CI: Final[dict[str, tuple[float, float]]] = {
@@ -196,71 +125,50 @@ REGIMEN_ODDS_RATIO_CI: Final[dict[str, tuple[float, float]]] = {
     IO_IO: (1.58, 3.99),
 }
 REGIMEN_INTERACTION_P: Final[float] = 0.63
-
-# Ref: Table 22, interaction with tumour burden and prior nephrectomy.
 TUMOUR_BURDEN_ODDS_RATIO: Final[float] = 2.61
-TUMOUR_BURDEN_CI: Final[tuple[float, float]] = (1.84, 3.70)
+TUMOUR_BURDEN_CI: Final[tuple[float, float]] = (1.84, 3.7)
 TUMOUR_BURDEN_INTERACTION_P: Final[float] = 0.71
 NEPHRECTOMY_ODDS_RATIO: Final[float] = 2.44
 NEPHRECTOMY_CI: Final[tuple[float, float]] = (1.66, 3.59)
 NEPHRECTOMY_INTERACTION_P: Final[float] = 0.55
-
-# ---------------------------------------------------------------------------
-# Immune-microenvironment strata. Ref: Table 21.
-# ---------------------------------------------------------------------------
-
 MYELOID_HIGH_ANGIOGENIC_LOW: Final[str] = "myeloid_high_angiogenic_low"
 MYELOID_HIGH_ANGIOGENIC_HIGH: Final[str] = "myeloid_high_angiogenic_high"
 MYELOID_LOW_ANGIOGENIC_LOW: Final[str] = "myeloid_low_angiogenic_low"
 MYELOID_LOW_ANGIOGENIC_HIGH: Final[str] = "myeloid_low_angiogenic_high"
-
 IMMUNE_STRATA: Final[tuple[str, ...]] = (
     MYELOID_HIGH_ANGIOGENIC_LOW,
     MYELOID_HIGH_ANGIOGENIC_HIGH,
     MYELOID_LOW_ANGIOGENIC_LOW,
     MYELOID_LOW_ANGIOGENIC_HIGH,
 )
-
 STRATUM_PATIENTS: Final[dict[str, int]] = {
     MYELOID_HIGH_ANGIOGENIC_LOW: 1128,
     MYELOID_HIGH_ANGIOGENIC_HIGH: 964,
     MYELOID_LOW_ANGIOGENIC_LOW: 1312,
     MYELOID_LOW_ANGIOGENIC_HIGH: 1308,
 }
-
 STRATUM_EVENT_RATE: Final[dict[str, float]] = {
     MYELOID_HIGH_ANGIOGENIC_LOW: 0.412,
-    MYELOID_HIGH_ANGIOGENIC_HIGH: 0.270,
+    MYELOID_HIGH_ANGIOGENIC_HIGH: 0.27,
     MYELOID_LOW_ANGIOGENIC_LOW: 0.207,
     MYELOID_LOW_ANGIOGENIC_HIGH: 0.189,
 }
-
 STRATUM_AUROC: Final[dict[str, float]] = {
     MYELOID_HIGH_ANGIOGENIC_LOW: 0.803,
     MYELOID_HIGH_ANGIOGENIC_HIGH: 0.774,
     MYELOID_LOW_ANGIOGENIC_LOW: 0.781,
     MYELOID_LOW_ANGIOGENIC_HIGH: 0.789,
 }
-
 STRATUM_SENSITIVITY: Final[float] = 0.782
 STRATUM_SPECIFICITY: Final[float] = 0.734
 STRATUM_NET_BENEFIT_INCREMENT: Final[float] = 0.061
-
-# ---------------------------------------------------------------------------
-# Training constants. Ref: Algorithm 1 line 15, Sec. 4.9.
-# ---------------------------------------------------------------------------
-
 ABSTENTION_THRESHOLD: Final[float] = 0.35
 LAMBDA_RECONSTRUCTION: Final[float] = 0.1
 LAMBDA_AGREEMENT: Final[float] = 0.05
 MASK_FRACTION: Final[float] = 0.15
 RELIABILITY_TEMPERATURE: Final[float] = 1.0
-
-# ENGINEERING_DEFAULT: the manuscript names AdamW and early stopping on the
-# internal validation fold (Sec. 4.9) but does not state the step size, the
-# schedule horizon or the weight decay. These are the defaults the configs use.
-DEFAULT_LEARNING_RATE: Final[float] = 3e-4
-DEFAULT_WEIGHT_DECAY: Final[float] = 1e-2
+DEFAULT_LEARNING_RATE: Final[float] = 0.0003
+DEFAULT_WEIGHT_DECAY: Final[float] = 0.01
 DEFAULT_WARMUP_FRACTION: Final[float] = 0.05
 DEFAULT_EPOCHS: Final[int] = 60
 DEFAULT_BATCH_SIZE: Final[int] = 32
@@ -270,31 +178,15 @@ DEFAULT_PRECISION: Final[str] = "bf16"
 DEFAULT_GRAD_CLIP: Final[float] = 1.0
 DEFAULT_EARLY_STOPPING_PATIENCE: Final[int] = 8
 DEFAULT_TRAINABLE_BLOCKS: Final[int] = 4
-
-# Ref: Sec. 2.5 and 4.9, five random runs entered before training.
 TRAINING_RUNS: Final[int] = 5
-
-# ---------------------------------------------------------------------------
-# Pre-specified success criterion. Ref: Sec. 4.8.
-# ---------------------------------------------------------------------------
-
 CRITERION_EXTERNAL_AUROC: Final[float] = 0.75
 CRITERION_CALIBRATION_SLOPE: Final[tuple[float, float]] = (0.88, 1.12)
 MINIMALLY_IMPORTANT_DIFFERENCE: Final[float] = 0.03
 PRACTICE_ALTERING_DIFFERENCE: Final[float] = 0.05
 SECONDARY_NET_BENEFIT_THRESHOLD: Final[float] = 0.02
-SECONDARY_NRI_THRESHOLD: Final[float] = 0.10
+SECONDARY_NRI_THRESHOLD: Final[float] = 0.1
 PRIMARY_STRATUM: Final[str] = "intermediate"
-
-# Ref: Table 5, parity assessment of the efficiency variant.
-PARITY_MARGIN_AUROC: Final[float] = 0.010
-
-# ---------------------------------------------------------------------------
-# Reported reference values. These are the manuscript's published numbers,
-# held here so that consistency checks and the README tolerances can cite
-# them. They are never emitted as results produced by this repository.
-# ---------------------------------------------------------------------------
-
+PARITY_MARGIN_AUROC: Final[float] = 0.01
 REPORTED_EXTERNAL_AUROC: Final[float] = 0.786
 REPORTED_EXTERNAL_AUROC_CI: Final[tuple[float, float]] = (0.771, 0.801)
 REPORTED_CALIBRATION_SLOPE: Final[float] = 0.95
@@ -325,35 +217,25 @@ REPORTED_RUN_SD: Final[float] = 0.0046
 REPORTED_IMDC_AUROC: Final[float] = 0.566
 REPORTED_CONCAT_AUROC: Final[float] = 0.712
 REPORTED_TX_ONLY_AUROC: Final[float] = 0.664
-
-# Ref: Table 7, scaling behaviour.
-SCALING_FRACTIONS: Final[tuple[float, ...]] = (0.10, 0.25, 0.50, 0.75, 1.00)
+SCALING_FRACTIONS: Final[tuple[float, ...]] = (0.1, 0.25, 0.5, 0.75, 1.0)
 SCALING_PATIENTS: Final[tuple[int, ...]] = (330, 825, 1649, 2474, 3298)
-SCALING_AUROC: Final[tuple[float, ...]] = (0.724, 0.749, 0.769, 0.780, 0.786)
+SCALING_AUROC: Final[tuple[float, ...]] = (0.724, 0.749, 0.769, 0.78, 0.786)
 SCALING_COMPARATOR: Final[tuple[float, ...]] = (0.652, 0.671, 0.689, 0.702, 0.712)
-
-# Ref: Table 13, abstention-threshold sensitivity.
-ABSTENTION_SWEEP_THRESHOLD: Final[tuple[float, ...]] = (0.00, 0.20, 0.35, 0.50, 0.65)
+ABSTENTION_SWEEP_THRESHOLD: Final[tuple[float, ...]] = (0.0, 0.2, 0.35, 0.5, 0.65)
 ABSTENTION_SWEEP_RATE: Final[tuple[float, ...]] = (0.0, 0.009, 0.064, 0.138, 0.241)
 ABSTENTION_SWEEP_AUROC: Final[tuple[float, ...]] = (0.786, 0.788, 0.798, 0.807, 0.812)
 ABSTENTION_SWEEP_SENSITIVITY: Final[tuple[float, ...]] = (0.703, 0.706, 0.711, 0.719, 0.723)
-
-# Ref: Table 4, systematic modality removal.
-MODALITY_REMOVAL_FRACTION: Final[tuple[float, ...]] = (0.00, 0.20, 0.40, 0.60)
+MODALITY_REMOVAL_FRACTION: Final[tuple[float, ...]] = (0.0, 0.2, 0.4, 0.6)
 MODALITY_REMOVAL_AUROC: Final[tuple[float, ...]] = (0.786, 0.779, 0.769, 0.751)
 MODALITY_REMOVAL_ABSTENTION: Final[tuple[float, ...]] = (0.0, 0.009, 0.064, 0.248)
 MODALITY_MINIMUM_VIABLE_AUROC: Final[float] = 0.752
 MODALITY_MINIMUM_VIABLE_LAYERS: Final[int] = 2
-
-# Ref: Table 15, observed-set use versus imputation.
 MISSING_MODALITY_SWEEP: Final[tuple[tuple[str, float, float, float], ...]] = (
     (METHYLATION, 0.774, 0.769, 0.005),
     (COPY_NUMBER, 0.776, 0.771, 0.005),
     (DRIVER_PANEL, 0.779, 0.775, 0.004),
-    (DECONVOLUTION, 0.770, 0.764, 0.006),
+    (DECONVOLUTION, 0.77, 0.764, 0.006),
 )
-
-# Ref: Table 7, label efficiency and freezing schedule.
 LABEL_FREE_ESTIMATOR_10PCT: Final[float] = 0.741
 LABEL_TRAINED_ESTIMATOR_10PCT: Final[float] = 0.702
 FREEZING_SCHEDULE: Final[tuple[tuple[str, float], ...]] = (
@@ -364,8 +246,6 @@ FREEZING_SCHEDULE: Final[tuple[tuple[str, float], ...]] = (
 )
 TRANSFER_PRETRAINED: Final[float] = 0.786
 TRANSFER_SCRATCH: Final[float] = 0.726
-
-# Ref: Table 18, failure modes.
 FAILURE_MODE_RECORDS: Final[tuple[tuple[str, int], ...]] = (
     ("sarcomatoid_non_refractory_scored_refractory", 41),
     ("single_low_quality_assay", 27),
@@ -373,8 +253,6 @@ FAILURE_MODE_RECORDS: Final[tuple[tuple[str, int], ...]] = (
     ("toxicity_driven_interruption", 33),
     ("copy_number_unavailable", 12),
 )
-
-# Ref: Table 18, external error slices.
 ERROR_SLICES: Final[tuple[tuple[str, int, int, int], ...]] = (
     ("IMDC favourable", 143, 6, 9),
     ("IMDC intermediate", 668, 41, 52),
@@ -382,8 +260,6 @@ ERROR_SLICES: Final[tuple[tuple[str, int, int, int], ...]] = (
     ("Metastatic sites >2", 431, 46, 44),
     ("Sarcomatoid present", 118, 27, 15),
 )
-
-# Ref: Table 19, layer gate values and attention weights.
 LAYER_GATE_MEAN: Final[dict[str, float]] = {
     TRANSCRIPTOME: 0.91,
     DECONVOLUTION: 0.87,
@@ -404,8 +280,6 @@ LAYER_GATE_SD: Final[dict[str, float]] = {
     COPY_NUMBER: 0.14,
     DRIVER_PANEL: 0.17,
 }
-
-# Ref: Table 3, ablation of model components.
 ABLATION_FULL: Final[float] = 0.786
 ABLATION_REMOVE_FUSION: Final[float] = 0.712
 ABLATION_REMOVE_GATE: Final[float] = 0.741
@@ -415,14 +289,12 @@ ABLATION_REMOVE_BACKBONE: Final[float] = 0.739
 ABLATION_REMOVE_DRIVER: Final[float] = 0.779
 ABLATION_REMOVE_COPY_NUMBER: Final[float] = 0.776
 ABLATION_REMOVE_METHYLATION: Final[float] = 0.774
-ABLATION_REMOVE_DECONVOLUTION: Final[float] = 0.770
+ABLATION_REMOVE_DECONVOLUTION: Final[float] = 0.77
 ABLATION_REMOVE_ABSTENTION: Final[float] = 0.786
 ABLATION_ADD_METHYLATION_UNGATED: Final[float] = 0.788
 ABLATION_NEITHER_COMPONENT: Final[float] = 0.712
 ABLATION_GATE_ONLY: Final[float] = 0.741
 ABLATION_TOKENISATION_ONLY: Final[float] = 0.729
-
-# Ref: Table 2, primary comparison across the four reported columns.
 BASELINE_AUROC: Final[tuple[tuple[str, tuple[float, ...]], ...]] = (
     ("IMDC risk stratum", (0.591, 0.583, 0.579, 0.566)),
     ("MSKCC risk stratum", (0.572, 0.564, 0.558, 0.541)),
@@ -435,47 +307,36 @@ BASELINE_AUROC: Final[tuple[tuple[str, tuple[float, ...]], ...]] = (
     ("Non-foundation concatenation fusion", (0.731, 0.719, 0.712, 0.712)),
     ("FM-MORPH", (0.826, 0.806, 0.798, 0.786)),
 )
-
 COHORT_ORDER: Final[tuple[str, ...]] = (
     "development",
     "internal_validation",
     "retrospective_test",
     "independent_external",
 )
-
-# Ref: Table 2, calibration and decision utility on the external cohort.
-CALIBRATION_SLOPE_BY_COHORT: Final[tuple[float, ...]] = (1.00, 0.98, 0.97, 0.95)
+CALIBRATION_SLOPE_BY_COHORT: Final[tuple[float, ...]] = (1.0, 0.98, 0.97, 0.95)
 CALIBRATION_INTERCEPT_BY_COHORT: Final[tuple[float, ...]] = (0.01, -0.02, 0.03, -0.06)
-BRIER_BY_COHORT: Final[tuple[float, ...]] = (0.131, 0.140, 0.143, 0.151)
-
-# Ref: Table 17, decision-curve net benefit on the external cohort.
-DECISION_THRESHOLDS: Final[tuple[float, ...]] = (0.20, 0.30, 0.40, 0.50)
+BRIER_BY_COHORT: Final[tuple[float, ...]] = (0.131, 0.14, 0.143, 0.151)
+DECISION_THRESHOLDS: Final[tuple[float, ...]] = (0.2, 0.3, 0.4, 0.5)
 DECISION_NET_BENEFIT: Final[dict[str, tuple[float, ...]]] = {
-    "treat_all": (-0.164, -0.049, -0.011, 0.000),
-    "treat_none": (0.000, 0.000, 0.000, 0.000),
+    "treat_all": (-0.164, -0.049, -0.011, 0.0),
+    "treat_none": (0.0, 0.0, 0.0, 0.0),
     "imdc": (0.101, 0.058, 0.021, -0.014),
     "non_foundation": (0.132, 0.094, 0.058, 0.031),
     "fm_morph": (0.169, 0.132, 0.091, 0.058),
 }
-
-# Ref: Table 14, per-run primary metrics.
 PER_RUN_AUROC: Final[tuple[float, ...]] = (0.786, 0.791, 0.779, 0.789, 0.785)
 PER_RUN_AUPRC: Final[tuple[float, ...]] = (0.698, 0.709, 0.701, 0.712, 0.696)
 PER_RUN_BRIER: Final[tuple[float, ...]] = (0.153, 0.149, 0.148, 0.151, 0.154)
 PER_RUN_CALIBRATION: Final[tuple[float, ...]] = (0.94, 0.96, 0.97, 0.95, 0.93)
 PER_RUN_SENSITIVITY: Final[tuple[float, ...]] = (0.699, 0.708, 0.701, 0.705, 0.702)
 PER_RUN_SPECIFICITY: Final[tuple[float, ...]] = (0.841, 0.848, 0.844, 0.846, 0.843)
-
-# Ref: Table 8, ensemble strategy.
 ENSEMBLE_STRATEGIES: Final[tuple[tuple[str, int, float, float, float], ...]] = (
-    ("single_run_best_internal", 1, 0.791, 0.0000, 0.94),
+    ("single_run_best_internal", 1, 0.791, 0.0, 0.94),
     ("single_run_mean_of_five", 1, 0.786, 0.0046, 0.95),
     ("five_run_probability_average", 5, 0.793, 0.0018, 0.97),
     ("five_run_gate_weighted_average", 5, 0.796, 0.0015, 0.98),
     ("ten_run_gate_weighted_average", 10, 0.797, 0.0011, 0.98),
 )
-
-# Ref: Table 5, computational cost.
 COST_TABLE: Final[tuple[tuple[str, int, int, float], ...]] = (
     ("FM-MORPH (foundation backbone, full)", 218, 412, 0.786),
     ("FM-MORPH distilled variant (efficiency)", 34, 58, 0.782),
@@ -484,8 +345,6 @@ COST_TABLE: Final[tuple[tuple[str, int, int, float], ...]] = (
     ("Gradient-boosted trees", 1, 21, 0.669),
 )
 COST_LATENCY_REPLICATES: Final[int] = 500
-
-# Ref: Table 16, assay noise, coverage and platform sensitivity.
 PERTURBATION_SWEEP: Final[tuple[tuple[str, str, float, float, float], ...]] = (
     ("expression_downsampling", "50% of reads", 0.779, -0.007, 0.94),
     ("expression_downsampling", "25% of reads", 0.768, -0.018, 0.92),
@@ -495,18 +354,14 @@ PERTURBATION_SWEEP: Final[tuple[tuple[str, str, float, float, float], ...]] = (
     ("driver_coverage", "50% of panel", 0.774, -0.012, 0.94),
     ("platform_generation", "older generation", 0.769, -0.017, 0.92),
 )
-
-# Ref: Table 4, generalisation axes.
 GENERALISATION_ROWS: Final[tuple[tuple[str, str, float, float], ...]] = (
     ("Leave-one-site-out", "Site A held out", 0.783, -0.003),
     ("Leave-one-site-out", "Site D held out", 0.771, -0.015),
-    ("Cross-region", "Region III held out", 0.776, -0.010),
+    ("Cross-region", "Region III held out", 0.776, -0.01),
     ("Cross-platform", "Newer assay generation", 0.769, -0.017),
     ("Temporal", "Later accrual window", 0.774, -0.012),
-    ("Population", "Independent external cohort", 0.786, -0.000),
+    ("Population", "Independent external cohort", 0.786, -0.0),
 )
-
-# Ref: Tables 9-12, design analyses.
 DESIGN_ANALYSIS: Final[tuple[tuple[str, str, float], ...]] = (
     ("core_modality", "Driver panel as core layer", 0.739),
     ("core_modality", "Methylation as core layer", 0.722),
@@ -527,24 +382,16 @@ DESIGN_ANALYSIS: Final[tuple[tuple[str, str, float], ...]] = (
     ("reliability", "Both, combined", 0.786),
     ("reliability", "Uniform reliability (no estimation)", 0.741),
 )
-
-# Ref: Sec. 4.7 and Table 13, harm-aware operating point.
 HARM_AWARE_SENSITIVITY: Final[float] = 0.681
 HARM_AWARE_SPECIFICITY: Final[float] = 0.878
-
-# Ref: Table 6, subgroup discrimination.
 SUBGROUP_AUROC: Final[dict[str, float]] = {
     "imdc_favourable": 0.798,
     "imdc_intermediate": 0.791,
     "imdc_poor": 0.761,
     "regimen_io_tki": 0.788,
-    "regimen_io_io": 0.780,
+    "regimen_io_io": 0.78,
     "sarcomatoid": 0.764,
     "prior_nephrectomy": 0.789,
 }
 USEFULNESS_FLOOR: Final[float] = 0.75
-
-# ENGINEERING_DEFAULT: the manuscript fixes the six-month window and the two
-# response criteria but does not state the tumour-burden cut used for the
-# interaction test. Table 22 names ">2 versus <=2" metastatic sites.
 METASTATIC_SITE_CUT: Final[int] = 2

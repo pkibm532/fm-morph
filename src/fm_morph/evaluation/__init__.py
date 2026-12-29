@@ -1,9 +1,3 @@
-"""Evaluation stack: scoring, calibration, decision curves, subgroups, phenotype,
-scaling, robustness, comparators and theory.
-
-Ref: Sec. 2.2-2.8 and Sec. 4.10-4.11.
-"""
-
 from fm_morph.evaluation.baselines import (
     BASELINE_REGISTRY,
     BaselineSpec,

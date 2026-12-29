@@ -3,7 +3,7 @@
   "entries": [
     {
       "path": ".gitignore",
-      "sha256": "311ca23540c5138fdfce1eac4f65fd313db0ead53232904a253a9a5e8d64161e"
+      "sha256": "d8f064db498c615801a09eb4aa7caa5f69eb9a6fc7065b0361b4eed01387765f"
     },
     {
       "path": ".pre-commit-config.yaml",
@@ -11,7 +11,7 @@
     },
     {
       "path": "Dockerfile",
-      "sha256": "df1595717f8c21e18df7ac96f97d587dfaa272d138a2190ad39e74683a49a72e"
+      "sha256": "04df83b661adf6c6a85d508fd26de1ee4647f9cc7919fde5bea5464051b91965"
     },
     {
       "path": "LICENSE",
@@ -19,183 +19,175 @@
     },
     {
       "path": "NOTICE",
-      "sha256": "98618e086e7e02e7d7621b950b8999be2e8f40aed08a28268bda8c15e480ed56"
+      "sha256": "ac9818958bb24872dea4b25c0d2c83ef6c699ace05b2b716d94a536742cdbaf0"
     },
     {
       "path": "README.md",
-      "sha256": "36bd1c338772405513e7fc4d93a2ed7db5bb90aee21ce8b4d027606752774329"
+      "sha256": "dad146efd0e3179ec75d1e5a591d4c386448b7580de59d1b2460be52efb66e05"
     },
     {
-      "path": "claim_to_code.json",
-      "sha256": "04738629ff32cc33b2395e0afb906314f77e425e0ef1c44d1b6775f8e015ef1a"
-    },
-    {
-      "path": "configs/data/testbed.yaml",
-      "sha256": "6d71cbd892e3aea76be6bfa5ee025a4832afb70fdb220e6046d43c5eb96dacf9"
-    },
-    {
-      "path": "configs/experiment/_smoke.yaml",
-      "sha256": "272074a5e88eedad7ac55cda330dd93ee93651736daa117d4b6092a9c11ce4ee"
+      "path": "configs/data/cohort.yaml",
+      "sha256": "960d0922d251a9ebcc5af0d08aac74697d46e6959b9c7f39926a6345bf67f72b"
     },
     {
       "path": "configs/experiment/ablation_concat_fusion.yaml",
-      "sha256": "8135c486bef9bc46c55a64963dda64041e4d4c648b74161f5e396dce53d11a8b"
+      "sha256": "8afb7aec3544095050f16a3b5874d7474d1862e23fa70543315d3804d3325eaa"
     },
     {
       "path": "configs/experiment/ablation_methylation_without_gating.yaml",
-      "sha256": "a8e2bbc0f360b2c04b0d17dad3f4538d2c42e2346fa4c942fa25d48f63b7be0d"
+      "sha256": "cbe76ca5c7de1cdb011cc429e4bd2e91f7f970ce9add371ed655a1c3e5eb4b38"
     },
     {
       "path": "configs/experiment/ablation_no_abstention.yaml",
-      "sha256": "fbf8fc37691ed105c5431217d79eb149a7d773f370f1329791e5063e2dcd6ded"
+      "sha256": "d5d8924f00ad634b2069d710da926a4c2e64bf038416673c7916702b20235a0d"
     },
     {
       "path": "configs/experiment/ablation_no_agreement_proxy.yaml",
-      "sha256": "5202c3b6ce1991076ffc80400a57ad324983434207f168e515c95f77d3e19250"
+      "sha256": "c3144c44f2198a47f037089bd672c3a6b5b7e9e7879ec983b5e2459c37d704a3"
     },
     {
       "path": "configs/experiment/ablation_no_copy_number.yaml",
-      "sha256": "f3f3402c269d8fa3cdff70d192947214ef4b6d6682782cb43432765a85d7bd8f"
+      "sha256": "a499bc7f4dcd12e792da5b9cb1ba6e9548bbf9c23efb293ff92bc533e2a68bec"
     },
     {
       "path": "configs/experiment/ablation_no_deconvolution.yaml",
-      "sha256": "1a09570886b6a97418ec7f8de5f340be5979b45d299ebe6caf492be28bb5ecf8"
+      "sha256": "e77d746b57a1d7074f6deb6514fc42b4fc9d926b45ce79b164df3cac1ca88dbf"
     },
     {
       "path": "configs/experiment/ablation_no_driver_panel.yaml",
-      "sha256": "39c1d66f1514e9625faa9484c55649044eac43ca087c146d38eaeff667e6e779"
+      "sha256": "15d7ad9fd293ac0dfb14bbb6db49ce320968ad205d5303fb1137b9c5a825f005"
     },
     {
       "path": "configs/experiment/ablation_no_methylation.yaml",
-      "sha256": "6f023199b4a5fcf78b0023b07b8fe9dfe3dcc29113b68bf0fb68e47d92be73ca"
+      "sha256": "8641e2165f5d8601c5bbff81016a31ee971053bc3d4348ac7a381713296f952c"
     },
     {
       "path": "configs/experiment/ablation_no_reconstruction_proxy.yaml",
-      "sha256": "f77392f22bf93b0b89ca4efbe6f657ae723a3a4d7bee58bf03b9d5712df31a09"
+      "sha256": "60ca47475c144eb6a48d0fbb43bb5a977b12efb5e2c9bedbe1cc7747922d0526"
     },
     {
       "path": "configs/experiment/ablation_no_reliability_gate.yaml",
-      "sha256": "b22233a9212a80ee8ef833f41f9e00ea87473aa2ddaa7446d35f5ca5ba6b155f"
+      "sha256": "570ab71f16a4766c712386ae803b4a3e0b39d030d6a5f0d2fd66cd2572448085"
     },
     {
       "path": "configs/experiment/ablation_task_specific_encoder.yaml",
-      "sha256": "44d947914c1cdb3ad39eeab8b01dd81cf12e9264b8db85b8d31851db52365cf4"
+      "sha256": "a17ea13a78255ee7b555976ce1d57ed62cfb2bc659528f71e4b1a6882b6826fc"
     },
     {
       "path": "configs/experiment/main.yaml",
-      "sha256": "0efe08e08eb5510f459d7e7990e25d1ced87a7cc4ad15f70b85decb2f2c34886"
+      "sha256": "d65b73a8c55c8e7b779e8e5e1c99077215a06eee05ab35ed93ffa7a704c68b9d"
     },
     {
       "path": "configs/experiment/supplementary_abstention_sweep.yaml",
-      "sha256": "5a96e0c8d51db52083a7f4f16860e74404df59f45cf690ddd55ee26241d48554"
+      "sha256": "2625b95eed15b5f0380381dd7ef2fcee72289ea7d75b051a36a1f9da91e919c7"
     },
     {
       "path": "configs/experiment/supplementary_additive_gating.yaml",
-      "sha256": "f34619e8cec2fe6ebbbb562626e6788b6f91c696d666797e07351c51a75a4304"
+      "sha256": "d8e97104771c1715a646f3723c38e77f55a3170b985913e71be67b6f47e0cea1"
     },
     {
       "path": "configs/experiment/supplementary_assay_noise.yaml",
-      "sha256": "2b901871cc914f7d8e73b186e7c9dc4984d72aec61b0ee726e6ba4bb1c4487e1"
+      "sha256": "026f1eefa5a567951f3606aa459c6b0f06190acb578ba0a4f3e1441bd02b1444"
     },
     {
       "path": "configs/experiment/supplementary_core_driver_panel.yaml",
-      "sha256": "7052599b7b8c5ee05ec4a1992543b4ad6022caa24317da1651a2ecc7ee62c03e"
+      "sha256": "a468dd8546a19214fa5e96940668ad6506dc8116f2627f9d331d766cb7dd2047"
     },
     {
       "path": "configs/experiment/supplementary_core_methylation.yaml",
-      "sha256": "ff3d1458c1ae21028717ec7102ad383f7952c046cec22c3b204ee49683bda19c"
+      "sha256": "44c7640e9f158d57558fe77ff79109a0966a6630e809fed3f5a7ae5ec99eb3b7"
     },
     {
       "path": "configs/experiment/supplementary_distilled_variant.yaml",
-      "sha256": "5223bc1c156478b5b03dc0c7943aea4624b1c93f888d49777dc09bbd2e65f53b"
+      "sha256": "ec338d30bb6e65e4c0d44ebe6098005491f525a737355eb8677a99e2c1d4b56f"
     },
     {
       "path": "configs/experiment/supplementary_equal_tokens_tokenisation.yaml",
-      "sha256": "8f81c637bd071d360780dd6e92770dccc125d31b65fc9cdd8b6ee1aeab2ed0c7"
+      "sha256": "b70fc37cf8a4a3e95246bbc00ef87a26e535893e7fdb99c720fdfae38a575d3a"
     },
     {
       "path": "configs/experiment/supplementary_frozen_backbone.yaml",
-      "sha256": "8b6214ab6c4fff196a5b3cc484edec1184c62f509a182584d81c8fe72439926d"
+      "sha256": "4a6618c1afd33d57452f8b0cc793db16b2371d1d1fb347da2c88cb6d40adee0b"
     },
     {
       "path": "configs/experiment/supplementary_fully_trainable_backbone.yaml",
-      "sha256": "79eee46238dd80a5393a7a1e76e2519095a67a892028467de46dadb2483d6e14"
+      "sha256": "6a8d7fb17f6dbc691f3a3226e0a7f994e7725f8dace33aeb9abdc49a5ad89375"
     },
     {
       "path": "configs/experiment/supplementary_gating_after_attention.yaml",
-      "sha256": "859bb5f925088e39ab50c5ffa1fda110b46d00e0d8977851ed57e3982890fa5a"
+      "sha256": "06705ff3ddb6865e5ecb90e62bd1683a93b145a952c52f6e4f9fcfe48ab3e9de"
     },
     {
       "path": "configs/experiment/supplementary_harm_aware_operating_point.yaml",
-      "sha256": "f4f6fe4a2a04fb0541b211aae1898c3fef5a7ea44d67e51d576b581b59968997"
+      "sha256": "bf2f7828efe38e71692cda4c7653355df4a9acbc0e384c71fbdf448c98107755"
     },
     {
       "path": "configs/experiment/supplementary_late_fusion.yaml",
-      "sha256": "1c989ad476138657f7b0295852a688f7801728935bb8be134e7d90d0d2e9f95c"
+      "sha256": "0fd52050eac14301a06becc765dec62ee1ee2c756087b4c0e0faf9899779ddbc"
     },
     {
       "path": "configs/experiment/supplementary_missing_modality_imputation.yaml",
-      "sha256": "e3dfc1a904a79ce1bd94af157e30c5fce0ee9eb421657ce11a5edca8904c0e05"
+      "sha256": "f44f2f50971c92e911618adf35ed23dd059cf062b36875a3ae623d470392ba39"
     },
     {
       "path": "configs/experiment/supplementary_modality_removal.yaml",
-      "sha256": "16810ec9a93f9770ab615db17732e8a38701e61b6fb20e4fccb4a2c3c4af5a99"
+      "sha256": "47b59e66d9b436c1b120284873910ec74626dfc6a54f9e9207143c4fb18ea1df"
     },
     {
       "path": "configs/experiment/supplementary_raw_proportional_tokenisation.yaml",
-      "sha256": "5d4ada54844da07f1b15c0fa6964205b2a4a81271728a5e450ec06fed3474572"
+      "sha256": "9609475ab832dd2d18dcbc9ddd93cb1f865a29b2c65bf62d3fe55f94fb8a2fb3"
     },
     {
       "path": "configs/experiment/supplementary_reliability_agreement_only.yaml",
-      "sha256": "a709d0e389563f1a1a44903b1cf41c0677d5f38c05dbcec0cfc13a194b146722"
+      "sha256": "5dd8c58651b6dfd28fa2755602a6ed77fde57fcf6c8282fd7ec0706d70657560"
     },
     {
       "path": "configs/experiment/supplementary_reliability_outcome_trained.yaml",
-      "sha256": "21f8cfa52408a8650f36db3e01fdc1a606ee8ab6ca205bbc6cd7d08900f784ee"
+      "sha256": "3a3e1ce5f38101ffa0d761578ec9d14307804c08a5964c665bc2c1a0ba874f26"
     },
     {
       "path": "configs/experiment/supplementary_reliability_reconstruction_only.yaml",
-      "sha256": "2b5f314d1d268112297b32765f65e5ef677d3248932fe707dd90907cbacc4256"
+      "sha256": "c37b6af970e0a26b52d5c8b488cbd6f59efe17f35d6ec8ac333b93db64183dfe"
     },
     {
       "path": "configs/experiment/supplementary_reliability_uniform.yaml",
-      "sha256": "2f693f216f3aaa36b8dbacf7fc1b12a5e591d31ac921580399637fead5269380"
+      "sha256": "00469607fd8184f004290c46624714328a27f9e2066a9d4e223f55e66c7f0951"
     },
     {
       "path": "configs/experiment/supplementary_single_pooled_tokenisation.yaml",
-      "sha256": "498f6e79c59cb4e97102bec772187f7069017e9ea7e6c0e6dffc6198b88d387c"
+      "sha256": "5660776c0d3a040d6958aebf43aa38ce3c19509e439d41c4cd493dfe163bae06"
     },
     {
       "path": "configs/experiment/supplementary_top_two_blocks.yaml",
-      "sha256": "6987abae122659d58e9f7326000b7f63d2e3251c9258cc44a801b7fb2bc766d7"
+      "sha256": "1c9faaf4c690e705cc3c78276220f53638db81d6e2610cfea18fa36167b81d5d"
     },
     {
       "path": "configs/experiment/sweep_training_fraction_10.yaml",
-      "sha256": "8988aa1b9f9b10dc7ee65ccb090f7ef8dd28aa9dcab02b1c8ce4c1901a3ed051"
+      "sha256": "f04f9757b981f947d07bf707d10ee0a19bcc77fc5f61d02146512be51547ce18"
     },
     {
       "path": "configs/experiment/sweep_training_fraction_25.yaml",
-      "sha256": "f6bd8d70ecd99d035266371a1ea7e4cb045f9790cf781e31d3d28e456b8b7c89"
+      "sha256": "80f11fed59af91698a0b5728546002f2e35368cc86a388c06d26b7e45960e1db"
     },
     {
       "path": "configs/experiment/sweep_training_fraction_50.yaml",
-      "sha256": "bb357f95d85c6d552670d1664f3a3889abbcfc29351239f327c58db9cb0e6fd3"
+      "sha256": "3982163b4101d94a99860f0749045d845600917d364b682aadad4a2f04ae087b"
     },
     {
       "path": "configs/experiment/sweep_training_fraction_75.yaml",
-      "sha256": "c4a74f74c49a1b837547d198235a35da9b1429b089f6baed05d3ab9884159a60"
+      "sha256": "d3cebd76844ad0f9ed29f40bb63883a6d50d87d15ad90770ae775611922d20dc"
     },
     {
       "path": "configs/model/fm_morph.yaml",
-      "sha256": "d074947ec05bf2db9b261c54244777f63b57c580898209d18530734a8353bd8d"
+      "sha256": "657a13e6d1a36b89e8cd0f2d26d27564fd9c727e0e1513e1fb096f630eef8d27"
     },
     {
       "path": "configs/train/default.yaml",
-      "sha256": "713cbd20097ec8fa6d8c113eae17a73f1064e534390d62476ffbdf535b2bacdc"
+      "sha256": "2c25e91b7d812f5c601d901be39b4d7cf975e87178851bd13c1815f80641803f"
     },
     {
       "path": "dataset_urls.txt",
-      "sha256": "2e0d9fc77ee157c6259a12c20b145f006ba260e9bbfdd94f9c108739f12bffa8"
+      "sha256": "ae469378102868ead53023d46244d177704bcbaee6d24a9f22a1a4212ae1d775"
     },
     {
       "path": "environment.yml",
@@ -203,388 +195,340 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "3f89df739b65f1145b552f15cec4f95c4e05872718398c8a28d8288fa1a02715"
+      "sha256": "ed87f392883e2e66d0c084b675b295432b52850d5aa2e6fb3279b09e888d02c9"
     },
     {
       "path": "requirements.txt",
-      "sha256": "9373adb28c6e7132f125424aa7f5864a934a3518220bac4aef42ec7abbba1863"
-    },
-    {
-      "path": "run_verification.py",
-      "sha256": "0a7a47ec13c56bcc3d2024f761b155ae3a65d7217b1a4a5e367edfda4e262f60",
-      "lines": 2115
+      "sha256": "d95d0f3bb699fdc65c4eb353320fb2bcf9177791016aff7150c3927a5d846487"
     },
     {
       "path": "scripts/launch_eval.sh",
-      "sha256": "eb97e6e1e38d55b2be7cd3e6f4984839a3998a94c2378efc0c2ad41f65a7743c"
+      "sha256": "44895ac7394e6f5f725865b4f003edc6cc94146c5548006f41eea729689b0c28"
     },
     {
       "path": "scripts/launch_train.sh",
-      "sha256": "6d473ebee21cd1c2711101db4edc2c4ecbf9d8425b80a4113b425154482b0c6b"
-    },
-    {
-      "path": "scripts/launch_verify.sh",
-      "sha256": "6504cbe6b8f389f6f029ca4b939fb1b654f1bdae6feb68d52fc621e55283d61e"
+      "sha256": "5ff19ed421d57b1cb81c29112cccac13a8385e0d18249ec90843d6703acebc36"
     },
     {
       "path": "scripts/prepare_data.sh",
-      "sha256": "6d320919ea2182877ea102aa58a3fef0f45e513c57dbb55925c07d7f71a8acde"
+      "sha256": "a6f9e576e64a72b438a430f2cdc777836a363647dcb325885373ff0bfe17e5b5"
     },
     {
       "path": "src/fm_morph/__init__.py",
-      "sha256": "362a22bede80758508614aa79f56bb97a796fd21bbc877dedc164954fc18c8d3",
-      "lines": 31
+      "sha256": "4cd86916ecb529cc7d4031b325506d9d5df244f2d06c9bd19188bb9fc9a5c17b",
+      "lines": 21
     },
     {
       "path": "src/fm_morph/cli/__init__.py",
-      "sha256": "15eb16acc65e6f4a11602f44756dbf130aa31665a20c3d996e7b76c29f8bf991",
-      "lines": 4
+      "sha256": "8eea9df4f6d7b38ca0e39ccc27b04700e3d08dbeec8046d613d22706d19985fa",
+      "lines": 2
     },
     {
       "path": "src/fm_morph/cli/evaluate.py",
-      "sha256": "9708439818465ac8736b8a6e9414f0cb373438ce746e469503511ca315d79d03",
-      "lines": 482
+      "sha256": "a2d1d05513ea9dd5d2d2ba8100aede01fb067d2054465af6a97902da1eef4e7e",
+      "lines": 441
     },
     {
       "path": "src/fm_morph/cli/pipeline.py",
-      "sha256": "1b1d16a8681a02790b6409b57c9b17caf5ee806ac6ccf475cfaa28f4bd4eed12",
-      "lines": 180
+      "sha256": "f5f84a4817afdcd1f4bfa3d9bf1d58d1613496ac711ebedc37a3ecb3c2873db2",
+      "lines": 142
     },
     {
       "path": "src/fm_morph/cli/report.py",
-      "sha256": "ad87dbda66b4cb42b6d30191c6dbff17ec59de00bc0cd84a3019b1ac5f7614c7",
-      "lines": 149
+      "sha256": "7aeff6d6f5c1a8107310b576aca3ea4f616ea625989843e6f574ca402a9836bf",
+      "lines": 124
     },
     {
       "path": "src/fm_morph/cli/train.py",
-      "sha256": "ad01bcf0dd1e2d4eb9ffd246646c1fff11e42f95b770a8e1c78e76f41f0a0af4",
-      "lines": 96
+      "sha256": "13f86959a11911e333bbd1d1a1a7cfaff4bb7a09756f0b089b6c324e322775b1",
+      "lines": 87
     },
     {
       "path": "src/fm_morph/data/__init__.py",
-      "sha256": "9ef883e6a07c3a5657c7fdbcf639b615a002cecd8efeec22ad6598a1ed3a2e78",
-      "lines": 99
-    },
-    {
-      "path": "src/fm_morph/data/dataset.py",
-      "sha256": "d385da1a66b7cef5012cd2898a48d1a5916c14dd39749c3c4000c7418fa02739",
-      "lines": 120
-    },
-    {
-      "path": "src/fm_morph/data/deconvolution.py",
-      "sha256": "dcbba1c6d3207fe705115496a6d604f4d9fd771042826981587e397d46930634",
-      "lines": 86
-    },
-    {
-      "path": "src/fm_morph/data/preprocessing.py",
-      "sha256": "7bfec2ee68ab0251280e254dc1ca950dbd3ad4d14069d3d537c65de569a8e251",
-      "lines": 160
-    },
-    {
-      "path": "src/fm_morph/data/public_cohorts.py",
-      "sha256": "6d36f01b5b11ca0e7fe032a693343170bb7c2adeec6adcfc1aaa8fdbea8229ee",
-      "lines": 624
-    },
-    {
-      "path": "src/fm_morph/data/public_resources.py",
-      "sha256": "260522cfc84b211175a3994ad0e126c3662a24b49198d71778b2785a3db948c7",
-      "lines": 120
-    },
-    {
-      "path": "src/fm_morph/data/schema.py",
-      "sha256": "268626aec6633b324c0abc18438028b84c57999c21eea16a469971c7a283628a",
-      "lines": 117
-    },
-    {
-      "path": "src/fm_morph/data/splitting.py",
-      "sha256": "39c8d5015d2949bf6dd4effb193eddbb442b92cc68d8682047c84550c6c7e606",
-      "lines": 175
-    },
-    {
-      "path": "src/fm_morph/data/synthetic.py",
-      "sha256": "6dc1ad51207b0526cabb66462a30f230b976ac50cfcf392f0f71ef60f603baa6",
-      "lines": 513
-    },
-    {
-      "path": "src/fm_morph/evaluation/__init__.py",
-      "sha256": "1041f431b505614bb33a69af34069e478a75650d63e70c1eb4ab0d5880fc1d3e",
-      "lines": 72
-    },
-    {
-      "path": "src/fm_morph/evaluation/baselines.py",
-      "sha256": "7e4026b63c7c740f27d1c1a70fa9c9d9193562958b55d9593c1e5267d95ee73b",
-      "lines": 279
-    },
-    {
-      "path": "src/fm_morph/evaluation/calibration_report.py",
-      "sha256": "98b8ea1d0aaa53ca9a2b8d4189a6ce46911fb45cfbaec5db42afdd5ff55579ae",
-      "lines": 53
-    },
-    {
-      "path": "src/fm_morph/evaluation/cost.py",
-      "sha256": "e9090242e26154c6ed12b3c5e0f83d4161638284e5acf25db259f5bddf0dc7bd",
-      "lines": 95
-    },
-    {
-      "path": "src/fm_morph/evaluation/decision_curve.py",
-      "sha256": "efb7b1ff6f50418edaae460c07314c0c4fe14dedc3da0dee67e321de5af9756e",
-      "lines": 51
-    },
-    {
-      "path": "src/fm_morph/evaluation/ensembling.py",
-      "sha256": "1f3ea22c5cbd673828e9110c6dd6b001ee1af1ed9274229898411e2993da997a",
-      "lines": 80
-    },
-    {
-      "path": "src/fm_morph/evaluation/operating.py",
-      "sha256": "02639a73a9aa7e45c8699e8d921f4e3801d654cab793083b170e0a0fe9a5b511",
+      "sha256": "448bff42fa8f9bbea6e6d1541da4affe5d4237e46013bc2384ebc041f9204d6d",
       "lines": 83
     },
     {
-      "path": "src/fm_morph/evaluation/paper_tables.py",
-      "sha256": "1db0960be6f6352bf1bb015a01326390562a142d26eac5373e152346abaefe1f",
-      "lines": 232
+      "path": "src/fm_morph/data/dataset.py",
+      "sha256": "1b8b05bfd46ac8a6cbcdfc275b7cbe62c44b0da6690edccbf3deb7589cd302dc",
+      "lines": 108
     },
     {
-      "path": "src/fm_morph/evaluation/phenotype.py",
-      "sha256": "31a941b568f231cc0b242fbdb390846879ed24e32d9438eb5cf8e8bc3762d8b8",
-      "lines": 161
+      "path": "src/fm_morph/data/deconvolution.py",
+      "sha256": "db6441709808c2a5a84d5d62eb72b8fb3ebdc147ab361c336da789822bbee637",
+      "lines": 61
     },
     {
-      "path": "src/fm_morph/evaluation/predict.py",
-      "sha256": "f136c35365f036cbc5d8134c9e1f1ec5f57744cc63b7a9fcd12fde87a9450158",
-      "lines": 106
+      "path": "src/fm_morph/data/preprocessing.py",
+      "sha256": "a94c7d9377a0143d1ff09c0538801c2559a53e07985be59a048a12de2b594bdc",
+      "lines": 136
     },
     {
-      "path": "src/fm_morph/evaluation/reporting.py",
-      "sha256": "027fa8f29cddf04095d22c838f8c1788d3b81328003eb47d096baa6f97567ba1",
-      "lines": 68
+      "path": "src/fm_morph/data/public_cohorts.py",
+      "sha256": "0d1885e6e90889650736a9ae0e616c342bb11f2e18eecf5241a36a592c6f7cdf",
+      "lines": 563
     },
     {
-      "path": "src/fm_morph/evaluation/robustness.py",
-      "sha256": "206798cf119ef21cc32ed6ff224fd2d21da486d6df3709a6b2d346d79b2b3c6c",
-      "lines": 168
-    },
-    {
-      "path": "src/fm_morph/evaluation/scaling.py",
-      "sha256": "15f146fe081d192b7edda2aebe6d9e483369ee32ed06492794ba859458faa454",
-      "lines": 72
-    },
-    {
-      "path": "src/fm_morph/evaluation/subgroups.py",
-      "sha256": "c1d7ba9ec0f519bfb844606185b7da6ac675ad33e48b3f64f695dcab9d318552",
-      "lines": 99
-    },
-    {
-      "path": "src/fm_morph/evaluation/theory.py",
-      "sha256": "ed4fa663e9e22764fe7bc296a66d87934c9f633142f50d5cfd0e2a3082c6e200",
-      "lines": 118
-    },
-    {
-      "path": "src/fm_morph/losses/__init__.py",
-      "sha256": "6098fb4a57d591ca6549f5e5ae870868317a946b907afd8f044eb73724cc51e2",
-      "lines": 15
-    },
-    {
-      "path": "src/fm_morph/losses/agreement.py",
-      "sha256": "59094126f5d904d3b47e84deb34a19b0944f067f6a5e000f215779e8e8bb9176",
-      "lines": 24
-    },
-    {
-      "path": "src/fm_morph/losses/bce.py",
-      "sha256": "2f5e6438ed35796edf4ba562cb94cde1eb4e6bb56e34a05dcc0580bb8113660e",
-      "lines": 45
-    },
-    {
-      "path": "src/fm_morph/losses/composite.py",
-      "sha256": "610fdcf6c8bed0d975a5309dd9dfa0fc20ff9fc82e0b08fa55bebf2dfb04e682",
-      "lines": 69
-    },
-    {
-      "path": "src/fm_morph/losses/reconstruction.py",
-      "sha256": "cfc54d0da9c976e8698338bbb3619bf8abdf8048e46357a2ff29fb78bb1958d9",
-      "lines": 22
-    },
-    {
-      "path": "src/fm_morph/metrics/__init__.py",
-      "sha256": "c41dad78acfa4097684e694a88c87d318d7ccbc1c44193e2eb7140dcd7366890",
-      "lines": 63
-    },
-    {
-      "path": "src/fm_morph/metrics/bootstrap.py",
-      "sha256": "96488bf4aeb78e4b7f56f00dd85158aff52395adb2521884d67f51fbd0eb9833",
-      "lines": 93
-    },
-    {
-      "path": "src/fm_morph/metrics/calibration.py",
-      "sha256": "86e2f988528cf55df656cf88e2eceb9c47bea90cb216e2c9fa00970dd34028b9",
-      "lines": 95
-    },
-    {
-      "path": "src/fm_morph/metrics/decision.py",
-      "sha256": "d7a84b95c629ab4f4d7167a6970fb897af90f7332668d88b3a3a1b08bc264c11",
-      "lines": 75
-    },
-    {
-      "path": "src/fm_morph/metrics/discrimination.py",
-      "sha256": "5263539cbc43a77e91b712718da519a089175273623d0557ecb09da7883193ee",
+      "path": "src/fm_morph/data/public_resources.py",
+      "sha256": "275ac2efc060b21167964c6b4cae46c10ee477bb09775c82565a4a5228e7fe59",
       "lines": 98
     },
     {
-      "path": "src/fm_morph/metrics/heterogeneity.py",
-      "sha256": "9e6a4d279c135a8b4eb970642688b79db3fcc471b0d70f539f3ec962fdba8b43",
-      "lines": 56
+      "path": "src/fm_morph/data/schema.py",
+      "sha256": "40852de99966e525e7b22c9b941f86c791bd0b5eac01c1fc80c4c66deb5df97a",
+      "lines": 92
     },
     {
-      "path": "src/fm_morph/metrics/operating.py",
-      "sha256": "5f6f2b176e66c147e2f6536b3cdadb8423b743f5d2c823daed6d29842899a70d",
-      "lines": 97
+      "path": "src/fm_morph/data/splitting.py",
+      "sha256": "edfcaf21a7ed8aa8e6bcd6edd6ba7045324553b87c012c193db735137c01206a",
+      "lines": 151
     },
     {
-      "path": "src/fm_morph/models/__init__.py",
-      "sha256": "addb28ccd4caa4f4e851480d6c7aa03242820147d01e7c5df9ed417416b568d6",
-      "lines": 17
+      "path": "src/fm_morph/evaluation/__init__.py",
+      "sha256": "ee15ba14408ce3e385062792c34e9692e541147ff5b5aa60aa5b0ea8be16ee09",
+      "lines": 66
     },
     {
-      "path": "src/fm_morph/models/backbone.py",
-      "sha256": "c30fb1fbeca828f46df27e9b4712b1e9ab7414ccc6ed6b414b14afa943f9141e",
-      "lines": 157
+      "path": "src/fm_morph/evaluation/baselines.py",
+      "sha256": "e547fb36f607e670ddf3127aff57404bd25571fd44489734097739bac387204c",
+      "lines": 243
     },
     {
-      "path": "src/fm_morph/models/distillation.py",
-      "sha256": "f6e24cb51c8530eb2cc960c86d3a813bc072676944ce36e65206e530ace0a091",
-      "lines": 67
+      "path": "src/fm_morph/evaluation/calibration_report.py",
+      "sha256": "34732327df7f2d7435e4840b7828f8ec69530f717c7aff42a4ecd7a92b004e7a",
+      "lines": 44
     },
     {
-      "path": "src/fm_morph/models/fm_morph.py",
-      "sha256": "9e84d26023826d215c037a52bd2c605f1ff31c0589e9138d6e06e5d8c5b5044a",
-      "lines": 274
+      "path": "src/fm_morph/evaluation/cost.py",
+      "sha256": "0fa5f8affbe679f794567afd971378cb853cfc13c427f7b038bd07f589b3ba2c",
+      "lines": 82
     },
     {
-      "path": "src/fm_morph/models/gated_attention.py",
-      "sha256": "a8fae6a1f9ac492a3f58b1bdf186f3dfb2b4fe3cbfd5941900e3b514b1d94724",
-      "lines": 153
+      "path": "src/fm_morph/evaluation/decision_curve.py",
+      "sha256": "409dc5af97db3ad78bc83f5c716c7ca64eaa278a2972509283e6ad73c8fcde5f",
+      "lines": 44
     },
     {
-      "path": "src/fm_morph/models/reliability.py",
-      "sha256": "320a39cf877cbdd338bfc043069423d92c0de9aeffb5997153c6d1368e5bea31",
-      "lines": 177
+      "path": "src/fm_morph/evaluation/ensembling.py",
+      "sha256": "9f9c157aea584b40f85e8dbfe9e50b27362856fc50428f217d1665b5ed98e6ea",
+      "lines": 65
     },
     {
-      "path": "src/fm_morph/models/tokenizers.py",
-      "sha256": "b7ad88d09636a3c72a75cfe62d82317c28a5ae532487a2a2f8843fb239a46a65",
-      "lines": 227
+      "path": "src/fm_morph/evaluation/operating.py",
+      "sha256": "c5425e2ca2deb30970e7ea633e6407b8b440541fe13602a19f71b246f6944588",
+      "lines": 69
     },
     {
-      "path": "src/fm_morph/models/variants.py",
-      "sha256": "2ffea8808b1101212a705ef984588e1feddd56c29ff795b885d631681eb74bd2",
-      "lines": 156
+      "path": "src/fm_morph/evaluation/paper_tables.py",
+      "sha256": "4859bc94fadf16524633cc8b523cfc66ccee30181a182f79930f5c9fdea432a3",
+      "lines": 207
     },
     {
-      "path": "src/fm_morph/registry.py",
-      "sha256": "06a4807c020355398b8ca22f5107ceba88818623aff4d9efe1bd423f2ecc43d8",
-      "lines": 551
+      "path": "src/fm_morph/evaluation/phenotype.py",
+      "sha256": "1026a83f525e4aff2d0e0c20afa236217706fd3d61e8d603b8c24f8324c1e3aa",
+      "lines": 141
     },
     {
-      "path": "src/fm_morph/training/__init__.py",
-      "sha256": "6f239e428e736cebd7cfee32c018f5ca96a980514ed376430d1e804942d1e6ea",
-      "lines": 22
+      "path": "src/fm_morph/evaluation/predict.py",
+      "sha256": "0e9750268208e84d10bb4a5b0db1eb084a22a283a352be446306a821457ed358",
+      "lines": 93
     },
     {
-      "path": "src/fm_morph/training/amp.py",
-      "sha256": "1bedd4c1c7950e3e4b6f5159a0f98b72637ba84438f334bb48a7cc51ea21c258",
-      "lines": 37
+      "path": "src/fm_morph/evaluation/reporting.py",
+      "sha256": "4f0c73687c27538e18bf16fb652a88a8063ab377ffd63007d8eeba9abc3af4f3",
+      "lines": 54
     },
     {
-      "path": "src/fm_morph/training/checkpoint.py",
-      "sha256": "9728d6c1242308e5dd5a3227a21db1e7345f404c53c8388efc1cfa4b7ce75a14",
-      "lines": 91
+      "path": "src/fm_morph/evaluation/robustness.py",
+      "sha256": "83217b92ed6765113e02f24714c365933b0fc8376bbf2a3e5ffe89823b6c6774",
+      "lines": 145
     },
     {
-      "path": "src/fm_morph/training/loops.py",
-      "sha256": "f233acea01248981f4e3946263a7620b24d1218d1d0ea0129f6d320c44b66a89",
-      "lines": 189
+      "path": "src/fm_morph/evaluation/scaling.py",
+      "sha256": "a68193d05b0d4ed1f4ddb2a1a303dba02f056e1d437a9c0ccf8721786b3e398c",
+      "lines": 58
     },
     {
-      "path": "src/fm_morph/training/optim.py",
-      "sha256": "8f2217a42c3e046de81c5a0022c869a300cb53e32c5f888a69e1e2014e267353",
-      "lines": 36
+      "path": "src/fm_morph/evaluation/subgroups.py",
+      "sha256": "4a975c0f7b9fe7711a3f043ec4c6fce6d13f3eee68c943920128840abd528d13",
+      "lines": 85
     },
     {
-      "path": "src/fm_morph/training/scheduler.py",
-      "sha256": "911119ef3644889a63d1b279d9c6df39d2cadbcc1cbd530e8dfd95a80068eb4f",
-      "lines": 48
+      "path": "src/fm_morph/evaluation/theory.py",
+      "sha256": "217825e22bb5ef24a75f0225dec898253d4c6b21081e548d7fcc194cb6fdb630",
+      "lines": 84
     },
     {
-      "path": "src/fm_morph/training/trainer.py",
-      "sha256": "7d8fe145d47c23d323b4eb6499c96687e392124fc7f9496179a104cb76ef30d0",
-      "lines": 206
+      "path": "src/fm_morph/losses/__init__.py",
+      "sha256": "839103df5440f03e92f749acd6104a8db5b99966091e551dce410fb4f2c12576",
+      "lines": 13
     },
     {
-      "path": "src/fm_morph/utils/__init__.py",
-      "sha256": "41a8650e893a355035a97ab2098f40e156576874b0e3c409fd40705cc9726a7f",
-      "lines": 8
+      "path": "src/fm_morph/losses/agreement.py",
+      "sha256": "c7d3aa324d69d7830939d3dc0b28398b92fa4ab89f610de80750f7cbe0bdfac6",
+      "lines": 13
     },
     {
-      "path": "src/fm_morph/utils/config.py",
-      "sha256": "8f573b8a249dcbfb745a2346cde28ff52e60cca634d442c6acf0f9010fa38321",
-      "lines": 162
+      "path": "src/fm_morph/losses/bce.py",
+      "sha256": "e0243e3903ea0679b8962f511fbab414eda53b7111588f1271c801b18e8e608c",
+      "lines": 28
     },
     {
-      "path": "src/fm_morph/utils/io.py",
-      "sha256": "5b165bc5036ea65d2ddcb9211947388ba04f45a765920e128f5391413e6c60c9",
+      "path": "src/fm_morph/losses/composite.py",
+      "sha256": "f32cbdef93270794788cd09dec1ef6f57057b541d92eeb003aec52317c8b9a9a",
+      "lines": 57
+    },
+    {
+      "path": "src/fm_morph/losses/reconstruction.py",
+      "sha256": "952d3be8fda6d0b370e3c504b9c8738b1d95fbbe9cb56d231fddcd2b1fd08a4e",
+      "lines": 13
+    },
+    {
+      "path": "src/fm_morph/metrics/__init__.py",
+      "sha256": "576dc8dd722f99978fa3d6d43df9ba7f9caf0b342dd3690f6866fa8ec45d13ef",
+      "lines": 57
+    },
+    {
+      "path": "src/fm_morph/metrics/bootstrap.py",
+      "sha256": "f2edd8a0d239950ac809671c328200bef90386b2a57f26713a0136680abf4c7f",
+      "lines": 80
+    },
+    {
+      "path": "src/fm_morph/metrics/calibration.py",
+      "sha256": "1317330863abb2838cb7a386af3a64c84ccde8f95a9fbd9fdc86f7e8b412ad1f",
       "lines": 79
     },
     {
+      "path": "src/fm_morph/metrics/decision.py",
+      "sha256": "a94da2ab2f9e07ee2cb77f18e7ee2d8b51197a137d1e6661574d36604fc9bd74",
+      "lines": 59
+    },
+    {
+      "path": "src/fm_morph/metrics/discrimination.py",
+      "sha256": "c60a2e774e07f9c774520078fb5c4d9a80df9497a0867ab15df54cd8f7a7fd69",
+      "lines": 80
+    },
+    {
+      "path": "src/fm_morph/metrics/heterogeneity.py",
+      "sha256": "201479cee0d5602f9591cdae561b4d3d05df391d81ab830abff183c12b27a55a",
+      "lines": 44
+    },
+    {
+      "path": "src/fm_morph/metrics/operating.py",
+      "sha256": "a36f436168a2f59dd81d69771ccfcd2a0d3d7ee712595871586b7d42e999bf38",
+      "lines": 75
+    },
+    {
+      "path": "src/fm_morph/models/__init__.py",
+      "sha256": "64fb9c472eeab35a9b9d6aca8c687b243400d0f8aa633b3959cfb4a024a1f46b",
+      "lines": 15
+    },
+    {
+      "path": "src/fm_morph/models/backbone.py",
+      "sha256": "4ec26a8c83caefb6801b96dc74297f2cbc90bffb5ce33e700488df202299e563",
+      "lines": 130
+    },
+    {
+      "path": "src/fm_morph/models/distillation.py",
+      "sha256": "04b17ef213b330e0300565384411306f00c746cdd3a3976cf8e66df952e72389",
+      "lines": 49
+    },
+    {
+      "path": "src/fm_morph/models/fm_morph.py",
+      "sha256": "aebb2d1eb7254908e130a9693f3d690ab07a28700400c9615fd9beea9a3c618c",
+      "lines": 240
+    },
+    {
+      "path": "src/fm_morph/models/gated_attention.py",
+      "sha256": "165c3732d71ddafc64aee5404892c76eb80ea25719f3866e537e7b4ce627ad71",
+      "lines": 135
+    },
+    {
+      "path": "src/fm_morph/models/reliability.py",
+      "sha256": "78ca0c2c7cbb8b1a5d7f48b1a9d867259191d509128a5f7c526c0a1df341381f",
+      "lines": 131
+    },
+    {
+      "path": "src/fm_morph/models/tokenizers.py",
+      "sha256": "489cb748768b342154f495ba6dd4cba30f678964caa7604b5d5206516914b128",
+      "lines": 212
+    },
+    {
+      "path": "src/fm_morph/models/variants.py",
+      "sha256": "1f259539b86b67671b1c5e1914e0d5fc37cec20d3c1fdcf42588c8df2ee5e667",
+      "lines": 133
+    },
+    {
+      "path": "src/fm_morph/registry.py",
+      "sha256": "363a7c7c067726c6acd3db5b3a5795879ae11dff408b2e289a06d027f953354f",
+      "lines": 398
+    },
+    {
+      "path": "src/fm_morph/training/__init__.py",
+      "sha256": "2ab4d0ad4b0f90cc8eab607df004507cb70e70fd390fc7d9b154f2aeb8431847",
+      "lines": 16
+    },
+    {
+      "path": "src/fm_morph/training/amp.py",
+      "sha256": "ef340d5b70504f4e0a60d23eb87774c72fa26827a2b8cda3aacc65633e50e340",
+      "lines": 27
+    },
+    {
+      "path": "src/fm_morph/training/checkpoint.py",
+      "sha256": "8f0fab0d77fb58cd61a770bae5d96b7eccd509c5fba5e2d29e6e096a9432853d",
+      "lines": 77
+    },
+    {
+      "path": "src/fm_morph/training/loops.py",
+      "sha256": "76b4663b2d51dbb792f125fde6bdd6fa7e5529b8644971d0456ce364b88bf223",
+      "lines": 172
+    },
+    {
+      "path": "src/fm_morph/training/optim.py",
+      "sha256": "d88e5497dfe1a6ff29a4f5e9fe09b4073a4bf09ec115cbb292a309925a1277b3",
+      "lines": 30
+    },
+    {
+      "path": "src/fm_morph/training/scheduler.py",
+      "sha256": "1325e89a27c5782a32e89847d9c1e425ae18242b84f658887ce86af190cbadb1",
+      "lines": 36
+    },
+    {
+      "path": "src/fm_morph/training/trainer.py",
+      "sha256": "0ffbddaf215a214e67b14690e4b6fde961f551292bd16b027dfcf36e9c9d3c52",
+      "lines": 187
+    },
+    {
+      "path": "src/fm_morph/utils/__init__.py",
+      "sha256": "7a1be3536f3e09fec0d78f06825e566532b399e048e3975f54f22e9ed897ad95",
+      "lines": 6
+    },
+    {
+      "path": "src/fm_morph/utils/config.py",
+      "sha256": "dc3ce1b6c294f3e0385055fcaaa8e22b6af32287254ef50d7368a3a9fae45cfe",
+      "lines": 147
+    },
+    {
+      "path": "src/fm_morph/utils/io.py",
+      "sha256": "19ecfa99e1ee4338e10a39088f22c46e93187927d19b35f818f9de197e4a9891",
+      "lines": 67
+    },
+    {
       "path": "src/fm_morph/utils/logging.py",
-      "sha256": "b54e67026d820fcfcc5415559ff5b2472c472a71fe393b739e1a942f03fd9f0a",
-      "lines": 31
+      "sha256": "52ffebe91d48d27c0bc8fc4d7aa8f41ba5bd87aa54a981f81f5e7ba1417e516e",
+      "lines": 27
     },
     {
       "path": "src/fm_morph/utils/numerics.py",
-      "sha256": "5e6c085305cfbe141578d705a85cd5c62d2b8c829f82261465692affaab5bf10",
-      "lines": 68
+      "sha256": "d20293e8ddb3521907a088e8b32c302d23bd160befeb0d93c3d23a6a027577ca",
+      "lines": 65
     },
     {
       "path": "src/fm_morph/utils/seed.py",
-      "sha256": "3641144132cb73e09b540d76651d05be2a1a0463723c86bd0919ec428a5ec8d7",
-      "lines": 34
-    },
-    {
-      "path": "tests/conftest.py",
-      "sha256": "2784548450c2117a7c0e4fac3bd9be4c3e99ee009e34b5e5930bea74739092ac",
-      "lines": 117
-    },
-    {
-      "path": "tests/test_analysis.py",
-      "sha256": "8787424ba9019687d4ca0a1e4c67a7954aa1f2031a9e52cfa7f20bc31718730b",
-      "lines": 387
-    },
-    {
-      "path": "tests/test_cohort.py",
-      "sha256": "be9405868d90edfebc492f3fccd04e547b10e4d85dac93cc5c2450c7fd6b740c",
-      "lines": 388
-    },
-    {
-      "path": "tests/test_metrics.py",
-      "sha256": "3d4a94e1f79e2f5c9b9215e748c0ac07ed286d380f980c48a0ad8614cfedc988",
-      "lines": 258
-    },
-    {
-      "path": "tests/test_model.py",
-      "sha256": "cc31347de54e17f7331264361df91f92190469ea427c2c9eefa6ed55886e57fc",
-      "lines": 264
-    },
-    {
-      "path": "tests/test_training.py",
-      "sha256": "65bce5f7fb47f5e89f8dd6a27aeadd2debdb2cd31f078d062d7ae0b3a533c2f6",
-      "lines": 239
-    },
-    {
-      "path": "verification_report.json",
-      "sha256": "0b01a8881c1c0de2833cf5340b76b46adaf46d8f3958a9daba92a087c3705054"
+      "sha256": "3badc18b663be6b588901af7473a6aff50b13ab19fcc892017455d5d07105c00",
+      "lines": 29
     }
   ],
-  "python_files": 71,
-  "python_lines": 12003
+  "python_files": 63,
+  "python_lines": 6516
 }

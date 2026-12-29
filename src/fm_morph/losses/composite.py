@@ -1,11 +1,3 @@
-"""Composite objective of Algorithm 1 line 15.
-
-``L = BCE + lambda_1 * L_reconstruction + lambda_2 * L_agreement`` with the
-auxiliary weights fixed at 0.1 and 0.05.
-
-Ref: Sec. 4.9 and Algorithm 1.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -20,8 +12,6 @@ from fm_morph.losses.reconstruction import masked_reconstruction_loss
 
 @dataclass(frozen=True)
 class LossBreakdown:
-    """Every term of the objective, for logging and for tests."""
-
     total: Tensor
     bce: Tensor
     reconstruction: Tensor
@@ -37,8 +27,6 @@ class LossBreakdown:
 
 
 class CompositeLoss:
-    """Callable composite objective."""
-
     def __init__(
         self,
         lambda_reconstruction: float = registry.LAMBDA_RECONSTRUCTION,

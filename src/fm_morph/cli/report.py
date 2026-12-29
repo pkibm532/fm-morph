@@ -1,12 +1,3 @@
-"""Reproducibility report command.
-
-Emits the run configuration, the parameter budget, the tokenisation geometry and
-the arithmetic identities of the reported tables, including the two residuals
-where a table does not close. All of it goes to plain text.
-
-Ref: Sec. 4.14 and the tables of the Results.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -36,7 +27,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     prepared = prepare(config, config.device)
     model_config = build_model_config(config)
     device = torch_device(config.device)
-
     sections = [
         render_mapping(
             "run configuration",
@@ -97,14 +87,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         ),
         render_mapping("tokenisation totals", paper_tables.tokenisation_totals()),
         render_table("ablation change", paper_tables.ablation_change_table()),
-        render_mapping(
-            "interaction ratio",
-            dict(paper_tables.interaction_ratio()),
-        ),
-        render_mapping(
-            "run dispersion",
-            dict(paper_tables.run_dispersion_arithmetic()),
-        ),
+        render_mapping("interaction ratio", dict(paper_tables.interaction_ratio())),
+        render_mapping("run dispersion", dict(paper_tables.run_dispersion_arithmetic())),
         render_mapping("cost reductions", dict(paper_tables.cost_reductions())),
         render_mapping(
             "abstention sweep monotonicity",
@@ -119,22 +103,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             {k: float(v) for k, v in paper_tables.stratum_event_rate_ordering().items()},
         ),
         render_table("scaling arithmetic", paper_tables.scaling_gain_arithmetic()),
-        render_mapping(
-            "decision-curve increments",
-            dict(paper_tables.decision_curve_increments()),
-        ),
+        render_mapping("decision-curve increments", dict(paper_tables.decision_curve_increments())),
         render_mapping(
             "primary criterion",
             {k: float(v) for k, v in paper_tables.calibration_slope_criterion().items()},
         ),
         render_mapping(
-            "residual: phenotype prevalence",
-            dict(paper_tables.phenotype_prevalence_consistency()),
+            "residual: phenotype prevalence", dict(paper_tables.phenotype_prevalence_consistency())
         ),
-        render_mapping(
-            "baseline stage deltas",
-            paper_tables.baseline_stage_deltas(),
-        ),
+        render_mapping("baseline stage deltas", paper_tables.baseline_stage_deltas()),
     ]
     path = write_report(namespace.output.parent, namespace.output.name, sections)
     print(f"wrote {path}")
@@ -142,7 +119,5 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 __all__ = ["build_parser", "main"]
-
-
 if __name__ == "__main__":
     raise SystemExit(main())
