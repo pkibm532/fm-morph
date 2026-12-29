@@ -1,7 +1,7 @@
 """Evaluation stack: scoring, calibration, decision curves, subgroups, phenotype,
-reader study, implementation study, scaling, robustness, comparators and theory.
+scaling, robustness, comparators and theory.
 
-Ref: Sec. 2.2-2.12 and Sec. 4.10-4.13.
+Ref: Sec. 2.2-2.8 and Sec. 4.10-4.11.
 """
 
 from fm_morph.evaluation.baselines import (
@@ -15,7 +15,6 @@ from fm_morph.evaluation.calibration_report import calibration_diagnostics
 from fm_morph.evaluation.cost import cost_row, latency_measurement, parity_assessment
 from fm_morph.evaluation.decision_curve import decision_table
 from fm_morph.evaluation.ensembling import ensemble_summary, run_dispersion
-from fm_morph.evaluation.implementation_study import silent_mode_metrics
 from fm_morph.evaluation.operating import apply_frozen_point, freeze_operating_point
 from fm_morph.evaluation.phenotype import (
     combined_phenotype_prevalence,
@@ -24,7 +23,6 @@ from fm_morph.evaluation.phenotype import (
     stratum_table,
 )
 from fm_morph.evaluation.predict import abstention_report, score_with_attribution
-from fm_morph.evaluation.reader_study import reader_study
 from fm_morph.evaluation.robustness import (
     assay_noise_sweep,
     imputation_comparison,
@@ -63,13 +61,11 @@ __all__ = [
     "molecular_features",
     "parity_assessment",
     "programme_attribution",
-    "reader_study",
     "regimen_invariance",
     "reliability_order_identifiability",
     "run_dispersion",
     "scaling_table",
     "score_with_attribution",
-    "silent_mode_metrics",
     "stratum_table",
     "subgroup_table",
 ]

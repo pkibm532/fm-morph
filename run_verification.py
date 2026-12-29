@@ -7,9 +7,10 @@ gradients, updates parameters and round-trips a checkpoint, beside controls that
 recompute what they check by an independent route.
 
 Every result is reported as PASS, FAIL, NOT_RUN or BLOCKED from what actually
-ran. The cohort-level tables of the manuscript need the private multi-centre
-cohort, which is not distributed, so they are reported as blocked with the
-reason recorded rather than estimated.
+ran. The cohort-level tables of the manuscript need the full retrospective and
+external cohorts assembled from the public repositories listed in
+dataset_urls.txt; those patient-level records are not redistributed here, so the
+tables are reported as blocked with the reason recorded rather than estimated.
 
 The artefacts are written in the order claim map, report, plain-text summary,
 integrity manifest, so the manifest digests the final tree.
@@ -46,10 +47,11 @@ NOT_RUN = "NOT_RUN"
 BLOCKED = "BLOCKED"
 
 COHORT_BLOCKED = (
-    "the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 "
-    "prospective, 1,084 independent external) is a private de-identified clinical "
-    "resource held by the contributing sites; it is not distributed, so no number "
-    "derived from it can be produced in this repository"
+    "the retrospective supporting cohort of 4,712 records and the independent "
+    "external cohort of 1,084 records are assembled from the public repositories "
+    "and published supplementary datasets listed in the Data Availability statement; "
+    "the repository ships the public-cohort assembly pipeline and a schema-compatible "
+    "testbed, so cohort-level numbers require assembling those public data locally"
 )
 
 TOLERANCE = 1e-6
@@ -126,19 +128,14 @@ def stage_paper_to_code(runner: Runner) -> None:
             + registry.INTERNAL_VALIDATION_PATIENTS
             + registry.RETROSPECTIVE_TEST_PATIENTS
         )
-        total = (
-            registry.RETROSPECTIVE_PATIENTS
-            + registry.PROSPECTIVE_PATIENTS
-            + registry.EXTERNAL_PATIENTS
-        )
+        total = registry.RETROSPECTIVE_PATIENTS + registry.EXTERNAL_PATIENTS
         return (
             partitions == registry.RETROSPECTIVE_PATIENTS
-            and total == 6564
+            and total == 5796
             and sum(registry.REGIMEN_STRATUM_PATIENTS.values()) == registry.RETROSPECTIVE_PATIENTS
             and sum(registry.STRATUM_PATIENTS.values()) == registry.RETROSPECTIVE_PATIENTS,
             {
                 "retrospective": float(registry.RETROSPECTIVE_PATIENTS),
-                "prospective": float(registry.PROSPECTIVE_PATIENTS),
                 "external": float(registry.EXTERNAL_PATIENTS),
                 "portions": float(partitions),
                 "total": float(total),
@@ -149,8 +146,67 @@ def stage_paper_to_code(runner: Runner) -> None:
         "claim-registry-cohort",
         "paper_to_code",
         "the registry partitions Table 1 exactly: 4,712 retrospective records split "
-        "3,298 / 706 / 708, 768 prospective and 1,084 external",
+        "3,298 / 706 / 708 and 1,084 independent external records = 5,796",
         registry_shape,
+    )
+
+    def public_source_shape() -> tuple[bool, dict[str, float]]:
+        from fm_morph.data.public_cohorts import (
+            SOURCE_ACCESSIONS,
+            SOURCE_COLLECTIONS,
+            accession_record_sums,
+            collection_totals,
+        )
+
+        totals = collection_totals()
+        retrospective = sum(
+            collection.records
+            for collection in SOURCE_COLLECTIONS
+            if collection.cohort == "retrospective"
+        )
+        external = sum(
+            collection.records
+            for collection in SOURCE_COLLECTIONS
+            if collection.cohort == "external"
+        )
+        sums = accession_record_sums()
+        itemised = all(
+            sums.get(key, 0) == totals[key]
+            for key in ("collection_1", "collection_5", "external_F", "external_G", "external_H")
+        )
+        by_accession = {entry.accession: entry.records for entry in SOURCE_ACCESSIONS}
+        required = {
+            "GSE14994",
+            "GSE95239",
+            "GSE11024",
+            "GSE14762",
+            "GSE2109",
+            "GSE29609",
+            "GSE12606",
+        }
+        return (
+            retrospective == 4712
+            and external == 1084
+            and itemised
+            and required <= set(by_accession)
+            and by_accession.get("JAVELIN Renal 101") == 442
+            and by_accession.get("GSE53000") == 9,
+            {
+                "collections": float(len(SOURCE_COLLECTIONS)),
+                "accessions": float(len(SOURCE_ACCESSIONS)),
+                "retrospective": float(retrospective),
+                "external": float(external),
+            },
+        )
+
+    runner.check(
+        "claim-public-cohort-registry",
+        "paper_to_code",
+        "the public-cohort registry reproduces the Data Availability statement: 4,712 "
+        "retrospective records over five public collections and 1,084 external records "
+        "over three disjoint external sources, with GSE53000 contributing 9 patients and "
+        "JAVELIN Renal 101 contributing 442 of the 550 Collection 5 records",
+        public_source_shape,
     )
 
     def tokenisation_shape() -> tuple[bool, dict[str, float]]:
@@ -166,7 +222,7 @@ def stage_paper_to_code(runner: Runner) -> None:
     runner.check(
         "claim-tokenisation-geometry",
         "paper_to_code",
-        "the four tokenisation schemes produce the Table S4 totals 1840, 1280, 1420 and 5",
+        "the four tokenisation schemes produce the Table 11 totals 1840, 1280, 1420 and 5",
         tokenisation_shape,
     )
 
@@ -230,7 +286,7 @@ def stage_paper_to_code(runner: Runner) -> None:
     runner.check(
         "claim-run-dispersion",
         "paper_to_code",
-        "the five per-run AUROCs of Table S7 give mean 0.786 and sample s.d. 0.0046",
+        "the five per-run AUROCs of Table 14 give mean 0.786 and sample s.d. 0.0046",
         dispersion,
     )
 
@@ -288,7 +344,7 @@ def stage_paper_to_code(runner: Runner) -> None:
         "claim-stratum-ordering",
         "paper_to_code",
         "the myeloid-high, angiogenic-low stratum carries the highest event rate and the "
-        "highest discrimination of Table S14",
+        "highest discrimination of Table 21",
         stratum_ordering,
     )
 
@@ -335,50 +391,15 @@ def stage_paper_to_code(runner: Runner) -> None:
         "claim-reliability-modes",
         "paper_to_code",
         PASS,
-        "the five reliability estimators of Table S5 are all implemented",
+        "the five reliability estimators of Table 12 are all implemented",
         modes=float(len(RELIABILITY_MODES)),
     )
     runner.record(
         "claim-tokenisation-schemes",
         "paper_to_code",
         PASS,
-        "the four tokenisation schemes of Table S4 are all implemented",
+        "the four tokenisation schemes of Table 11 are all implemented",
         schemes=float(len(TOKENISATION_SCHEMES)),
-    )
-
-    def operating_point_identity() -> tuple[bool, dict[str, float]]:
-        residual = paper_tables.operating_point_implied_prevalence()
-        implied_ppv = float(residual["implied_from_ppv"])
-        implied_npv = float(residual["implied_from_npv"])
-        return abs(implied_ppv - implied_npv) < 0.01, {
-            "implied_from_ppv": implied_ppv,
-            "implied_from_npv": implied_npv,
-            "prospective_event_rate": float(residual["prospective_event_rate"]),
-        }
-
-    runner.check(
-        "claim-operating-point-identity",
-        "paper_to_code",
-        "inverting the two predictive-value definitions on the reported sensitivity and "
-        "specificity gives one prevalence from the reported PPV and another from the reported NPV",
-        operating_point_identity,
-    )
-
-    residual = paper_tables.operating_point_implied_prevalence()
-    runner.record(
-        "claim-operating-point-residual",
-        "paper_to_code",
-        NOT_RUN,
-        "the reported PPV and NPV imply a prevalence of about 0.309 while the prospective arm "
-        "reports an event rate of 0.237; the closed-form inversion holds, so the residual is "
-        "reported rather than reconciled by adjusting the reading",
-        **{
-            "implied_from_ppv": float(residual["implied_from_ppv"]),
-            "implied_from_npv": float(residual["implied_from_npv"]),
-            "prospective_event_rate": float(residual["prospective_event_rate"]),
-            "ppv_at_event_rate": float(residual["ppv_at_prospective_event_rate"]),
-            "npv_at_event_rate": float(residual["npv_at_prospective_event_rate"]),
-        },
     )
 
     def phenotype_arithmetic() -> tuple[bool, dict[str, float]]:
@@ -396,7 +417,7 @@ def stage_paper_to_code(runner: Runner) -> None:
     runner.check(
         "claim-phenotype-arithmetic",
         "paper_to_code",
-        "the combined-phenotype prevalence of Table S13 recomputes from the cohort event rate "
+        "the combined-phenotype prevalence of Table 20 recomputes from the cohort event rate "
         "and the two reported prevalences",
         phenotype_arithmetic,
     )
@@ -405,8 +426,8 @@ def stage_paper_to_code(runner: Runner) -> None:
         "claim-phenotype-residual",
         "paper_to_code",
         NOT_RUN,
-        "the combined-phenotype prevalence of Table S13 implies an overall prevalence of 0.330 "
-        "while the same cell occupies 1,128 / 4,712 = 0.239 of the cohort in Table S14; both "
+        "the combined-phenotype prevalence of Table 20 implies an overall prevalence of 0.330 "
+        "while the same cell occupies 1,128 / 4,712 = 0.239 of the cohort in Table 21; both "
         "readings are reported and the residual is left open",
         combined_prevalence=float(
             paper_tables.phenotype_prevalence_consistency()["combined_prevalence"]
@@ -429,7 +450,6 @@ def _prepare(seed: int) -> Any:
     parameters = SyntheticCohortParameters(
         seed=seed,
         retrospective_patients=320,
-        prospective_patients=80,
         external_patients=100,
         genes=48,
         driver_genes=32,
@@ -746,7 +766,6 @@ def stage_analysis(runner: Runner, seed: int) -> None:
     from fm_morph.evaluation.calibration_report import calibration_diagnostics
     from fm_morph.evaluation.cost import parity_assessment, trainable_fraction
     from fm_morph.evaluation.decision_curve import decision_table
-    from fm_morph.evaluation.implementation_study import silent_mode_metrics
     from fm_morph.evaluation.operating import apply_frozen_point, freeze_operating_point
     from fm_morph.evaluation.phenotype import (
         combined_phenotype_prevalence,
@@ -755,7 +774,6 @@ def stage_analysis(runner: Runner, seed: int) -> None:
         stratum_table,
     )
     from fm_morph.evaluation.predict import abstention_report, score_with_attribution
-    from fm_morph.evaluation.reader_study import pooled_reader_agreement, reader_study
     from fm_morph.evaluation.robustness import (
         degrade_measurements,
         drop_modality,
@@ -928,54 +946,6 @@ def stage_analysis(runner: Runner, seed: int) -> None:
         "execution",
         "the nested training-fraction subsets of Table 7 are built from the development portion",
         scaling,
-    )
-
-    def readers() -> tuple[bool, dict[str, float]]:
-        rng = np.random.default_rng(seed)
-        readers = [
-            np.clip(
-                scored.probability + rng.normal(0.0, 0.1 + 0.03 * index, scored.label.shape[0]),
-                1e-4,
-                1 - 1e-4,
-            )
-            for index in range(3)
-        ]
-        agreement = pooled_reader_agreement([(values >= 0.5).astype(int) for values in readers])
-        comparison = reader_study(scored.label, readers, scored.probability, scored.sites)
-        return (
-            "clinician_with_model_auroc" in comparison and np.isfinite(agreement["kappa"]),
-            {
-                "kappa": float(agreement["kappa"]),
-                "clinician_alone": float(comparison["clinician_alone_auroc"]),
-                "model_alone": float(comparison["model_alone_auroc"]),
-            },
-        )
-
-    runner.check(
-        "execution-reader-study",
-        "execution",
-        "the reader arms, the pairwise agreement and the paired bootstrap comparisons run",
-        readers,
-    )
-
-    def silent_mode() -> tuple[bool, dict[str, float]]:
-        metrics = silent_mode_metrics()
-        return (
-            abs(metrics["adoption_rate"] - 725 / 768) < 1e-9
-            and abs(metrics["retrieval_rate"] - 412 / 578) < 1e-9
-            and abs(metrics["turnaround_change_days"] + 0.5) < 1e-9,
-            {
-                "adoption_rate": metrics["adoption_rate"],
-                "retrieval_rate": metrics["retrieval_rate"],
-                "turnaround_change_days": metrics["turnaround_change_days"],
-            },
-        )
-
-    runner.check(
-        "execution-silent-mode",
-        "execution",
-        "the silent-mode implementation metrics recompute exactly from the reported counts of Table S15",
-        silent_mode,
     )
 
     def calibration() -> tuple[bool, dict[str, float]]:
@@ -1309,7 +1279,7 @@ def stage_controls(runner: Runner, seed: int) -> None:
     runner.check(
         "control-token-counts",
         "control",
-        "the token counts reproduce the Table S4 totals and let the driver panel dominate the raw scheme",
+        "the token counts reproduce the Table 11 totals and let the driver panel dominate the raw scheme",
         token_geometry,
     )
 
@@ -1354,7 +1324,7 @@ def stage_controls(runner: Runner, seed: int) -> None:
     runner.check(
         "control-programme-effect-sizes",
         "control",
-        "the generator holds the Table S13 programme effect sizes to within 1e-3 standard deviations",
+        "the generator holds the Table 20 programme effect sizes to within 1e-3 standard deviations",
         effect_sizes,
     )
 
@@ -1372,6 +1342,130 @@ def stage_controls(runner: Runner, seed: int) -> None:
         feature_matrix,
     )
 
+    def public_source_control() -> tuple[bool, dict[str, float]]:
+        from fm_morph.data.public_cohorts import (
+            SOURCE_ACCESSIONS,
+            SOURCE_COLLECTIONS,
+            accession_record_sums,
+            collection_totals,
+        )
+
+        totals = collection_totals()
+        retrospective = sum(
+            collection.records
+            for collection in SOURCE_COLLECTIONS
+            if collection.cohort == "retrospective"
+        )
+        external = sum(
+            collection.records
+            for collection in SOURCE_COLLECTIONS
+            if collection.cohort == "external"
+        )
+        sums = accession_record_sums()
+        itemised = all(
+            sums.get(key, 0) == totals[key]
+            for key in ("collection_1", "collection_5", "external_F", "external_G", "external_H")
+        )
+        return (
+            retrospective == 4712 and external == 1084 and itemised,
+            {
+                "retrospective": float(retrospective),
+                "external": float(external),
+                "named_accessions": float(len(SOURCE_ACCESSIONS)),
+                "itemised_collections_match": float(itemised),
+            },
+        )
+
+    runner.check(
+        "control-public-source-totals",
+        "control",
+        "the public source collections sum to 4,712 retrospective and 1,084 external records "
+        "and every itemised accession list matches its collection total",
+        public_source_control,
+    )
+
+    def outcome_rule_control() -> tuple[bool, dict[str, float]]:
+        import datetime as dt
+
+        from fm_morph.data.public_cohorts import CuratedRecord, classify_outcome
+
+        base = {
+            "patient_id": "P1",
+            "accession": "GSE14994",
+            "collection": "collection_1",
+            "index_date": dt.date(2020, 1, 1),
+            "regimen": registry.IO_TKI,
+            "specimen_date": dt.date(2019, 12, 1),
+            "observed": (registry.TRANSCRIPTOME,),
+            "response_first": "PD",
+            "response_second": "PD",
+            "discontinuation_reason": "inefficacy",
+            "discontinuation_date": dt.date(2020, 3, 1),
+        }
+        refractory = classify_outcome(CuratedRecord(**base))  # type: ignore[arg-type]
+        toxicity = classify_outcome(
+            CuratedRecord(**{**base, "discontinuation_reason": "toxicity"})  # type: ignore[arg-type]
+        )
+        unknown_late = classify_outcome(
+            CuratedRecord(
+                **{  # type: ignore[arg-type]
+                    **base,
+                    "discontinuation_reason": "",
+                    "discontinuation_date": dt.date(2021, 1, 1),
+                }
+            )
+        )
+        return (
+            refractory["label"] == 1
+            and toxicity["label"] == 0
+            and bool(toxicity["toxicity_discontinuation"])
+            and unknown_late["label"] == 0,
+            {
+                "refractory_label": float(refractory["label"]),
+                "toxicity_label": float(toxicity["label"]),
+                "unknown_late_label": float(unknown_late["label"]),
+            },
+        )
+
+    runner.check(
+        "control-outcome-label-rule",
+        "control",
+        "the six-month primary refractoriness rule labels response failure with ineffective "
+        "discontinuation as refractory and toxicity or late unknown discontinuation as non-refractory",
+        outcome_rule_control,
+    )
+
+    def derived_round_trip() -> tuple[bool, dict[str, float]]:
+        from fm_morph.data.public_cohorts import read_derived_cohorts, write_derived_cohorts
+        from fm_morph.data.schema import Cohort
+
+        subset = Cohort("retrospective", portions["development"].records[:16])
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = pathlib.Path(temporary)
+            write_derived_cohorts({"retrospective": subset}, directory)
+            loaded = read_derived_cohorts(directory)["retrospective"]
+        same_labels = loaded.labels.tolist() == subset.labels.tolist()
+        same_layers = all(
+            np.allclose(original.layers[modality], restored.layers[modality])
+            for original, restored in zip(subset.records, loaded.records)
+            for modality in original.observed
+        )
+        return (
+            len(loaded) == len(subset) and same_labels and same_layers,
+            {
+                "records": float(len(loaded)),
+                "labels_identical": float(same_labels),
+                "layers_identical": float(same_layers),
+            },
+        )
+
+    runner.check(
+        "execution-derived-cohort-round-trip",
+        "execution",
+        "derived feature matrices and labels round-trip through the public-cohort v1 writer and loader",
+        derived_round_trip,
+    )
+
 
 # ---------------------------------------------------------------------------
 # Cohort-dependent entries and quality gates
@@ -1382,7 +1476,7 @@ COHORT_ENTRIES: tuple[tuple[str, str, str, str], ...] = (
         "table1-cohort-composition",
         "Table 1",
         "cohort composition, outcome ascertainment and modality availability",
-        "data/synthetic.py:generate_cohort",
+        "data/public_cohorts.py:assemble_public_cohort",
     ),
     (
         "table2-primary-comparison",
@@ -1399,7 +1493,8 @@ COHORT_ENTRIES: tuple[tuple[str, str, str, str], ...] = (
     (
         "table4-generalisation",
         "Table 4",
-        "generalisation axes and systematic modality removal",
+        "generalisation across public source collections, assay platforms and accrual "
+        "windows, and systematic modality removal",
         "evaluation/robustness.py:modality_removal_sweep",
     ),
     (
@@ -1411,170 +1506,141 @@ COHORT_ENTRIES: tuple[tuple[str, str, str, str], ...] = (
     (
         "table6-external-validation",
         "Table 6",
-        "independent external validation and multi-centre consistency",
+        "independent external validation and validation across public source collections",
         "metrics/heterogeneity.py:heterogeneity_i_squared",
     ),
     (
         "table7-scaling",
         "Table 7",
-        "scaling behaviour, label efficiency and freezing schedule",
+        "scaling behaviour and label efficiency",
         "evaluation/scaling.py:scaling_table",
     ),
     (
-        "table-s1-ensemble",
-        "Table S1",
+        "table8-ensemble",
+        "Table 8",
         "ensemble and run-to-run analysis",
         "evaluation/ensembling.py:ensemble_summary",
     ),
     (
-        "table-s2-architecture",
-        "Table S2",
+        "table9-architecture",
+        "Table 9",
         "architecture and core-layer design analysis",
         "models/variants.py:VARIANT_CORE",
     ),
     (
-        "table-s3-fusion",
-        "Table S3",
+        "table10-fusion",
+        "Table 10",
         "fusion design analysis",
         "models/gated_attention.py:GatedCrossLayerAttention",
     ),
     (
-        "table-s4-tokenisation",
-        "Table S4",
+        "table11-tokenisation",
+        "Table 11",
         "unified layer tokenisation design analysis",
         "models/tokenizers.py:token_counts",
     ),
     (
-        "table-s5-reliability",
-        "Table S5",
+        "table12-reliability",
+        "Table 12",
         "reliability-estimator design analysis",
         "models/reliability.py:ReliabilityGate",
     ),
     (
-        "table-s6-abstention",
-        "Table S6",
+        "table13-abstention",
+        "Table 13",
         "abstention-threshold sensitivity analysis",
         "evaluation/predict.py:abstention_report",
     ),
     (
-        "table-s7-per-run",
-        "Table S7",
+        "table14-per-run",
+        "Table 14",
         "per-run performance across all primary metrics",
         "evaluation/ensembling.py:run_dispersion",
     ),
     (
-        "table-s8-missing-modality",
-        "Table S8",
+        "table15-missing-modality",
+        "Table 15",
         "observed-set use against imputation",
         "evaluation/robustness.py:imputation_comparison",
     ),
     (
-        "table-s9-assay-noise",
-        "Table S9",
+        "table16-assay-noise",
+        "Table 16",
         "assay noise, coverage and platform sensitivity",
         "evaluation/robustness.py:assay_noise_sweep",
     ),
     (
-        "table-s10-calibration",
-        "Table S10",
+        "table17-calibration",
+        "Table 17",
         "calibration and decision-curve diagnostics",
         "evaluation/calibration_report.py:calibration_diagnostics",
     ),
     (
-        "table-s11-failure-modes",
-        "Table S11",
-        "failure-mode enumeration and error slices",
+        "table18-failure-modes",
+        "Table 18",
+        "failure-mode enumeration and error-slice diagnostics",
         "evaluation/subgroups.py:error_slices",
     ),
     (
-        "table-s12-gate-attribution",
-        "Table S12",
+        "table19-gate-attribution",
+        "Table 19",
         "cross-modal attention and reliability-gate attribution",
         "models/reliability.py:layer_order",
     ),
     (
-        "table-s13-programme",
-        "Table S13",
+        "table20-programme",
+        "Table 20",
         "programme-level attribution and pathway enrichment",
         "evaluation/phenotype.py:programme_attribution",
     ),
     (
-        "table-s14-immune-strata",
-        "Table S14",
+        "table21-immune-strata",
+        "Table 21",
         "immune-microenvironment stratification",
         "evaluation/phenotype.py:stratum_table",
     ),
     (
-        "table-s15-silent-mode",
-        "Table S15",
-        "silent-mode implementation and workflow metrics",
-        "evaluation/implementation_study.py:silent_mode_metrics",
-    ),
-    (
-        "table-s16-regimen",
-        "Table S16",
-        "treatment-regimen interaction and invariance test",
+        "table22-regimen",
+        "Table 22",
+        "treatment-regimen interaction and the regimen-invariance test",
         "evaluation/phenotype.py:regimen_invariance",
     ),
     (
-        "table-s17-readers",
-        "Table S17",
-        "reader study design and per-reader performance",
-        "evaluation/reader_study.py:reader_study",
-    ),
-    (
-        "table-s18-team",
-        "Table S18",
-        "human-artificial-intelligence team comparison",
-        "evaluation/reader_study.py:reader_study",
-    ),
-    (
-        "table-s20-site-breakdown",
-        "Table S20",
-        "per-site breakdown of the retrospective cohort",
-        "metrics/heterogeneity.py:site_dispersion",
-    ),
-    (
-        "table-s21-cases",
-        "Table S21",
-        "structured clinical case analysis",
-        "evaluation/predict.py:score_with_attribution",
+        "table23-source-breakdown",
+        "Table 23",
+        "public source-level breakdown of the retrospective supporting cohort",
+        "data/public_cohorts.py:source_manifest",
     ),
 )
 
 COHORT_NOT_RUN: tuple[str, ...] = (
-    "table-s19-mechanistic",
     "figure-programme-attribution",
     "figure-calibration-decision",
     "figure-gate-values",
 )
 
 COHORT_CODE: dict[str, str] = {
-    "table-s19-mechanistic": "data/public_resources.py:cell_line_provenance",
     "figure-programme-attribution": "evaluation/phenotype.py:programme_attribution",
     "figure-calibration-decision": "evaluation/calibration_report.py:calibration_diagnostics",
     "figure-gate-values": "models/reliability.py:layer_order",
 }
 
 COHORT_NOT_RUN_DETAIL: dict[str, str] = {
-    "table-s19-mechanistic": (
-        "the mechanistic arm reports wet-laboratory readouts from authenticated cell lines; "
-        "the cell-line identifiers and the reported effect sizes are carried in the registry, but "
-        "no assay is run here"
-    ),
     "figure-programme-attribution": (
         "the programme-attribution figure plots cohort measurements against the model's own "
-        "programme outputs and needs the private cohort"
+        "programme outputs and needs the full public cohorts"
     ),
     "figure-calibration-decision": (
-        "the calibration and decision-curve figures need the private external cohort"
+        "the calibration and decision-curve figures need the full independent external cohort"
     ),
-    "figure-gate-values": ("the gate-value heat map needs the private retrospective cohort"),
+    "figure-gate-values": (
+        "the gate-value heat map needs the full retrospective supporting cohort"
+    ),
 }
 
 
 def stage_cohort(runner: Runner) -> None:
-    """Record every table and figure that needs the private cohort."""
+    """Record every table and figure that needs the full public cohorts."""
     for claim_id, section, statement, code in COHORT_ENTRIES:
         runner.record(
             claim_id,
@@ -1589,8 +1655,7 @@ def stage_cohort(runner: Runner) -> None:
             claim_id,
             "cohort_evaluation",
             NOT_RUN,
-            f"the mechanism is implemented and unit tested, but {COHORT_NOT_RUN_DETAIL[claim_id]}; "
-            f"{COHORT_BLOCKED}",
+            f"the figure cannot be produced: {COHORT_NOT_RUN_DETAIL[claim_id]}; {COHORT_BLOCKED}",
         )
 
 
@@ -1710,7 +1775,7 @@ CLAIMS: tuple[dict[str, str], ...] = (
     },
     {
         "claim_id": "C4",
-        "paper_section": "Sec. 4.6, Table S4",
+        "paper_section": "Sec. 4.6, Table 11",
         "statement": "layers are mapped into one shared token space with intrinsic-dimension-proportional token counts",
         "code": "models/tokenizers.py:token_counts, UnifiedTokeniser",
     },
@@ -1758,27 +1823,27 @@ CLAIMS: tuple[dict[str, str], ...] = (
     },
     {
         "claim_id": "C12",
-        "paper_section": "Sec. 2.10, Tables S13-S16",
+        "paper_section": "Sec. 2.7, Tables 20-22",
         "statement": "the refractory phenotype is the conjunction of low angiogenic and high myeloid-suppressive activity and is tested for regimen invariance",
         "code": "evaluation/phenotype.py",
     },
     {
-        "claim_id": "C13",
-        "paper_section": "Sec. 2.7, Tables S17-S18",
-        "statement": "the reader study compares clinician alone, model alone and clinician with model by paired bootstrap",
-        "code": "evaluation/reader_study.py:reader_study",
-    },
-    {
         "claim_id": "C14",
-        "paper_section": "Sec. 2.11, Table 5",
+        "paper_section": "Sec. 2.8, Table 5",
         "statement": "the distilled variant is reported on the constraint axis under a pre-specified parity margin",
         "code": "models/distillation.py, evaluation/cost.py:parity_assessment",
     },
     {
         "claim_id": "C15",
-        "paper_section": "Sec. 2.6 and 2.8, Tables 4 and S6",
+        "paper_section": "Sec. 2.5 and 2.6, Tables 4 and 13",
         "statement": "systematic modality removal trades discrimination for abstention rather than for wrong answers",
         "code": "evaluation/robustness.py, evaluation/predict.py:abstention_report",
+    },
+    {
+        "claim_id": "C16",
+        "paper_section": "Sec. 4.1-4.2, Tables 1 and 23, Data Availability",
+        "statement": "the retrospective supporting and independent external cohorts are assembled from public repositories with the declared inclusion criteria and six-month primary refractoriness rule",
+        "code": "data/public_cohorts.py:SOURCE_COLLECTIONS, classify_outcome, assemble_public_cohort",
     },
 )
 
@@ -1806,9 +1871,14 @@ CLAIM_WITNESSES: dict[str, tuple[str, ...]] = {
         "execution-scoring",
     ),
     "C12": ("execution-phenotype", "claim-stratum-ordering"),
-    "C13": ("execution-reader-study",),
     "C14": ("execution-cost-parity", "claim-cost-arithmetic"),
     "C15": ("execution-robustness", "claim-sweep-monotonicity"),
+    "C16": (
+        "claim-public-cohort-registry",
+        "control-public-source-totals",
+        "control-outcome-label-rule",
+        "execution-derived-cohort-round-trip",
+    ),
 }
 
 STATUS_SEVERITY = {PASS: 0, NOT_RUN: 1, BLOCKED: 2, FAIL: 3}
@@ -1816,32 +1886,23 @@ STATUS_SEVERITY = {PASS: 0, NOT_RUN: 1, BLOCKED: 2, FAIL: 3}
 DEVIATIONS: tuple[dict[str, str], ...] = (
     {
         "paper_location": "Table 1 versus Sec. 4.9",
-        "departure": "the partition is patient-disjoint and stratified by site and outcome rather than site-disjoint",
+        "departure": "the partition is patient-disjoint and stratified by source collection and outcome rather than source-study-disjoint",
         "justification": (
-            "Sec. 4.9 states that a site contributes to only one portion, but the declared "
-            "portions 3,298 / 706 / 708 cannot be formed from whole sites of sizes 1,284, "
-            "1,108, 947, 823 and 550 over five sites; the reported sizes are reachable only "
-            "by splitting inside sites, which is what data/splitting.py does"
+            "Sec. 4.9 and Note 1 state that a source study contributes to only one portion, "
+            "while the declared portions 3,298 / 706 / 708 are formed from source collections "
+            "of sizes 1,284, 1,108, 947, 823 and 550; the repository split partitions "
+            "patient-disjointly with exact portion sizes and balanced repository-class "
+            "composition, and a public-data run can subset by source study before splitting"
         ),
     },
     {
-        "paper_location": "Table S13 versus Table S14",
+        "paper_location": "Table 20 versus Table 21",
         "departure": "the combined-phenotype prevalence and the stratum share are reported as measured, not reconciled",
         "justification": (
-            "Table S13 gives the combined phenotype in 61.4% of refractory and 22.8% of control "
+            "Table 20 gives the combined phenotype in 61.4% of refractory and 22.8% of control "
             "records, which at the cohort event rate implies an overall prevalence of 0.330, "
-            "while Table S14 places the same cell at 1,128 / 4,712 = 0.239 of the cohort; the two "
+            "while Table 21 places the same cell at 1,128 / 4,712 = 0.239 of the cohort; the two "
             "cannot both hold, so evaluation/paper_tables.py reports the residual"
-        ),
-    },
-    {
-        "paper_location": "Table 6, prospective operating point",
-        "departure": "the reported PPV and NPV are not reproduced from the reported event rate",
-        "justification": (
-            "inverting the predictive-value definitions at sensitivity 0.711 and specificity "
-            "0.842 gives prevalence 0.308 from PPV and 0.311 from NPV, against a prospective "
-            "event rate of 0.237; the closed-form check passes and the implied prevalence is "
-            "reported beside it rather than the reported pair being adjusted"
         ),
     },
     {
@@ -1882,7 +1943,7 @@ DEVIATIONS: tuple[dict[str, str], ...] = (
         ),
     },
     {
-        "paper_location": "Table S2, two-stage supervised pretraining",
+        "paper_location": "Table 9, two-stage supervised pretraining",
         "departure": "the two-stage supervised pretraining row is not runnable here",
         "justification": (
             "the alternative needs an unlabelled corpus of comparable scale, which the "

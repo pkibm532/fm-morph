@@ -5,7 +5,7 @@ rather than from this repository's model, so they test the internal consistency
 of the tables rather than the implementation. Where an identity does not hold,
 the residual is returned beside the reported value instead of being reconciled.
 
-Ref: Tables 2, 3, 5, 7, S1, S6, S7, S8, S9, S10, S13, S14, S16.
+Ref: Tables 2, 3, 5, 6, 7, 8, 11, 13, 14, 15, 16, 17, 20, 21, 22.
 """
 
 from __future__ import annotations
@@ -81,7 +81,7 @@ def cost_reductions() -> dict[str, float]:
 
 
 def tokenisation_totals() -> dict[str, float]:
-    """Declared token totals of Table S4."""
+    """Declared token totals of Table 11."""
     from fm_morph.models.tokenizers import (
         EQUAL_TOKENS,
         INTRINSIC_PROPORTIONAL,
@@ -174,32 +174,6 @@ def decision_curve_increments() -> dict[str, float]:
         "over_standard_of_care": model - imdc,
         "reported_over_best_non_foundation": 0.038,
         "reported_over_standard_of_care": 0.074,
-    }
-
-
-def operating_point_implied_prevalence() -> dict[str, float]:
-    """Prevalence implied by the prospective operating point, against the event rate."""
-    from fm_morph.metrics.operating import implied_prevalence, predictive_values
-
-    implied = implied_prevalence(
-        registry.REPORTED_SENSITIVITY,
-        registry.REPORTED_SPECIFICITY,
-        registry.REPORTED_PPV,
-        registry.REPORTED_NPV,
-    )
-    observed = predictive_values(
-        registry.REPORTED_SENSITIVITY,
-        registry.REPORTED_SPECIFICITY,
-        registry.PROSPECTIVE_EVENTS / registry.PROSPECTIVE_PATIENTS,
-    )
-    return {
-        "implied_from_ppv": implied["from_ppv"],
-        "implied_from_npv": implied["from_npv"],
-        "prospective_event_rate": registry.PROSPECTIVE_EVENTS / registry.PROSPECTIVE_PATIENTS,
-        "ppv_at_prospective_event_rate": observed["ppv"],
-        "npv_at_prospective_event_rate": observed["npv"],
-        "reported_ppv": registry.REPORTED_PPV,
-        "reported_npv": registry.REPORTED_NPV,
     }
 
 

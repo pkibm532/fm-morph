@@ -1,11 +1,11 @@
 """Operating-point selection and predictive values.
 
 The primary operating point maximises the Youden index on the internal
-validation split and is frozen before the prospective and external cohorts are
+validation split and is frozen before the independent external cohort is
 scored. A harm-aware alternative is reported beside it so the basis of the
 choice is explicit.
 
-Ref: Sec. 2.8 and Sec. 4.7.
+Ref: Sec. 2.6 and Sec. 4.7.
 """
 
 from __future__ import annotations

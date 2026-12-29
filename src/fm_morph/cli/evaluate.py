@@ -4,14 +4,13 @@ Scores every cohort of the testbed and emits the analysis stack of the
 manuscript: discrimination with bootstrap intervals, calibration, decision
 curves, subgroups and error slices, the refractory phenotype and its regimen
 invariance, the abstention sweep, the modality-removal and assay-degradation
-probes, the scaling curve, the reader study, the cost table and the parameter
-budget.
+probes, the scaling curve, the cost table and the parameter budget.
 
 Every number it prints is a testbed measurement. The cohort-level values of the
-manuscript require the private multi-centre cohort and are reported as blocked
-in verification_report.json.
+manuscript require the full cohorts assembled from the public repositories listed
+in dataset_urls.txt and are reported as blocked in verification_report.json.
 
-Ref: Sec. 2.2-2.12 and Sec. 4.10-4.13.
+Ref: Sec. 2.2-2.8 and Sec. 4.10-4.14.
 """
 
 from __future__ import annotations
@@ -46,7 +45,6 @@ from fm_morph.evaluation.phenotype import (
     stratum_table,
 )
 from fm_morph.evaluation.predict import abstention_report, score_with_attribution
-from fm_morph.evaluation.reader_study import pooled_reader_agreement, reader_study
 from fm_morph.evaluation.reporting import (
     provenance_block,
     render_mapping,
@@ -186,55 +184,6 @@ def _scaling_rows(
     return rows
 
 
-def _reader_rows(scores: Scores, resamples: int) -> list[dict[str, object]]:
-    rng = np.random.default_rng(0)
-    labels = scores.label
-    readers = [
-        np.clip(
-            scores.probability + rng.normal(0.0, 0.08 + 0.03 * index, size=labels.shape[0]),
-            1e-4,
-            1 - 1e-4,
-        )
-        for index in range(len(registry.READER_AUROCS))
-    ]
-    agreement = pooled_reader_agreement([(values >= 0.5).astype(int) for values in readers])
-    comparison = reader_study(labels, readers, scores.probability, scores.sites)
-    rows: list[dict[str, object]] = [
-        {
-            "arm": f"reader_{index + 1}",
-            "auroc": area_under_roc(labels, values),
-            "reported_auroc": registry.READER_AUROCS[index],
-        }
-        for index, values in enumerate(readers)
-    ]
-    rows.extend(
-        [
-            {
-                "arm": "clinician_alone",
-                "auroc": comparison["clinician_alone_auroc"],
-                "reported_auroc": registry.CLINICIAN_ALONE_AUROC,
-            },
-            {
-                "arm": "model_alone",
-                "auroc": comparison["model_alone_auroc"],
-                "reported_auroc": registry.MODEL_ALONE_AUROC,
-            },
-            {
-                "arm": "clinician_with_model",
-                "auroc": comparison["clinician_with_model_auroc"],
-                "reported_auroc": registry.CLINICIAN_WITH_MODEL_AUROC,
-            },
-            {
-                "arm": "cohens_kappa",
-                "auroc": agreement["kappa"],
-                "reported_auroc": registry.READER_KAPPA,
-            },
-        ]
-    )
-    del resamples
-    return rows
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     namespace = build_parser().parse_args(argv)
     config = load_config(namespace.config, tuple(namespace.override))
@@ -356,7 +305,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     sections.append(
         render_mapping(
-            "multi-centre consistency",
+            "source-collection consistency",
             {
                 "sites_scored": float(effects.shape[0]),
                 "site_auroc_min": float(effects.min()) if effects.size else float("nan"),
@@ -473,9 +422,6 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     sections.append(
         render_table("scaling (testbed curve)", _scaling_rows(config, prepared, device, external))
-    )
-    sections.append(
-        render_table("reader study (surrogate readers)", _reader_rows(external, resamples))
     )
 
     attribution = score_with_attribution(

@@ -4,7 +4,7 @@ Net benefit is the standard decision-analytic formulation: the true-positive
 rate minus the false-positive rate scaled by the threshold odds. Net
 reclassification is reported for the primary risk stratum.
 
-Ref: Sec. 4.10 and Table S10.
+Ref: Sec. 4.10 and Table 17.
 """
 
 from __future__ import annotations

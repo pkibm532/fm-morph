@@ -31,7 +31,7 @@ appendix.
 fm-morph/
 |-- src/fm_morph/                        importable package
 |   |-- registry.py                      cohort shape, modality geometry, reported reference values
-|   |-- data/                            schema, testbed generator, preprocessing, deconvolution, splitting, loaders
+|   |-- data/                            schema, public-cohort registry and loaders, testbed generator, preprocessing, deconvolution, splitting, loaders
 |   |-- models/                          backbone, tokenisers, reliability, gated attention, full model, variants, distillation
 |   |-- losses/                          weighted BCE, masked reconstruction, cross-layer agreement, composite
 |   |-- metrics/                         discrimination, calibration, decision, bootstrap, operating point, heterogeneity
@@ -88,21 +88,31 @@ rather than as passing.
 ## Data
 
 The study is a retrospective secondary analysis of publicly available,
-de-identified data from open repositories with no access restrictions; no
-private or institution-held patient records and no prospective or silent-mode
-cohort were used. The retrospective supporting cohort (4,712 records: 3,298
+openly accessible, de-identified data from open repositories with no access
+restrictions. The retrospective supporting cohort (4,712 records: 3,298
 development, 706 internal validation and 708 retrospective test) and the
 independent external cohort (1,084 records) were assembled from TCGA-KIRC,
-CPTAC-CCRCC, ICGC RECA-EU, GEO, ArrayExpress, cBioPortal and the published
-supplementary transcriptomes of the JAVELIN Renal 101 trial. The source
-collections, accession numbers and contributed record counts are listed in
-`dataset_urls.txt` and in the manuscript Data Availability statement.
+CPTAC-CCRCC, ICGC RECA-EU, cBioPortal, public GEO and ArrayExpress ccRCC series,
+and the published supplementary transcriptomes of eligible first-line
+combination trials (Collection 5 comprises 442 JAVELIN Renal 101 patients and
+108 records from other eligible first-line combination trials). The public
+source collections, accession numbers, contributed record counts and curation
+notes are listed in `dataset_urls.txt`, in the manuscript Data Availability
+statement and in `src/fm_morph/data/public_cohorts.py`.
 
-A schema-compatible synthetic generator (`src/fm_morph/data/synthetic.py`) is
-kept only as a testbed for the unit, smoke and verification passes; no reported
-cohort-level number is claimed from it. `scripts/prepare_data.sh` writes
-`resources/fm_morph/manifest.json` from the descriptors in `dataset_urls.txt`
-and downloads no patient-level payload.
+`src/fm_morph/data/public_cohorts.py` records the public sources, applies the
+study inclusion criteria and the six-month primary refractoriness rule, and
+reads and writes the derived feature matrices and labels in a versioned layout
+(`manifest.json`, per-cohort label CSV and compressed feature matrices).
+`scripts/prepare_data.sh` writes the public-source manifest and assembles
+`data/derived/` locally when the curated public-source tables are provided
+through the `FM_MORPH_PUBLIC_*` environment variables; the derived records are
+then consumed by `cohort_source: public` configurations. No patient-level
+payload is redistributed in this repository.
+
+A schema-compatible testbed generator (`src/fm_morph/data/synthetic.py`) is
+kept for the unit, smoke and verification passes; no reported cohort-level
+number is claimed from it.
 
 ## Training
 
@@ -137,10 +147,10 @@ python -m fm_morph.cli.train --config configs/experiment/ablation_no_abstention.
 python -m fm_morph.cli.train --config configs/experiment/ablation_methylation_without_gating.yaml
 ```
 
-The design analyses of Tables S2 to S5, the freezing schedule and transfer rows of
-Table 7, the distilled variant of Table 5, the training-fraction sweeps of
-Table 7, and the supplementary sweeps of Tables 4, S6, S8, S9, S15, S17 and S18
-are all under `configs/experiment/`; run any of them with the same command.
+The design analyses of Tables 9 to 12, the freezing schedule and transfer rows
+of Table 7, the distilled variant of Table 5, the training-fraction sweeps of
+Table 7, and the sweeps of Tables 4, 13, 15 and 16 are all under
+`configs/experiment/`; run any of them with the same command.
 
 ### Training cost
 
@@ -181,9 +191,10 @@ emits the run configuration, the architecture, the tokenisation totals and the
 arithmetic identities of the reported tables.
 
 The exact numbers of the cohort-level tables require the full data assembled
-from the public sources listed in `dataset_urls.txt` and therefore cannot be
-reproduced on the synthetic testbed; the verification status below states which
-of them are blocked and why.
+from the public sources listed in `dataset_urls.txt` (see
+`src/fm_morph/data/public_cohorts.py` and `scripts/prepare_data.sh`) and
+therefore cannot be reproduced on the synthetic testbed; the verification
+status below states which of them are blocked and why.
 
 ## Verification status
 
@@ -198,15 +209,18 @@ scripts/launch_verify.sh
 
 ### What passed
 
-Sixty witnesses pass. Pass one binds the fifteen registered claims to their
+Sixty-one witnesses pass. Pass one binds the fifteen registered claims to their
 code and recomputes the published arithmetic from the published numbers: the
-cohort partitions of Table 1; the tokenisation totals 1840, 1280, 1420 and 5 of
-Table S4; the whole change-versus-full column of Table 3; the component
-interaction ratio 0.074 / (0.029 + 0.017) = 1.6087 against the reported 1.61; the
-five per-run AUROCs giving mean 0.786 and sample s.d. 0.0046; the cost
-reductions 412/58 = 7.10 and 218/34 = 6.41; the monotonicity of the abstention and
-modality-removal sweeps; the stratum ordering of Table S14; and the primary
-success criterion of Sec. 4.8.
+cohort partitions of Table 1 and the public source totals of Tables 1 and 23;
+the tokenisation totals 1840, 1280, 1420 and 5 of Table 11; the whole
+change-versus-full column of Table 3; the component interaction ratio
+0.074 / (0.029 + 0.017) = 1.6087 against the reported 1.61; the five per-run
+AUROCs giving mean 0.786 and sample s.d. 0.0046; the cost reductions
+412/58 = 7.10 and 218/34 = 6.41; the monotonicity of the abstention and
+modality-removal sweeps; the stratum ordering of Table 21; and the primary
+success criterion of Sec. 4.8. The public-cohort registry, inclusion criteria,
+six-month refractoriness rule and derived-matrix round trip are covered by
+dedicated witnesses.
 
 Pass two reads the testbed, runs the forward pass, computes the composite
 objective, back-propagates, updates parameters and round-trips a checkpoint, then
@@ -258,11 +272,12 @@ Three residuals are left open rather than reconciled, and each is recorded in
   1,128 / 4,712 = 0.239 of the cohort. The generator therefore holds the reported
   programme effect sizes exactly and reports the stratified quantities as
   measured.
-- **The partition.** Sec. 4.9 states that a source collection contributes to only
-  one portion, but the declared portions 3,298 / 706 / 708 cannot be formed from
-  whole source collections of sizes 1,284, 1,108, 947, 823 and 550. The split is
-  patient-disjoint and stratified by source collection and outcome, which is the
-  only scheme consistent with the reported sizes.
+- **The partition.** Sec. 4.9 and Note 1 state that a source study contributes
+  to only one portion, while the declared portions 3,298 / 706 / 708 are formed
+  from source collections of sizes 1,284, 1,108, 947, 823 and 550. The split is
+  patient-disjoint with exact portion sizes and balanced repository-class
+  composition; a public-data run can additionally subset by source study before
+  splitting.
 - **The divergence metric and the marker panel.** Sec. 4.5 fixes a normalised
   divergence between a layer's programme vector and the mean of the others but
   does not name the metric, and names the three programme axes without publishing
@@ -270,7 +285,7 @@ Three residuals are left open rather than reconciled, and each is recorded in
   tanh-difference and a fixed index partition respectively, and both are exposed
   in configuration.
 
-Where the manuscript is silent the value is an explicit engineering default
+Where the manuscript does not state a value it is an explicit engineering default
 exposed in configuration: the step size, schedule horizon, weight decay, batch
 size, gradient accumulation and epoch count; the within-layer allocation of the
 token budgets whose aggregates the manuscript reports; the backbone hidden width,
@@ -281,7 +296,7 @@ does not introduce a reduced quick-start alternative alongside the reported
 setting; the only reduced configuration is `_smoke.yaml`, which is marked and
 tested as test-only.
 
-The two-stage supervised pretraining row of Table S2 is `NOT_RUN` because the
+The two-stage supervised pretraining row of Table 9 is `NOT_RUN` because the
 alternative needs an unlabelled corpus of comparable scale that the manuscript
 describes but does not deposit.
 

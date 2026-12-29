@@ -4,7 +4,7 @@ No single initialisation is best on every metric, so the deployment
 configuration is the five-run gate-weighted average, selected for stability
 rather than for its marginally higher point estimate.
 
-Ref: Sec. 2.5, Table S1 and Table S7.
+Ref: Sec. 2.4, Table 8 and Table 14.
 """
 
 from __future__ import annotations

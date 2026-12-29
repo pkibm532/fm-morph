@@ -8,7 +8,6 @@ bootstrap_resamples: 50
 data:
   cohort_source: synthetic
   synthetic_patients: 320
-  prospective_patients: 60
   external_patients: 80
   split_seed: 7
   development: 224

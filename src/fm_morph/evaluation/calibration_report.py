@@ -1,6 +1,6 @@
 """Calibration diagnostics for a scored cohort.
 
-Ref: Sec. 4.10, Table 2 and Table S10.
+Ref: Sec. 4.10, Table 2 and Table 17.
 """
 
 from __future__ import annotations

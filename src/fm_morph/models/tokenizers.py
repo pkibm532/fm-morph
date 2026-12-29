@@ -5,7 +5,7 @@ receives follows the tokenisation scheme: raw-dimensionality proportional,
 equal tokens per layer, intrinsic-dimension proportional (the selected scheme)
 or a single pooled token per layer.
 
-Ref: Sec. 4.6 and Table S4.
+Ref: Sec. 4.6 and Table 11.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-# Table S5: uniform reliability estimator.
+# Table 12: uniform reliability estimator.
 name: supplementary_reliability_uniform
 seed: 20260101
 device: auto

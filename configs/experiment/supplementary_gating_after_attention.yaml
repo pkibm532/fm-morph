@@ -1,4 +1,4 @@
-# Table S3: gated_attention_after.
+# Table 10: gated_attention_after.
 name: supplementary_gating_after_attention
 seed: 20260101
 device: auto

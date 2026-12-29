@@ -2,6 +2,10 @@
   "root": ".",
   "entries": [
     {
+      "path": ".DS_Store",
+      "sha256": "41fde619ba4d03cb83bb380dbb8a300d9318207c86687e1d6c30e3912ae251fc"
+    },
+    {
       "path": ".gitignore",
       "sha256": "311ca23540c5138fdfce1eac4f65fd313db0ead53232904a253a9a5e8d64161e"
     },
@@ -19,187 +23,175 @@
     },
     {
       "path": "NOTICE",
-      "sha256": "63c0022eb0f8bd7695780c7084bc49a22f33d0adf2aa04332019ad43cc6800eb"
+      "sha256": "98618e086e7e02e7d7621b950b8999be2e8f40aed08a28268bda8c15e480ed56"
     },
     {
       "path": "README.md",
-      "sha256": "379f5f08c721916012579bcb7dda6153205444234fa3ea18442d9b95854cff57"
+      "sha256": "36bd1c338772405513e7fc4d93a2ed7db5bb90aee21ce8b4d027606752774329"
     },
     {
       "path": "claim_to_code.json",
-      "sha256": "b69fccb0dabd32de72c16097455580e9c628c0612ff23bfa49f9eda16881fa37"
+      "sha256": "04738629ff32cc33b2395e0afb906314f77e425e0ef1c44d1b6775f8e015ef1a"
     },
     {
       "path": "configs/data/testbed.yaml",
-      "sha256": "9f404a428be77e79418c81668ba028eecc8f94679a422f06fac96667f9546c34"
+      "sha256": "6d71cbd892e3aea76be6bfa5ee025a4832afb70fdb220e6046d43c5eb96dacf9"
     },
     {
       "path": "configs/experiment/_smoke.yaml",
-      "sha256": "a50b79e52f9df45ec82f9421eff3dc228a6552e1947e3214eec63492347807c3"
+      "sha256": "272074a5e88eedad7ac55cda330dd93ee93651736daa117d4b6092a9c11ce4ee"
     },
     {
       "path": "configs/experiment/ablation_concat_fusion.yaml",
-      "sha256": "c9aa00c8a84e3c1c9ad6fd21c6cab17eeaf4a760fbf972c6866abb4c31ba926a"
+      "sha256": "8135c486bef9bc46c55a64963dda64041e4d4c648b74161f5e396dce53d11a8b"
     },
     {
       "path": "configs/experiment/ablation_methylation_without_gating.yaml",
-      "sha256": "3183356691e11080d29ec738f4cc0c1a75edcbc86fb573c4ea88536aed3bc7d7"
+      "sha256": "a8e2bbc0f360b2c04b0d17dad3f4538d2c42e2346fa4c942fa25d48f63b7be0d"
     },
     {
       "path": "configs/experiment/ablation_no_abstention.yaml",
-      "sha256": "7d23600db1ee8f52d0496a1e91fa00e391f7ca16c3c0e2d4d55825c7978bde25"
+      "sha256": "fbf8fc37691ed105c5431217d79eb149a7d773f370f1329791e5063e2dcd6ded"
     },
     {
       "path": "configs/experiment/ablation_no_agreement_proxy.yaml",
-      "sha256": "ac17a4be06d9acd839cffd0224d0dab068808c13bbebdbec5a01a4eb19b8b228"
+      "sha256": "5202c3b6ce1991076ffc80400a57ad324983434207f168e515c95f77d3e19250"
     },
     {
       "path": "configs/experiment/ablation_no_copy_number.yaml",
-      "sha256": "7404df7bde618b6ccbabbe376ce991b56364da671f5c09f78681574d6614cab9"
+      "sha256": "f3f3402c269d8fa3cdff70d192947214ef4b6d6682782cb43432765a85d7bd8f"
     },
     {
       "path": "configs/experiment/ablation_no_deconvolution.yaml",
-      "sha256": "4502114d0e2c26ea3f789f8c26134111d2fce0f4e7b4e06177a0bd2e13d44bd4"
+      "sha256": "1a09570886b6a97418ec7f8de5f340be5979b45d299ebe6caf492be28bb5ecf8"
     },
     {
       "path": "configs/experiment/ablation_no_driver_panel.yaml",
-      "sha256": "b1761ab56380e74a3f7ebaa5bffb871d900b839596cd3e60f8503ad9fd8a949d"
+      "sha256": "39c1d66f1514e9625faa9484c55649044eac43ca087c146d38eaeff667e6e779"
     },
     {
       "path": "configs/experiment/ablation_no_methylation.yaml",
-      "sha256": "b3e5bfcf4d11abf5f8d56602bb3f42acd73f7c53f215b77d04b089b8403d3d90"
+      "sha256": "6f023199b4a5fcf78b0023b07b8fe9dfe3dcc29113b68bf0fb68e47d92be73ca"
     },
     {
       "path": "configs/experiment/ablation_no_reconstruction_proxy.yaml",
-      "sha256": "56966a1803ea8baf81a4cad81634cb71ad30f5773f202ed004e21d91cf6dcfd3"
+      "sha256": "f77392f22bf93b0b89ca4efbe6f657ae723a3a4d7bee58bf03b9d5712df31a09"
     },
     {
       "path": "configs/experiment/ablation_no_reliability_gate.yaml",
-      "sha256": "36c4229559aaea1e7e83d9881ee314eacbddae2f24de450b81a700bb64adcb1e"
+      "sha256": "b22233a9212a80ee8ef833f41f9e00ea87473aa2ddaa7446d35f5ca5ba6b155f"
     },
     {
       "path": "configs/experiment/ablation_task_specific_encoder.yaml",
-      "sha256": "3f693d727d603a88bd7f93d8d8a15a87c80bf3d2f8e3cd1af914eb5849239ea8"
+      "sha256": "44d947914c1cdb3ad39eeab8b01dd81cf12e9264b8db85b8d31851db52365cf4"
     },
     {
       "path": "configs/experiment/main.yaml",
-      "sha256": "d8c534ca1eca0046324d8eee30e78a37fbe6b78d1c09c36604054e0bdcc18cc4"
+      "sha256": "0efe08e08eb5510f459d7e7990e25d1ced87a7cc4ad15f70b85decb2f2c34886"
     },
     {
       "path": "configs/experiment/supplementary_abstention_sweep.yaml",
-      "sha256": "0a65b00ba643119b78e0dfa61c23a3e8c430e80b853a4b7cc923d899fba8bc3b"
+      "sha256": "5a96e0c8d51db52083a7f4f16860e74404df59f45cf690ddd55ee26241d48554"
     },
     {
       "path": "configs/experiment/supplementary_additive_gating.yaml",
-      "sha256": "a5fddc65be93d77053f04a42b2ab58fc19b6c5ff6c41e93f077509d9dca7da34"
+      "sha256": "f34619e8cec2fe6ebbbb562626e6788b6f91c696d666797e07351c51a75a4304"
     },
     {
       "path": "configs/experiment/supplementary_assay_noise.yaml",
-      "sha256": "8eef627c2d76a7be3499c20f001f0903e31a826495de1ad605126dbd715aa4dd"
+      "sha256": "2b901871cc914f7d8e73b186e7c9dc4984d72aec61b0ee726e6ba4bb1c4487e1"
     },
     {
       "path": "configs/experiment/supplementary_core_driver_panel.yaml",
-      "sha256": "d355bb51237b0cdb01855c99a45169d684c20e3b87f5a4d29e9003b70812ddc9"
+      "sha256": "7052599b7b8c5ee05ec4a1992543b4ad6022caa24317da1651a2ecc7ee62c03e"
     },
     {
       "path": "configs/experiment/supplementary_core_methylation.yaml",
-      "sha256": "01a2f40eb7b5759dad1c88173d4ac139f87c1702440e71a967f36a593e42b43f"
+      "sha256": "ff3d1458c1ae21028717ec7102ad383f7952c046cec22c3b204ee49683bda19c"
     },
     {
       "path": "configs/experiment/supplementary_distilled_variant.yaml",
-      "sha256": "f07ea9eddcdcc4207cbbad2b5b9a27cdbe6bf15a60e1840025c561a54ce52170"
+      "sha256": "5223bc1c156478b5b03dc0c7943aea4624b1c93f888d49777dc09bbd2e65f53b"
     },
     {
       "path": "configs/experiment/supplementary_equal_tokens_tokenisation.yaml",
-      "sha256": "719e1437970c9b3c5481e7e1f9f1f84c7763f1404b01d3b3e6ce6f8da68cd651"
+      "sha256": "8f81c637bd071d360780dd6e92770dccc125d31b65fc9cdd8b6ee1aeab2ed0c7"
     },
     {
       "path": "configs/experiment/supplementary_frozen_backbone.yaml",
-      "sha256": "1a3d1ddf5f877be109b200aca2263e84318ac594a9a3af00f7ff689456d0b777"
+      "sha256": "8b6214ab6c4fff196a5b3cc484edec1184c62f509a182584d81c8fe72439926d"
     },
     {
       "path": "configs/experiment/supplementary_fully_trainable_backbone.yaml",
-      "sha256": "19a00dec5743de099c94f665f3057d5e5cde6751e15b6a8a8cf3b35584c4bb50"
+      "sha256": "79eee46238dd80a5393a7a1e76e2519095a67a892028467de46dadb2483d6e14"
     },
     {
       "path": "configs/experiment/supplementary_gating_after_attention.yaml",
-      "sha256": "d7ec4cbf22c19f7faf92c11a02731ec56673793f90a2ef57881466aaef740b6e"
+      "sha256": "859bb5f925088e39ab50c5ffa1fda110b46d00e0d8977851ed57e3982890fa5a"
     },
     {
       "path": "configs/experiment/supplementary_harm_aware_operating_point.yaml",
-      "sha256": "e4f1fc9050da91571e2ed53b73c4529036f0ea4469ceb0decd4577b661d6e5a7"
+      "sha256": "f4f6fe4a2a04fb0541b211aae1898c3fef5a7ea44d67e51d576b581b59968997"
     },
     {
       "path": "configs/experiment/supplementary_late_fusion.yaml",
-      "sha256": "93efc416119afb64b63dcd5f9c863b6e209cabb4200d1ed523b53df1613421e7"
+      "sha256": "1c989ad476138657f7b0295852a688f7801728935bb8be134e7d90d0d2e9f95c"
     },
     {
       "path": "configs/experiment/supplementary_missing_modality_imputation.yaml",
-      "sha256": "9789ccf17df8dca0b36676749bf7997b6e18925706e5cebaf8b407a9bb79183d"
+      "sha256": "e3dfc1a904a79ce1bd94af157e30c5fce0ee9eb421657ce11a5edca8904c0e05"
     },
     {
       "path": "configs/experiment/supplementary_modality_removal.yaml",
-      "sha256": "a7e87a12d3bb1a2a2e91db1a879e9bb041bbd1332e82d831bec9234ceab67087"
+      "sha256": "16810ec9a93f9770ab615db17732e8a38701e61b6fb20e4fccb4a2c3c4af5a99"
     },
     {
       "path": "configs/experiment/supplementary_raw_proportional_tokenisation.yaml",
-      "sha256": "f7410abdb482d3546a8c0cb197fe2fa20424a02bf376a194b329c895652c076e"
-    },
-    {
-      "path": "configs/experiment/supplementary_reader_agreement.yaml",
-      "sha256": "0533b302a7fba5b645988921f305aaea1a0a0cdadd8b268b50bf9a24ae0f4338"
-    },
-    {
-      "path": "configs/experiment/supplementary_readers.yaml",
-      "sha256": "ce1d4874fe890670729b0c5a8b50549e60ecd43e9d5fd3c95de5ccc9ca315623"
+      "sha256": "5d4ada54844da07f1b15c0fa6964205b2a4a81271728a5e450ec06fed3474572"
     },
     {
       "path": "configs/experiment/supplementary_reliability_agreement_only.yaml",
-      "sha256": "66228d3808696d7c782365cebd86c4429a38fd15eadaa4a131c0f1ddf3b4090d"
+      "sha256": "a709d0e389563f1a1a44903b1cf41c0677d5f38c05dbcec0cfc13a194b146722"
     },
     {
       "path": "configs/experiment/supplementary_reliability_outcome_trained.yaml",
-      "sha256": "9d5f380984e8c8758e4835cd97b69efae8a13826b488ccdc654b7f7b05dfcf6f"
+      "sha256": "21f8cfa52408a8650f36db3e01fdc1a606ee8ab6ca205bbc6cd7d08900f784ee"
     },
     {
       "path": "configs/experiment/supplementary_reliability_reconstruction_only.yaml",
-      "sha256": "0a59a41a25c2ecfe820ce4c70f7e41f740a570254d857ee2bff9416cd184daf5"
+      "sha256": "2b5f314d1d268112297b32765f65e5ef677d3248932fe707dd90907cbacc4256"
     },
     {
       "path": "configs/experiment/supplementary_reliability_uniform.yaml",
-      "sha256": "f5b918c21611e5c8fd7d6b4b17233a8f7052df701ab48f9fcd8997584dfeeda1"
-    },
-    {
-      "path": "configs/experiment/supplementary_silent_mode.yaml",
-      "sha256": "e0c1fb2fb930b6c2935b0b4e2408b065e74bd7e989f7b460cdfb7de5e3df0f8c"
+      "sha256": "2f693f216f3aaa36b8dbacf7fc1b12a5e591d31ac921580399637fead5269380"
     },
     {
       "path": "configs/experiment/supplementary_single_pooled_tokenisation.yaml",
-      "sha256": "dd831bfb426f11e60a6fbf11195cb4014ce4ed310432319679a19cfce42a17c4"
+      "sha256": "498f6e79c59cb4e97102bec772187f7069017e9ea7e6c0e6dffc6198b88d387c"
     },
     {
       "path": "configs/experiment/supplementary_top_two_blocks.yaml",
-      "sha256": "89b3b383a258e2299178bde8d2d1448637e0f763801962459c2429cf849f67ae"
+      "sha256": "6987abae122659d58e9f7326000b7f63d2e3251c9258cc44a801b7fb2bc766d7"
     },
     {
       "path": "configs/experiment/sweep_training_fraction_10.yaml",
-      "sha256": "bc520acc1c27a750e3dd723cc7a1a6a8efd3ee88e052def018782adf2539009b"
+      "sha256": "8988aa1b9f9b10dc7ee65ccb090f7ef8dd28aa9dcab02b1c8ce4c1901a3ed051"
     },
     {
       "path": "configs/experiment/sweep_training_fraction_25.yaml",
-      "sha256": "4801468cdd3ceb0a49b3d5e1dd264c400f5bc3356fa8d923797964a107b3f008"
+      "sha256": "f6bd8d70ecd99d035266371a1ea7e4cb045f9790cf781e31d3d28e456b8b7c89"
     },
     {
       "path": "configs/experiment/sweep_training_fraction_50.yaml",
-      "sha256": "bd33f25f48433a88c8ec2cea97d2a38ff9aa1db42880e5983bd3d6488c7a44cf"
+      "sha256": "bb357f95d85c6d552670d1664f3a3889abbcfc29351239f327c58db9cb0e6fd3"
     },
     {
       "path": "configs/experiment/sweep_training_fraction_75.yaml",
-      "sha256": "d28d7a4a5001861ca09a3f74d9fad8e3fdd2e287727c6a46e6280f8df0270783"
+      "sha256": "c4a74f74c49a1b837547d198235a35da9b1429b089f6baed05d3ab9884159a60"
     },
     {
       "path": "configs/model/fm_morph.yaml",
-      "sha256": "8161e011f42d1dd7db95bc315b0dabfc01e46956a432ba16cbc3c118dcb60915"
+      "sha256": "d074947ec05bf2db9b261c54244777f63b57c580898209d18530734a8353bd8d"
     },
     {
       "path": "configs/train/default.yaml",
@@ -207,7 +199,7 @@
     },
     {
       "path": "dataset_urls.txt",
-      "sha256": "4f688846d0a0a1bf4b34dbc1137ed56025c4950157a61896dc33122625bff7e2"
+      "sha256": "2e0d9fc77ee157c6259a12c20b145f006ba260e9bbfdd94f9c108739f12bffa8"
     },
     {
       "path": "environment.yml",
@@ -223,8 +215,8 @@
     },
     {
       "path": "run_verification.py",
-      "sha256": "c776dcff074400e274d06271e275241b4b4149f7604d03992b0a74f8acc78a7e",
-      "lines": 2054
+      "sha256": "6887efa9e1ffad2e83660885dad8350bca2c91d55cff53106ec6d4374c03c045",
+      "lines": 2115
     },
     {
       "path": "scripts/launch_eval.sh",
@@ -240,7 +232,7 @@
     },
     {
       "path": "scripts/prepare_data.sh",
-      "sha256": "05e37521281747a4060f0c589bc37819a5512513d80ec9b44b5022d8877ba65b"
+      "sha256": "6d320919ea2182877ea102aa58a3fef0f45e513c57dbb55925c07d7f71a8acde"
     },
     {
       "path": "src/fm_morph/__init__.py",
@@ -254,18 +246,18 @@
     },
     {
       "path": "src/fm_morph/cli/evaluate.py",
-      "sha256": "1f1dd82a5db3e13b24e0a495c8bd4e81f30de1f693f67c2ea268696da6973570",
-      "lines": 536
+      "sha256": "9708439818465ac8736b8a6e9414f0cb373438ce746e469503511ca315d79d03",
+      "lines": 482
     },
     {
       "path": "src/fm_morph/cli/pipeline.py",
-      "sha256": "846c46875da5ac5a7a1aae49c2d2fdb8f162455164b66ffa0ccd6fcd130d21e5",
-      "lines": 171
+      "sha256": "1b1d16a8681a02790b6409b57c9b17caf5ee806ac6ccf475cfaa28f4bd4eed12",
+      "lines": 180
     },
     {
       "path": "src/fm_morph/cli/report.py",
-      "sha256": "352a4305ef6d586e803d5a9d33dc3b87f925146f7c8f0b3d4cf34ba69e82497e",
-      "lines": 153
+      "sha256": "ad87dbda66b4cb42b6d30191c6dbff17ec59de00bc0cd84a3019b1ac5f7614c7",
+      "lines": 149
     },
     {
       "path": "src/fm_morph/cli/train.py",
@@ -274,8 +266,8 @@
     },
     {
       "path": "src/fm_morph/data/__init__.py",
-      "sha256": "b0091da2bcee0c54786987efe0418821540bbbc551149f8b50ee8b892e2b4fd5",
-      "lines": 77
+      "sha256": "9ef883e6a07c3a5657c7fdbcf639b615a002cecd8efeec22ad6598a1ed3a2e78",
+      "lines": 99
     },
     {
       "path": "src/fm_morph/data/dataset.py",
@@ -293,14 +285,19 @@
       "lines": 160
     },
     {
+      "path": "src/fm_morph/data/public_cohorts.py",
+      "sha256": "6d36f01b5b11ca0e7fe032a693343170bb7c2adeec6adcfc1aaa8fdbea8229ee",
+      "lines": 624
+    },
+    {
       "path": "src/fm_morph/data/public_resources.py",
-      "sha256": "c7135c8754e551d5eca499fe6fd8cbcb1983ba7fe510511a086ad162e51d5318",
-      "lines": 129
+      "sha256": "260522cfc84b211175a3994ad0e126c3662a24b49198d71778b2785a3db948c7",
+      "lines": 120
     },
     {
       "path": "src/fm_morph/data/schema.py",
-      "sha256": "e2561a60ede836aa6e32e57f4215f3d38ab62f2d6311b549f9c5355dfa4e9c85",
-      "lines": 118
+      "sha256": "268626aec6633b324c0abc18438028b84c57999c21eea16a469971c7a283628a",
+      "lines": 117
     },
     {
       "path": "src/fm_morph/data/splitting.py",
@@ -309,13 +306,13 @@
     },
     {
       "path": "src/fm_morph/data/synthetic.py",
-      "sha256": "bd71b053c241a7bfabc539757bce6f1013ed8c02c8dd776268ccdc4b310aff1e",
-      "lines": 540
+      "sha256": "6dc1ad51207b0526cabb66462a30f230b976ac50cfcf392f0f71ef60f603baa6",
+      "lines": 513
     },
     {
       "path": "src/fm_morph/evaluation/__init__.py",
-      "sha256": "0f6f64293365786c54d7a4c670f1236d018c993dcd42744a0bbc18928ff6cce3",
-      "lines": 76
+      "sha256": "1041f431b505614bb33a69af34069e478a75650d63e70c1eb4ab0d5880fc1d3e",
+      "lines": 72
     },
     {
       "path": "src/fm_morph/evaluation/baselines.py",
@@ -324,7 +321,7 @@
     },
     {
       "path": "src/fm_morph/evaluation/calibration_report.py",
-      "sha256": "a5bb0e2acf4ae0202a3ec7a3c90666356ebe4ef8e973505627827b4df1c94e2e",
+      "sha256": "98b8ea1d0aaa53ca9a2b8d4189a6ce46911fb45cfbaec5db42afdd5ff55579ae",
       "lines": 53
     },
     {
@@ -334,28 +331,23 @@
     },
     {
       "path": "src/fm_morph/evaluation/decision_curve.py",
-      "sha256": "92d787ba96d97c3b955c5ff0d570c94f4b1bad46ab124e819ef532d60fd3b5b1",
+      "sha256": "efb7b1ff6f50418edaae460c07314c0c4fe14dedc3da0dee67e321de5af9756e",
       "lines": 51
     },
     {
       "path": "src/fm_morph/evaluation/ensembling.py",
-      "sha256": "9f6721cd0a3e9f1fcbfd2a674509a3f66ffb74f9bf5b68b7a08b9d3c7307d499",
+      "sha256": "1f3ea22c5cbd673828e9110c6dd6b001ee1af1ed9274229898411e2993da997a",
       "lines": 80
     },
     {
-      "path": "src/fm_morph/evaluation/implementation_study.py",
-      "sha256": "5c65915643701466332ec2d7946a3cd90f23d04e8c9cce2eaf9ccdcd4a43e9a1",
-      "lines": 62
-    },
-    {
       "path": "src/fm_morph/evaluation/operating.py",
-      "sha256": "e2ffdf288714a7b1018cc45aaa5d8338fb7c0d7fb89beadda5a829414c379426",
+      "sha256": "02639a73a9aa7e45c8699e8d921f4e3801d654cab793083b170e0a0fe9a5b511",
       "lines": 83
     },
     {
       "path": "src/fm_morph/evaluation/paper_tables.py",
-      "sha256": "bca5d5937aca19d1aa02328631b58a36cdc96c7fe1fe56478f98ce4b82881d4a",
-      "lines": 258
+      "sha256": "1db0960be6f6352bf1bb015a01326390562a142d26eac5373e152346abaefe1f",
+      "lines": 232
     },
     {
       "path": "src/fm_morph/evaluation/phenotype.py",
@@ -366,11 +358,6 @@
       "path": "src/fm_morph/evaluation/predict.py",
       "sha256": "f136c35365f036cbc5d8134c9e1f1ec5f57744cc63b7a9fcd12fde87a9450158",
       "lines": 106
-    },
-    {
-      "path": "src/fm_morph/evaluation/reader_study.py",
-      "sha256": "3577c9d1ac12df87c495acc7461f8e709a50e44d07800dc23d757846ae361ec2",
-      "lines": 101
     },
     {
       "path": "src/fm_morph/evaluation/reporting.py",
@@ -389,7 +376,7 @@
     },
     {
       "path": "src/fm_morph/evaluation/subgroups.py",
-      "sha256": "1340b12b4b08dd42a20c85ddd147386cc7fd33edf79a08a2500698cde7dca468",
+      "sha256": "c1d7ba9ec0f519bfb844606185b7da6ac675ad33e48b3f64f695dcab9d318552",
       "lines": 99
     },
     {
@@ -434,12 +421,12 @@
     },
     {
       "path": "src/fm_morph/metrics/calibration.py",
-      "sha256": "5e859bef70d214410ea301bd7f0d231c3764ed251fef94666cfcf5be622c6d84",
+      "sha256": "86e2f988528cf55df656cf88e2eceb9c47bea90cb216e2c9fa00970dd34028b9",
       "lines": 95
     },
     {
       "path": "src/fm_morph/metrics/decision.py",
-      "sha256": "f92d4c211eb42fc60e8bccfa68febf2d961314ee17156dd975ac36321255cf72",
+      "sha256": "d7a84b95c629ab4f4d7167a6970fb897af90f7332668d88b3a3a1b08bc264c11",
       "lines": 75
     },
     {
@@ -449,12 +436,12 @@
     },
     {
       "path": "src/fm_morph/metrics/heterogeneity.py",
-      "sha256": "d53e47583d0fde3d56cb42dacfc3e4fcd65adf384607c08fd9fbcc5b193a66e3",
+      "sha256": "9e6a4d279c135a8b4eb970642688b79db3fcc471b0d70f539f3ec962fdba8b43",
       "lines": 56
     },
     {
       "path": "src/fm_morph/metrics/operating.py",
-      "sha256": "229eeaa335dc495e21dda887c29e18a284391d2f2cf9523c8bd0344f462fba8c",
+      "sha256": "5f6f2b176e66c147e2f6536b3cdadb8423b743f5d2c823daed6d29842899a70d",
       "lines": 97
     },
     {
@@ -479,7 +466,7 @@
     },
     {
       "path": "src/fm_morph/models/gated_attention.py",
-      "sha256": "d1f5989b436b8b3486a145831dfe887efc9f84b7106b6c1fefd3d45ad1a3230b",
+      "sha256": "a8fae6a1f9ac492a3f58b1bdf186f3dfb2b4fe3cbfd5941900e3b514b1d94724",
       "lines": 153
     },
     {
@@ -489,7 +476,7 @@
     },
     {
       "path": "src/fm_morph/models/tokenizers.py",
-      "sha256": "a0d8f250a5b3d6720b49f35a9bde569dfb06483e05cd8a01412fa0270a0e90b2",
+      "sha256": "b7ad88d09636a3c72a75cfe62d82317c28a5ae532487a2a2f8843fb239a46a65",
       "lines": 227
     },
     {
@@ -499,8 +486,8 @@
     },
     {
       "path": "src/fm_morph/registry.py",
-      "sha256": "e96af31a9b1b5ef99c9ce3826a4f5a960be06de80c75c5bce98708d74536e3d2",
-      "lines": 600
+      "sha256": "06a4807c020355398b8ca22f5107ceba88818623aff4d9efe1bd423f2ecc43d8",
+      "lines": 551
     },
     {
       "path": "src/fm_morph/training/__init__.py",
@@ -544,7 +531,7 @@
     },
     {
       "path": "src/fm_morph/utils/config.py",
-      "sha256": "3546df5d92234b683750ce8db58b90f93d9412b148092b21cf471bbd44a5e25a",
+      "sha256": "8f573b8a249dcbfb745a2346cde28ff52e60cca634d442c6acf0f9010fa38321",
       "lines": 162
     },
     {
@@ -569,23 +556,23 @@
     },
     {
       "path": "tests/conftest.py",
-      "sha256": "6a1db461b54293446a0bb2c1da3d66d12d5474e7cda9a2d131562eae236422e3",
-      "lines": 118
+      "sha256": "2784548450c2117a7c0e4fac3bd9be4c3e99ee009e34b5e5930bea74739092ac",
+      "lines": 117
     },
     {
       "path": "tests/test_analysis.py",
-      "sha256": "7f9b60887ad7ccdfa25fddb89bf72de9c41553cce13d3148201c518074f68c4d",
-      "lines": 420
+      "sha256": "8787424ba9019687d4ca0a1e4c67a7954aa1f2031a9e52cfa7f20bc31718730b",
+      "lines": 387
     },
     {
       "path": "tests/test_cohort.py",
-      "sha256": "d771337d5a6e4074d95c698845eb60d4d5bf83b1a2ffd791e680f9a1fa1637ec",
-      "lines": 180
+      "sha256": "be9405868d90edfebc492f3fccd04e547b10e4d85dac93cc5c2450c7fd6b740c",
+      "lines": 388
     },
     {
       "path": "tests/test_metrics.py",
-      "sha256": "79daebe726ad052b9418d2bc0f3d3bb36f4335ae91f2f80be9f228403ef9df02",
-      "lines": 266
+      "sha256": "3d4a94e1f79e2f5c9b9215e748c0ac07ed286d380f980c48a0ad8614cfedc988",
+      "lines": 258
     },
     {
       "path": "tests/test_model.py",
@@ -599,9 +586,9 @@
     },
     {
       "path": "verification_report.json",
-      "sha256": "16d08e7eb051b258ccda8a51af3b3458bc9ae7e8521204d10e7e382e8bb84f94"
+      "sha256": "69569a097aa83a028b64e620f0d5c3563e8e2c2b155639a4b60ed1d6532b1c7b"
     }
   ],
-  "python_files": 72,
-  "python_lines": 11458
+  "python_files": 71,
+  "python_lines": 12003
 }

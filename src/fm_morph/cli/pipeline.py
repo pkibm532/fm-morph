@@ -48,20 +48,32 @@ class PreparedCohorts:
 
 
 def build_cohorts(config: ExperimentConfig) -> dict[str, Cohort]:
-    """Generate the testbed cohorts at the configured sizes."""
-    parameters = SyntheticCohortParameters(
-        seed=config.seed,
-        retrospective_patients=config.data.synthetic_patients,
-        prospective_patients=config.data.prospective_patients,
-        external_patients=config.data.external_patients,
-        genes=config.data.expression_genes,
-        driver_genes=config.data.driver_genes,
-        copy_number_segments=config.data.copy_number_segments,
-        copy_number_states=config.data.copy_number_states,
-        methylation_probes=config.data.methylation_probes,
-        deconvolution_features=config.data.deconvolution_features,
-    )
-    cohorts = generate_cohort(parameters)
+    """Load the configured cohorts: derived public data or the synthetic testbed."""
+    if config.data.cohort_source == "public":
+        if not config.data.derived_dir:
+            raise ValueError(
+                "data.cohort_source=public requires data.derived_dir pointing at the "
+                "derived feature matrices and labels written by "
+                "data.public_cohorts.write_derived_cohorts"
+            )
+        from fm_morph.data.public_cohorts import read_derived_cohorts
+
+        cohorts = read_derived_cohorts(pathlib.Path(config.data.derived_dir))
+    elif config.data.cohort_source == "synthetic":
+        parameters = SyntheticCohortParameters(
+            seed=config.seed,
+            retrospective_patients=config.data.synthetic_patients,
+            external_patients=config.data.external_patients,
+            genes=config.data.expression_genes,
+            driver_genes=config.data.driver_genes,
+            copy_number_segments=config.data.copy_number_segments,
+            copy_number_states=config.data.copy_number_states,
+            methylation_probes=config.data.methylation_probes,
+            deconvolution_features=config.data.deconvolution_features,
+        )
+        cohorts = generate_cohort(parameters)
+    else:
+        raise ValueError(f"unknown cohort_source {config.data.cohort_source!r}")
     if config.data.drop_modalities:
         cohorts = {
             name: drop_modality(cohort, config.data.drop_modalities)
@@ -108,9 +120,6 @@ def prepare(config: ExperimentConfig, device: str = "cpu") -> PreparedCohorts:
         ),
         "retrospective_test": build_loaders(
             portions["retrospective_test"], statistics, widths, config.train.batch_size, False
-        ),
-        "prospective": build_loaders(
-            cohorts["prospective"], statistics, widths, config.train.batch_size, False
         ),
         "independent_external": build_loaders(
             cohorts["external"], statistics, widths, config.train.batch_size, False

@@ -1,4 +1,4 @@
-# Table S4: equal_tokens_per_layer.
+# Table 11: equal_tokens_per_layer.
 name: supplementary_equal_tokens_tokenisation
 seed: 20260101
 device: auto

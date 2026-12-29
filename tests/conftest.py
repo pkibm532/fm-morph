@@ -33,7 +33,6 @@ def parameter_set() -> SyntheticCohortParameters:
     return SyntheticCohortParameters(
         seed=11,
         retrospective_patients=240,
-        prospective_patients=60,
         external_patients=80,
         genes=48,
         driver_genes=32,

@@ -16,10 +16,22 @@ from fm_morph.data.preprocessing import (
     transform_record,
     variance_stabilise,
 )
+from fm_morph.data.public_cohorts import (
+    CURATION_NOTES,
+    SOURCE_ACCESSIONS,
+    SOURCE_COLLECTIONS,
+    CuratedRecord,
+    assemble_public_cohort,
+    classify_outcome,
+    collection_totals,
+    is_eligible,
+    primary_refractory_label,
+    read_derived_cohorts,
+    write_derived_cohorts,
+)
 from fm_morph.data.public_resources import (
     PUBLIC_RESOURCES,
     ResourceDescriptor,
-    cell_line_provenance,
     cross_omic_consistency,
 )
 from fm_morph.data.schema import Cohort, PatientRecord, raw_dimensions
@@ -40,10 +52,14 @@ from fm_morph.data.synthetic import (
 )
 
 __all__ = [
+    "CURATION_NOTES",
     "MARKER_BLOCKS",
     "PROGRAMME_MARKERS",
     "PUBLIC_RESOURCES",
+    "SOURCE_ACCESSIONS",
+    "SOURCE_COLLECTIONS",
     "Cohort",
+    "CuratedRecord",
     "ModalityBatch",
     "MultiOmicsDataset",
     "PatientRecord",
@@ -51,19 +67,24 @@ __all__ = [
     "ResourceDescriptor",
     "SplitAssignment",
     "SyntheticCohortParameters",
+    "assemble_public_cohort",
     "calibrate_latent_correlation",
-    "cell_line_provenance",
+    "classify_outcome",
     "collate_records",
+    "collection_totals",
     "cross_omic_consistency",
     "feature_widths",
     "fit_preprocessing",
     "generate_cohort",
+    "is_eligible",
     "largest_remainder",
     "leakage_report",
     "phenotype_mask",
     "phenotype_prevalence_from_latent",
+    "primary_refractory_label",
     "programme_scores",
     "raw_dimensions",
+    "read_derived_cohorts",
     "record_tensor",
     "site_index",
     "split_cohort",
@@ -73,4 +94,5 @@ __all__ = [
     "transform_layer",
     "transform_record",
     "variance_stabilise",
+    "write_derived_cohorts",
 ]

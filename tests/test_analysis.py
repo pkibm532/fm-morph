@@ -18,7 +18,6 @@ from fm_morph.evaluation.baselines import (
 from fm_morph.evaluation.calibration_report import calibration_diagnostics
 from fm_morph.evaluation.cost import parity_assessment, trainable_fraction
 from fm_morph.evaluation.ensembling import ensemble_summary, run_dispersion
-from fm_morph.evaluation.implementation_study import silent_mode_metrics, turnaround_from_series
 from fm_morph.evaluation.operating import apply_frozen_point, freeze_operating_point
 from fm_morph.evaluation.phenotype import (
     combined_phenotype_prevalence,
@@ -26,7 +25,6 @@ from fm_morph.evaluation.phenotype import (
     regimen_invariance,
     stratum_table,
 )
-from fm_morph.evaluation.reader_study import cohens_kappa, pooled_reader_agreement, reader_study
 from fm_morph.evaluation.robustness import (
     degrade_measurements,
     drop_modality,
@@ -171,10 +169,7 @@ def test_registry_cohort_partitions_sum() -> None:
         + registry.RETROSPECTIVE_TEST_PATIENTS
         == registry.RETROSPECTIVE_PATIENTS
     )
-    assert (
-        registry.PROSPECTIVE_PATIENTS + registry.EXTERNAL_PATIENTS + registry.RETROSPECTIVE_PATIENTS
-        == 6564
-    )
+    assert registry.EXTERNAL_PATIENTS + registry.RETROSPECTIVE_PATIENTS == 5796
     assert sum(registry.REGIMEN_STRATUM_PATIENTS.values()) == registry.RETROSPECTIVE_PATIENTS
     assert sum(registry.STRATUM_PATIENTS.values()) == registry.RETROSPECTIVE_PATIENTS
     assert sum(site.patients for site in registry.SITES) == registry.RETROSPECTIVE_PATIENTS
@@ -207,7 +202,7 @@ def test_cost_reductions_match_table_five() -> None:
     assert reductions["parameter_reduction"] == pytest.approx(6.4, abs=0.02)
 
 
-def test_tokenisation_totals_match_table_s4() -> None:
+def test_tokenisation_totals_match_table_11() -> None:
     totals = paper_tables.tokenisation_totals()
     assert totals["raw_proportional"] == totals["reported_raw_proportional"]
     assert totals["equal_tokens"] == totals["reported_equal_tokens"]
@@ -216,7 +211,7 @@ def test_tokenisation_totals_match_table_s4() -> None:
 
 
 def test_phenotype_prevalence_and_stratum_share_are_inconsistent_in_the_manuscript() -> None:
-    """Table S13's combined prevalence and Table S14's stratum share cannot agree."""
+    """Table 20's combined prevalence and Table 21's stratum share cannot agree."""
     consistency = paper_tables.phenotype_prevalence_consistency()
     assert consistency["difference"] > 0.05
     assert consistency["combined_prevalence"] > consistency["stratum_share"]
@@ -268,34 +263,6 @@ def test_combined_features_stack_clinical_and_molecular(
     combined = combined_features(cohorts["external"].records, statistics)  # type: ignore[arg-type]
     assert combined.shape[0] == len(cohorts["external"])
     assert combined.shape[1] > 2 * len(registry.MODALITIES)
-
-
-def test_reader_study_and_kappa() -> None:
-    rng = np.random.default_rng(0)
-    labels = (rng.random(120) < 0.35).astype(float)
-    readers = [np.clip(0.3 + 0.4 * labels + rng.normal(0, 0.2, 120), 0, 1) for _ in range(3)]
-    model = np.clip(0.2 + 0.5 * labels + rng.normal(0, 0.15, 120), 0, 1)
-    sites = np.asarray(["A"] * 60 + ["B"] * 60, dtype=object)
-    study = reader_study(labels, readers, model, sites)
-    assert study["model_alone_auroc"] >= study["clinician_alone_auroc"] - 0.2
-    kappa = cohens_kappa(np.asarray([1, 0, 1, 1]), np.asarray([1, 1, 1, 1]))
-    assert -1.0 <= kappa <= 1.0
-    agreement = pooled_reader_agreement([(values >= 0.5).astype(int) for values in readers])
-    assert -1.0 <= agreement["kappa"] <= 1.0
-
-
-def test_silent_mode_metrics_reproduce_table_s15() -> None:
-    metrics = silent_mode_metrics()
-    assert metrics["adoption_rate"] == pytest.approx(725 / 768, rel=1e-9)
-    assert metrics["retrieval_rate"] == pytest.approx(412 / 578, rel=1e-9)
-    assert metrics["decision_relevant_rate"] == pytest.approx(263 / 412, rel=1e-9)
-    assert metrics["turnaround_change_days"] == pytest.approx(-0.5, abs=1e-9)
-    assert metrics["escalation_rate"] == pytest.approx(47 / 49, rel=1e-9)
-
-
-def test_turnaround_from_series() -> None:
-    report = turnaround_from_series([3.0, 3.4, 4.0], [2.5, 2.9, 3.5])
-    assert report["median_change"] < 0.0
 
 
 def test_nested_fraction_cohort_is_nested_and_stratified(portions: dict[str, Cohort]) -> None:

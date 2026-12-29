@@ -128,10 +128,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             {k: float(v) for k, v in paper_tables.calibration_slope_criterion().items()},
         ),
         render_mapping(
-            "residual: operating-point prevalence",
-            dict(paper_tables.operating_point_implied_prevalence()),
-        ),
-        render_mapping(
             "residual: phenotype prevalence",
             dict(paper_tables.phenotype_prevalence_consistency()),
         ),

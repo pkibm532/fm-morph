@@ -1,10 +1,10 @@
-"""Between-centre heterogeneity and dispersion.
+"""Between-collection heterogeneity and dispersion.
 
-The multi-centre consistency summary of Table 6 reports the spread of the
-site-level areas and the share of variance attributable to between-site
+The source-collection consistency summary of Table 6 reports the spread of the
+source-level areas and the share of variance attributable to between-source
 heterogeneity.
 
-Ref: Sec. 2.4 and Table 6.
+Ref: Sec. 2.3 and Table 6.
 """
 
 from __future__ import annotations

@@ -1,13 +1,18 @@
-Resolved links for the external resources this project reads.
+Resolved links and contributed record counts for the public resources this project reads.
 
-Each URL below was fetched during the verification pass, and the payload served was
-compared with the resource the manuscript describes. A link is listed only when it
-answered and its content matched. Links that did not answer, or whose payload did
-not match the resource, are recorded in the final section with the reason they are
-absent rather than being guessed at.
+The study is a retrospective secondary analysis of publicly available, openly
+accessible, de-identified data with no access restrictions. Every public source
+collection is listed below with its contributing accessions and record counts,
+as reported in the manuscript Data Availability statement, Table 1 and Table 23.
+The same registry is encoded in src/fm_morph/data/public_cohorts.py so the code
+and this file can be cross-checked.
+
+A link is listed only when it answered during the verification pass and its
+payload matched the resource the manuscript describes. Endpoints that did not
+answer are recorded in the final section with the reason rather than guessed at.
 
 -------------------------------------------------------------------------------
-Public resources
+Public resources (portals)
 -------------------------------------------------------------------------------
 
 The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma collection (TCGA-KIRC)
@@ -27,42 +32,156 @@ The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma collection (TCGA-KIRC)
                    the payload is the collection the manuscript names
     Content match  the disease and primary site match the clear-cell renal cell
                    carcinoma resource of the Data and Code Availability
-                   statement. It supplies derived gene-level matrices only and
-                   contributes to no primary clinical outcome. The live case
-                   count is 537 against the 530 the manuscript reports, and the
-                   difference is recorded rather than smoothed over.
-    Used for       data/public_resources.py:cross_omic_consistency, which
-                   correlates driver-panel burden against the programme scores
-                   of an independent cohort. scripts/prepare_data.sh writes the
-                   descriptors to resources/fm_morph/manifest.json; no payload
-                   is downloaded or redistributed by this repository.
-
--------------------------------------------------------------------------------
-
--------------------------------------------------------------------------------
-Additional public data resources named in the manuscript Data Availability
--------------------------------------------------------------------------------
+                   statements; the live case count is 537 against the 530 the
+                   manuscript reports and the difference is recorded rather than
+                   smoothed over
+    Contributed    Collection 1: 530 tumours
+    Used for       data/public_resources.py:cross_omic_consistency and the
+                   Collection 1 feature matrices assembled by
+                   data/public_cohorts.py
 
 Clinical Proteomic Tumor Analysis Consortium clear-cell collection (CPTAC-CCRCC)
     Landing page   https://www.cancerimagingarchive.net/collection/cptac-ccrcc/
-    Access         open public release; 110 tumours; cross-omic consistency check
+    Access         open public release; 110 tumours
+    Contributed    Collection 1: 110 tumours
+    Used for       cross-omic consistency checking and Collection 1 features
+
 ICGC RECA-EU
     Portal         https://platform.icgc-argo.org/
-Gene Expression Omnibus (GEO)
-    Portal         https://www.ncbi.nlm.nih.gov/geo/
-    Series used    GSE73731, GSE53757, GSE40435, GSE17895, GSE65615, GSE46699,
-                   GSE66272, GSE6344, GSE53000, GSE105261, GSE15641, GSE36895,
-                   GSE85258, GSE4125 (external sources F, G and H) and the
-                   additional open series contributing to Collection 1
-ArrayExpress
-    Portal         https://www.ebi.ac.uk/arrayexpress/
-    Series used    E-MTAB-1980 (external source H)
+    Contributed    Collection 2 (with cBioPortal studies): 1,108 records
+
 cBioPortal
     Portal         https://www.cbioportal.org/
+    Contributed    Collection 2 (with ICGC RECA-EU): 1,108 records
+
+Gene Expression Omnibus (GEO)
+    Portal         https://www.ncbi.nlm.nih.gov/geo/
+    Contributed    Collection 1 (additional open series) and Collection 3, plus
+                   External sources F, G and H (see counts below)
+
+ArrayExpress
+    Portal         https://www.ebi.ac.uk/arrayexpress/
+    Contributed    Collection 4 (823 records) and External source H
+                   (E-MTAB-1980, 101 records)
+
 JAVELIN Renal 101 published supplementary transcriptomes
-    Access         published supplementary files of the trial (Collection 5)
+    Access         published supplementary files of the trial
+    Contributed    Collection 5: 442 patients from the combination arm
+
+Other eligible first-line combination trials
+    Access         published supplementary transcriptomes
+    Contributed    Collection 5: 108 records
+
 The Cancer Cell Line Encyclopedia / Dependency Map (CCLE / DepMap)
     Portal         https://depmap.org/portal/
+    Role           public cell-line expression reference only; not used for
+                   model training or evaluation
+
+-------------------------------------------------------------------------------
+Public source collections and contributed record counts
+-------------------------------------------------------------------------------
+
+Collection 1 (TCGA-KIRC, CPTAC-CCRCC and additional open ccRCC series) - 1,284 records
+    TCGA-KIRC 530
+    CPTAC-CCRCC 110
+    GSE22541 68
+    GSE68417 14
+    GSE105288 35
+    GSE11151 24
+    GSE19949 24
+    GSE86095 83
+    GSE76207 59
+    GSE781 24
+    GSE14994 90
+    GSE95239 48
+    GSE11024 79
+    GSE14762 10
+    GSE2109 86
+    Total: 530 + 110 + 68 + 14 + 35 + 24 + 24 + 83 + 59 + 24 + 90 + 48 + 79 + 10 + 86 = 1,284
+
+Collection 2 (ICGC RECA-EU and cBioPortal clear-cell renal studies) - 1,108 records
+    Per-accession split is not itemised in the manuscript; the collection total
+    is 1,108.
+
+Collection 3 (GEO ccRCC series) - 947 records
+    Per-accession split is not itemised in the manuscript; the collection total
+    is 947.
+
+Collection 4 (ArrayExpress ccRCC series) - 823 records
+    Per-accession split is not itemised in the manuscript; the collection total
+    is 823.
+
+Collection 5 (published supplementary transcriptomes of eligible first-line
+combination trials) - 550 records
+    JAVELIN Renal 101 combination arm 442
+    Other eligible first-line combination trials 108
+    Total: 442 + 108 = 550
+
+Retrospective supporting cohort total: 1,284 + 1,108 + 947 + 823 + 550 = 4,712
+    Development 3,298; internal validation 706; retrospective test 708.
+
+Independent external cohort: 1,084 records over three disjoint open sources
+External source F - 402 records
+    GSE73731 265
+    GSE53757 72
+    GSE40435 65
+    Total: 265 + 72 + 65 = 402
+External source G - 371 records
+    GSE17895 138
+    GSE65615 122
+    GSE46699 65
+    GSE66272 26
+    GSE6344 20
+    Total: 138 + 122 + 65 + 26 + 20 = 371
+External source H - 311 records
+    E-MTAB-1980 101
+    GSE53000 9 (9 patients despite 54 sampled tumour regions)
+    GSE105261 44
+    GSE15641 32
+    GSE36895 29
+    GSE85258 28
+    GSE4125 23
+    GSE29609 39
+    GSE12606 6
+    Total: 101 + 9 + 44 + 32 + 29 + 28 + 23 + 39 + 6 = 311
+
+External cohort total: 402 + 371 + 311 = 1,084.
+
+-------------------------------------------------------------------------------
+Curation notes on the public source list
+-------------------------------------------------------------------------------
+
+These notes record how the source accessions were reconciled when sample counts
+and patient counts or repository hierarchies differ; the loader in
+src/fm_morph/data/public_cohorts.py carries the same notes.
+
+GSE105288 / GSE105261
+    SuperSeries and SubSeries pair: GSE105288 is counted in Collection 1 (35)
+    and GSE105261 in External source H (44). The loader deduplicates on
+    patient/sample accession so a record cannot enter both cohorts.
+
+GSE76207
+    The series reports samples; the contributed count is 59 patients (one record
+    per patient), not the raw sample count.
+
+GSE85258
+    Primary and metastatic samples from paired patients contribute one record
+    per patient (28).
+
+GSE11024
+    Mixed renal tumour histologies; only eligible clear-cell tumours contribute
+    records (79).
+
+GSE2109
+    Pan-cancer series; only eligible clear-cell renal records contribute (86).
+
+GSE53000
+    Nine patients despite 54 sampled tumour regions; counted per patient.
+
+JAVELIN Renal 101
+    Only the 442 combination-arm patients are counted; the remaining 108
+    Collection 5 records come from published supplementary transcriptomes of
+    other eligible first-line combination trials.
 
 -------------------------------------------------------------------------------
 Resources that are not listed, and why
@@ -71,31 +190,29 @@ Resources that are not listed, and why
 The retrospective supporting cohort (4,712 records: 3,298 development, 706
 internal validation and 708 retrospective test) and the independent external
 cohort (1,084 records) are assembled exclusively from publicly available,
-openly accessible data with no access restrictions; no private or
-institution-held patient records and no prospective or silent-mode records
-were used. The source collections are TCGA-KIRC, CPTAC-CCRCC, ICGC RECA-EU,
-public GEO and ArrayExpress ccRCC series, cBioPortal RCC studies and the
-published supplementary transcriptomes of JAVELIN Renal 101, with accession
-numbers and contributed record counts listed in the manuscript Data
-Availability statement and Table 6. A schema-compatible synthetic generator
-(src/fm_morph/data/synthetic.py) is retained only as a smoke and verification
-testbed and supplies no reported cohort-level endpoint.
+openly accessible, de-identified data with no access restrictions. The source
+collections are TCGA-KIRC, CPTAC-CCRCC, ICGC RECA-EU, public GEO and
+ArrayExpress ccRCC series, cBioPortal RCC studies and the published
+supplementary transcriptomes of eligible first-line combination trials, with
+accession numbers and contributed record counts listed above and in the
+manuscript Data Availability statement and Table 1. A schema-compatible
+testbed generator (src/fm_morph/data/synthetic.py) supplies no reported
+cohort-level endpoint.
 
 The Clinical Proteomic Tumor Analysis Consortium clear-cell collection
 (CPTAC-CCRCC), landing page https://www.cancerimagingarchive.net/collection/cptac-ccrcc/,
 is named in the Data and Code Availability statement. The landing page did not
-answer during the verification pass (no response after redirect), so the link is
-omitted rather than asserted. The loader path is implemented in
-data/public_resources.py and is exercised on a supplied matrix; no payload was
-retrieved.
+answer during the verification pass (no response after redirect), so the link
+is omitted rather than asserted. The loader path is implemented in
+data/public_resources.py and data/public_cohorts.py and is exercised on a
+supplied matrix; no payload was retrieved.
 
 The Cancer Cell Line Encyclopedia with the Dependency Map (CCLE / DepMap),
 landing page https://depmap.org/portal/data_page/?tab=allData, is named in the
 Data and Code Availability statement. The endpoint answered 200 during the
 verification pass but served a bot-verification interstitial rather than a
 dataset document, so the payload did not match the resource and the link is
-omitted. Cell-line repository identifiers are carried in the registry instead
-(src/fm_morph/registry.py, CELL_LINES).
+omitted.
 
 The transcriptome foundation checkpoint. The manuscript states that backbone
 weights come from the publicly available checkpoint of the base model. The

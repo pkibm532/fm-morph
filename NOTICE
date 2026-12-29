@@ -42,14 +42,14 @@ every bundled dependency stays visible.
 11. mypy. MIT License. https://github.com/python/mypy
 
 12. The retrospective supporting cohort and the independent external cohort
-    described in the manuscript are assembled from publicly available,
-    openly accessible data with no access restrictions (TCGA-KIRC, CPTAC-CCRCC,
-    ICGC RECA-EU, public GEO and ArrayExpress series, cBioPortal studies and
-    JAVELIN Renal 101 supplementary transcriptomes). Accession numbers and
-    contributed record counts are listed in the manuscript Data Availability
-    statement and Table 6. No private patient records, no prospective or
-    silent-mode cohort and no wet-laboratory material are included in or
-    distributed with this repository.
+    described in the manuscript are assembled exclusively from publicly
+    available, openly accessible data with no access restrictions (TCGA-KIRC,
+    CPTAC-CCRCC, ICGC RECA-EU, public GEO and ArrayExpress series, cBioPortal
+    studies and published supplementary transcriptomes of eligible first-line
+    combination trials). Accession numbers, contributed record counts and
+    curation notes are listed in dataset_urls.txt and in the manuscript Data
+    Availability statement (Tables 1 and 23). This repository redistributes no
+    patient-level records, derived matrices or third-party payloads.
 
 Third-party names, dataset titles, DOIs and package names are the property of
 their issuing bodies. The licences of the external resources govern any use of

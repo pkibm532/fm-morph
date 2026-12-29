@@ -5,7 +5,7 @@ recalibration of the observed outcome on the model log-odds, the Brier score,
 the Brier skill score against a reference strategy and the expected calibration
 error over ten equal-count bins.
 
-Ref: Sec. 4.10 and Table S10.
+Ref: Sec. 4.10 and Table 17.
 """
 
 from __future__ import annotations

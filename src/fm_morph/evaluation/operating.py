@@ -1,7 +1,7 @@
 """Operating-point selection and application.
 
 The primary operating point maximises the Youden index on the internal
-validation split and is frozen before the prospective and external cohorts are
+validation split and is frozen before the independent external cohort is
 scored. The harm-aware alternative, which prices a false negative above a false
 positive, is reported beside it.
 

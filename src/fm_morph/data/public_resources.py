@@ -1,10 +1,13 @@
-"""Public resources the study cross-checks against.
+"""Public resources the study is assembled from and cross-checks against.
 
-The three resources below are used for cross-omic consistency checking and for
-the cell-line provenance of the mechanistic arm; none of them supplies the
-primary clinical outcome, which comes from the private multi-centre cohort.
+The retrospective supporting cohort and the independent external cohort are
+assembled from the public repositories and published supplementary datasets
+listed in data/public_cohorts.py and dataset_urls.txt. The three resources below
+carry the cross-omic consistency check, the CPTAC contribution to the first
+source collection and the public cell-line expression reference; none of them
+is a restricted or institution-held resource.
 
-Ref: Sec. 4.13 and the Data and Code Availability statement.
+Ref: Sec. 4.3, Sec. 4.5 and the Data and Code Availability statements.
 """
 
 from __future__ import annotations
@@ -35,7 +38,7 @@ PUBLIC_RESOURCES: tuple[ResourceDescriptor, ...] = (
         title="The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma (TCGA-KIRC)",
         landing_page="https://portal.gdc.cancer.gov/projects/TCGA-KIRC",
         licence="NIH Genomic Data Sharing policy; open tier for gene-level matrices",
-        role="cross-omic consistency checking of gene-level matrices distributed as derived features only",
+        role="open repository contributing derived gene-level matrices to Collection 1 and the cross-omic consistency check",
         access="open tier; no registration required for the derived gene-level matrices",
     ),
     ResourceDescriptor(
@@ -43,15 +46,15 @@ PUBLIC_RESOURCES: tuple[ResourceDescriptor, ...] = (
         title="Clinical Proteomic Tumor Analysis Consortium clear-cell collection (CPTAC-CCRCC)",
         landing_page="https://www.cancerimagingarchive.net/collection/cptac-ccrcc/",
         licence="TCIA data usage policy",
-        role="cross-omic consistency checking of an independent clear-cell cohort",
-        access="public release of the Phase 3 cohort; no primary clinical outcome is drawn from it",
+        role="open repository contributing derived feature matrices to Collection 1 and the cross-omic consistency check",
+        access="public release of the Phase 3 cohort",
     ),
     ResourceDescriptor(
         key="depmap",
         title="Cancer Cell Line Encyclopedia with the Dependency Map (CCLE / DepMap)",
         landing_page="https://depmap.org/portal/data_page/?tab=allData",
         licence="DepMap data is released for research use; see the portal terms",
-        role="commercial cell-line provenance for the mechanistic arm",
+        role="public cell-line expression reference only; not used for model training or evaluation",
         access="open public release",
     ),
 )
@@ -114,15 +117,3 @@ def write_resource_manifest(path: pathlib.Path, note: str) -> dict[str, object]:
     manifest = resource_manifest(note)
     write_json_atomic(path, manifest)
     return manifest
-
-
-def cell_line_provenance() -> dict[str, dict[str, str]]:
-    """Cell-line repository identifiers of the mechanistic arm, Table S19."""
-    return {
-        name: {
-            "repository_identifier": identifier,
-            "configuration": configuration,
-            "phenotype": phenotype,
-        }
-        for name, identifier, configuration, phenotype in registry.CELL_LINES
-    }

@@ -194,14 +194,6 @@ def test_implied_prevalence_inverts_both_definitions() -> None:
     assert implied["from_npv"] == pytest.approx(0.31073, abs=1e-4)
 
 
-def test_prevalence_reported_for_the_prospective_arm_disagrees_with_the_operating_point() -> None:
-    """The reported PPV and NPV imply a higher prevalence than the arm reports."""
-    implied = implied_prevalence(0.711, 0.842, 0.667, 0.866)
-    reported = 182 / 768
-    assert implied["from_ppv"] > reported + 0.05
-    assert implied["from_npv"] > reported + 0.05
-
-
 def test_stratified_bootstrap_preserves_site_sizes() -> None:
     sites = np.asarray(["A"] * 40 + ["B"] * 60, dtype=object)
     draws = stratified_bootstrap_indices(sites, 5, seed=0)

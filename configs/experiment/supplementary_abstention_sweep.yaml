@@ -1,4 +1,4 @@
-# Table S6: abstention-threshold sensitivity sweep.
+# Table 13: abstention-threshold sensitivity sweep.
 name: supplementary_abstention_sweep
 seed: 20260101
 device: auto

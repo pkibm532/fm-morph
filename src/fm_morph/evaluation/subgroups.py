@@ -5,7 +5,7 @@ differentiation, metastatic-site count, prior nephrectomy, site and region. The
 error slices identify where harm concentrates and motivate the harm-aware
 operating point.
 
-Ref: Sec. 2.8, Sec. 4.11, Table S11.
+Ref: Sec. 2.6, Sec. 4.11, Table 18.
 """
 
 from __future__ import annotations

@@ -6,7 +6,7 @@ attention weights, and its contribution can be driven to zero. The query comes
 from the patient-level context vector and the keys and values from the gated
 tokens.
 
-Ref: Sec. 4.6, Algorithm 1 lines 10-13 and Table S3.
+Ref: Sec. 4.6, Algorithm 1 lines 10-13 and Table 10.
 """
 
 from __future__ import annotations

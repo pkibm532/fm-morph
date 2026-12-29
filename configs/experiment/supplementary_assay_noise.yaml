@@ -1,4 +1,4 @@
-# Table S9: assay noise, coverage and platform sweep.
+# Table 16: assay noise, coverage and platform sweep.
 name: supplementary_assay_noise
 seed: 20260101
 device: auto

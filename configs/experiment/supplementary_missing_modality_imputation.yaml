@@ -1,4 +1,4 @@
-# Table S8: observed-set use against imputation.
+# Table 15: observed-set use against imputation.
 name: supplementary_missing_modality_imputation
 seed: 20260101
 device: auto

@@ -4,7 +4,7 @@ Every record carries the five molecular layers of Sec. 4.3, the outcome of
 Sec. 4.2 and the clinical descriptors the subgroup analyses stratify on
 (Sec. 4.10).
 
-Ref: Sec. 4.1-4.3, Tables 1, 6 and S11.
+Ref: Sec. 4.1-4.3, Tables 1, 6 and 18.
 """
 
 from __future__ import annotations
@@ -17,7 +17,6 @@ from fm_morph import registry
 
 COHORTS: tuple[str, ...] = (
     "retrospective",
-    "prospective",
     "external",
 )
 

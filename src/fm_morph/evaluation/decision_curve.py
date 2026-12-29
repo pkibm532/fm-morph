@@ -1,6 +1,6 @@
-"""Decision-curve table across the models and thresholds of Table S10.
+"""Decision-curve table across the models and thresholds of Table 17.
 
-Ref: Sec. 4.10 and Table S10.
+Ref: Sec. 4.10 and Table 17.
 """
 
 from __future__ import annotations

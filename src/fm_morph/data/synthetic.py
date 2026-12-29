@@ -1,15 +1,18 @@
-"""Schema-compatible cohort generator.
+"""Schema-compatible cohort generator for the testbed.
 
-The study cohort is a private multi-centre clinical resource and is not
-distributed, so the mechanisms of Sec. 4.4-4.7 run here on a generator whose
-joint latent structure is known in closed form. The generator holds the
-declared marginals exactly: site sizes and event counts of Table 1, the
-regimen-stratum sizes of Table S16, the modality availability of Table 1 and
-the programme effect sizes of Table S13. The stratified phenotype quantities
-of Tables S13 and S14 are computed and reported as measured; they are not
-matched, and the reason is recorded in the deviation log.
+The study is a retrospective secondary analysis of publicly available data.
+The real cohorts are assembled from the public repositories and published
+supplementary datasets listed in ``data/public_cohorts.py``; this generator
+provides a schema-compatible testbed whose joint latent structure is known in
+closed form so that the mechanisms of Sec. 4.4-4.7 run without redistributing
+patient-level records. The generator holds the declared marginals exactly:
+source-collection sizes and event counts of Table 1, the regimen-stratum sizes
+of Table 22, the modality availability of Table 1 and the programme effect
+sizes of Table 20. The stratified phenotype quantities of Tables 20 and 21 are
+computed and reported as measured; they are not matched, and the reason is
+recorded in the deviation log.
 
-Ref: Sec. 2.1, Tables 1, S13, S14, S16.
+Ref: Sec. 2.1, Tables 1, 20, 21 and 22.
 
 The generator is a testbed. No cohort-level endpoint of the manuscript is
 reported from it.
@@ -43,7 +46,6 @@ class SyntheticCohortParameters:
 
     seed: int = 20260101
     retrospective_patients: int = registry.RETROSPECTIVE_PATIENTS
-    prospective_patients: int = registry.PROSPECTIVE_PATIENTS
     external_patients: int = registry.EXTERNAL_PATIENTS
     genes: int = 480
     driver_genes: int = 450
@@ -394,7 +396,7 @@ def phenotype_mask(latent: _CohortLatent) -> np.ndarray:
 
 
 def stratum_event_rate_from_latent(latent: _CohortLatent) -> float:
-    """Event rate of the myeloid-high, angiogenic-low stratum of Table S14."""
+    """Event rate of the myeloid-high, angiogenic-low stratum of Table 21."""
     member = phenotype_mask(latent)
     if not member.any():
         return 0.0
@@ -404,7 +406,7 @@ def stratum_event_rate_from_latent(latent: _CohortLatent) -> float:
 def phenotype_prevalence_from_latent(latent: _CohortLatent) -> tuple[float, float]:
     """Combined-phenotype prevalence in refractory and control records.
 
-    Ref: Table S13, "Combined phenotype prevalence".
+    Ref: Table 20, "Combined phenotype prevalence".
     """
     member = phenotype_mask(latent)
     events = latent.label == 1
@@ -417,11 +419,11 @@ def phenotype_prevalence_from_latent(latent: _CohortLatent) -> tuple[float, floa
 def calibrate_latent_correlation(parameters: SyntheticCohortParameters | None = None) -> float:
     """Return the latent correlation the generator is run with.
 
-    The programme effect sizes of Table S13 are held exactly, so the correlation
+    The programme effect sizes of Table 20 are held exactly, so the correlation
     between the angiogenic and myeloid latents is the only free structural
     parameter. It is a declared engineering default rather than a value fitted
-    to a reported stratum, because the Table S14 stratum sizes and event rates
-    cannot be reproduced simultaneously with the Table S13 effect sizes under
+    to a reported stratum, because the Table 21 stratum sizes and event rates
+    cannot be reproduced simultaneously with the Table 20 effect sizes under
     median dichotomisation (the arithmetic is recorded in the deviation log).
     """
     params = parameters or SyntheticCohortParameters()
@@ -442,7 +444,7 @@ def _scaled_events(
 def generate_cohort(
     parameters: SyntheticCohortParameters | None = None, correlation: float | None = None
 ) -> dict[str, schema.Cohort]:
-    """Generate the retrospective, prospective and external testbed cohorts."""
+    """Generate the retrospective and independent external testbed cohorts."""
     params = parameters or SyntheticCohortParameters()
     resolved = correlation if correlation is not None else calibrate_latent_correlation(params)
 
@@ -468,35 +470,6 @@ def generate_cohort(
             site,
             retrospective_events,
             registry.REGIMEN_STRATUM_PATIENTS,
-            resolved,
-            params.shift_iterations,
-        ),
-        params,
-    )
-
-    rng = np.random.default_rng(params.seed + 17)
-    prospective_site, prospective_region = _site_layout(
-        params.prospective_patients, site_weights, codes, regions
-    )
-    prospective_present = {code: int((prospective_site == code).sum()) for code in codes}
-    prospective_events = _scaled_events(
-        largest_remainder(
-            registry.PROSPECTIVE_EVENTS, {s.code: s.patients for s in registry.SITES}
-        ),
-        registry.PROSPECTIVE_PATIENTS,
-        prospective_present,
-        params.prospective_patients != registry.PROSPECTIVE_PATIENTS,
-    )
-    prospective = _materialise(
-        "prospective",
-        rng,
-        prospective_site,
-        prospective_region,
-        _cohort_latent(
-            rng,
-            prospective_site,
-            prospective_events,
-            registry.PROSPECTIVE_REGIMEN_PATIENTS,
             resolved,
             params.shift_iterations,
         ),
@@ -536,4 +509,4 @@ def generate_cohort(
         ),
         params,
     )
-    return {"retrospective": retrospective, "prospective": prospective, "external": external}
+    return {"retrospective": retrospective, "external": external}

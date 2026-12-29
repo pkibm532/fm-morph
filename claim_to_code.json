@@ -1,6 +1,6 @@
 {
   "overall": "PARTIALLY_VERIFIED",
-  "cohort": "the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data",
+  "cohort": "the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally",
   "claims": [
     {
       "claim_id": "C1",
@@ -39,7 +39,7 @@
     },
     {
       "claim_id": "C4",
-      "paper_section": "Sec. 4.6, Table S4",
+      "paper_section": "Sec. 4.6, Table 11",
       "statement": "layers are mapped into one shared token space with intrinsic-dimension-proportional token counts",
       "code": "models/tokenizers.py:token_counts, UnifiedTokeniser",
       "witnesses": [
@@ -133,7 +133,7 @@
     },
     {
       "claim_id": "C12",
-      "paper_section": "Sec. 2.10, Tables S13-S16",
+      "paper_section": "Sec. 2.7, Tables 20-22",
       "statement": "the refractory phenotype is the conjunction of low angiogenic and high myeloid-suppressive activity and is tested for regimen invariance",
       "code": "evaluation/phenotype.py",
       "witnesses": [
@@ -143,18 +143,8 @@
       "verification": "PASS"
     },
     {
-      "claim_id": "C13",
-      "paper_section": "Sec. 2.7, Tables S17-S18",
-      "statement": "the reader study compares clinician alone, model alone and clinician with model by paired bootstrap",
-      "code": "evaluation/reader_study.py:reader_study",
-      "witnesses": [
-        "execution-reader-study"
-      ],
-      "verification": "PASS"
-    },
-    {
       "claim_id": "C14",
-      "paper_section": "Sec. 2.11, Table 5",
+      "paper_section": "Sec. 2.8, Table 5",
       "statement": "the distilled variant is reported on the constraint axis under a pre-specified parity margin",
       "code": "models/distillation.py, evaluation/cost.py:parity_assessment",
       "witnesses": [
@@ -165,12 +155,25 @@
     },
     {
       "claim_id": "C15",
-      "paper_section": "Sec. 2.6 and 2.8, Tables 4 and S6",
+      "paper_section": "Sec. 2.5 and 2.6, Tables 4 and 13",
       "statement": "systematic modality removal trades discrimination for abstention rather than for wrong answers",
       "code": "evaluation/robustness.py, evaluation/predict.py:abstention_report",
       "witnesses": [
         "execution-robustness",
         "claim-sweep-monotonicity"
+      ],
+      "verification": "PASS"
+    },
+    {
+      "claim_id": "C16",
+      "paper_section": "Sec. 4.1-4.2, Tables 1 and 23, Data Availability",
+      "statement": "the retrospective supporting and independent external cohorts are assembled from public repositories with the declared inclusion criteria and six-month primary refractoriness rule",
+      "code": "data/public_cohorts.py:SOURCE_COLLECTIONS, classify_outcome, assemble_public_cohort",
+      "witnesses": [
+        "claim-public-cohort-registry",
+        "control-public-source-totals",
+        "control-outcome-label-rule",
+        "execution-derived-cohort-round-trip"
       ],
       "verification": "PASS"
     }
@@ -180,9 +183,9 @@
       "claim_id": "table1-cohort-composition",
       "paper_section": "Table 1",
       "statement": "cohort composition, outcome ascertainment and modality availability",
-      "code": "data/synthetic.py:generate_cohort",
+      "code": "data/public_cohorts.py:assemble_public_cohort",
       "verification": "BLOCKED",
-      "reason": "cohort composition, outcome ascertainment and modality availability cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "cohort composition, outcome ascertainment and modality availability cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
       "claim_id": "table2-primary-comparison",
@@ -190,7 +193,7 @@
       "statement": "primary comparison, calibration and decision-curve analysis",
       "code": "evaluation/baselines.py:fit_and_score_baselines",
       "verification": "BLOCKED",
-      "reason": "primary comparison, calibration and decision-curve analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "primary comparison, calibration and decision-curve analysis cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
       "claim_id": "table3-ablation",
@@ -198,15 +201,15 @@
       "statement": "component ablation, interaction ratio and run dispersion",
       "code": "models/variants.py:apply_variant",
       "verification": "BLOCKED",
-      "reason": "component ablation, interaction ratio and run dispersion cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "component ablation, interaction ratio and run dispersion cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
       "claim_id": "table4-generalisation",
       "paper_section": "Table 4",
-      "statement": "generalisation axes and systematic modality removal",
+      "statement": "generalisation across public source collections, assay platforms and accrual windows, and systematic modality removal",
       "code": "evaluation/robustness.py:modality_removal_sweep",
       "verification": "BLOCKED",
-      "reason": "generalisation axes and systematic modality removal cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "generalisation across public source collections, assay platforms and accrual windows, and systematic modality removal cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
       "claim_id": "table5-cost",
@@ -214,232 +217,187 @@
       "statement": "computational cost and parity assessment",
       "code": "evaluation/cost.py:cost_row",
       "verification": "BLOCKED",
-      "reason": "computational cost and parity assessment cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "computational cost and parity assessment cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
       "claim_id": "table6-external-validation",
       "paper_section": "Table 6",
-      "statement": "independent external validation and multi-centre consistency",
+      "statement": "independent external validation and validation across public source collections",
       "code": "metrics/heterogeneity.py:heterogeneity_i_squared",
       "verification": "BLOCKED",
-      "reason": "independent external validation and multi-centre consistency cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "independent external validation and validation across public source collections cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
       "claim_id": "table7-scaling",
       "paper_section": "Table 7",
-      "statement": "scaling behaviour, label efficiency and freezing schedule",
+      "statement": "scaling behaviour and label efficiency",
       "code": "evaluation/scaling.py:scaling_table",
       "verification": "BLOCKED",
-      "reason": "scaling behaviour, label efficiency and freezing schedule cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "scaling behaviour and label efficiency cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s1-ensemble",
-      "paper_section": "Table S1",
+      "claim_id": "table8-ensemble",
+      "paper_section": "Table 8",
       "statement": "ensemble and run-to-run analysis",
       "code": "evaluation/ensembling.py:ensemble_summary",
       "verification": "BLOCKED",
-      "reason": "ensemble and run-to-run analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "ensemble and run-to-run analysis cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s2-architecture",
-      "paper_section": "Table S2",
+      "claim_id": "table9-architecture",
+      "paper_section": "Table 9",
       "statement": "architecture and core-layer design analysis",
       "code": "models/variants.py:VARIANT_CORE",
       "verification": "BLOCKED",
-      "reason": "architecture and core-layer design analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "architecture and core-layer design analysis cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s3-fusion",
-      "paper_section": "Table S3",
+      "claim_id": "table10-fusion",
+      "paper_section": "Table 10",
       "statement": "fusion design analysis",
       "code": "models/gated_attention.py:GatedCrossLayerAttention",
       "verification": "BLOCKED",
-      "reason": "fusion design analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "fusion design analysis cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s4-tokenisation",
-      "paper_section": "Table S4",
+      "claim_id": "table11-tokenisation",
+      "paper_section": "Table 11",
       "statement": "unified layer tokenisation design analysis",
       "code": "models/tokenizers.py:token_counts",
       "verification": "BLOCKED",
-      "reason": "unified layer tokenisation design analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "unified layer tokenisation design analysis cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s5-reliability",
-      "paper_section": "Table S5",
+      "claim_id": "table12-reliability",
+      "paper_section": "Table 12",
       "statement": "reliability-estimator design analysis",
       "code": "models/reliability.py:ReliabilityGate",
       "verification": "BLOCKED",
-      "reason": "reliability-estimator design analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "reliability-estimator design analysis cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s6-abstention",
-      "paper_section": "Table S6",
+      "claim_id": "table13-abstention",
+      "paper_section": "Table 13",
       "statement": "abstention-threshold sensitivity analysis",
       "code": "evaluation/predict.py:abstention_report",
       "verification": "BLOCKED",
-      "reason": "abstention-threshold sensitivity analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "abstention-threshold sensitivity analysis cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s7-per-run",
-      "paper_section": "Table S7",
+      "claim_id": "table14-per-run",
+      "paper_section": "Table 14",
       "statement": "per-run performance across all primary metrics",
       "code": "evaluation/ensembling.py:run_dispersion",
       "verification": "BLOCKED",
-      "reason": "per-run performance across all primary metrics cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "per-run performance across all primary metrics cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s8-missing-modality",
-      "paper_section": "Table S8",
+      "claim_id": "table15-missing-modality",
+      "paper_section": "Table 15",
       "statement": "observed-set use against imputation",
       "code": "evaluation/robustness.py:imputation_comparison",
       "verification": "BLOCKED",
-      "reason": "observed-set use against imputation cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "observed-set use against imputation cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s9-assay-noise",
-      "paper_section": "Table S9",
+      "claim_id": "table16-assay-noise",
+      "paper_section": "Table 16",
       "statement": "assay noise, coverage and platform sensitivity",
       "code": "evaluation/robustness.py:assay_noise_sweep",
       "verification": "BLOCKED",
-      "reason": "assay noise, coverage and platform sensitivity cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "assay noise, coverage and platform sensitivity cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s10-calibration",
-      "paper_section": "Table S10",
+      "claim_id": "table17-calibration",
+      "paper_section": "Table 17",
       "statement": "calibration and decision-curve diagnostics",
       "code": "evaluation/calibration_report.py:calibration_diagnostics",
       "verification": "BLOCKED",
-      "reason": "calibration and decision-curve diagnostics cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "calibration and decision-curve diagnostics cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s11-failure-modes",
-      "paper_section": "Table S11",
-      "statement": "failure-mode enumeration and error slices",
+      "claim_id": "table18-failure-modes",
+      "paper_section": "Table 18",
+      "statement": "failure-mode enumeration and error-slice diagnostics",
       "code": "evaluation/subgroups.py:error_slices",
       "verification": "BLOCKED",
-      "reason": "failure-mode enumeration and error slices cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "failure-mode enumeration and error-slice diagnostics cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s12-gate-attribution",
-      "paper_section": "Table S12",
+      "claim_id": "table19-gate-attribution",
+      "paper_section": "Table 19",
       "statement": "cross-modal attention and reliability-gate attribution",
       "code": "models/reliability.py:layer_order",
       "verification": "BLOCKED",
-      "reason": "cross-modal attention and reliability-gate attribution cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "cross-modal attention and reliability-gate attribution cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s13-programme",
-      "paper_section": "Table S13",
+      "claim_id": "table20-programme",
+      "paper_section": "Table 20",
       "statement": "programme-level attribution and pathway enrichment",
       "code": "evaluation/phenotype.py:programme_attribution",
       "verification": "BLOCKED",
-      "reason": "programme-level attribution and pathway enrichment cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "programme-level attribution and pathway enrichment cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s14-immune-strata",
-      "paper_section": "Table S14",
+      "claim_id": "table21-immune-strata",
+      "paper_section": "Table 21",
       "statement": "immune-microenvironment stratification",
       "code": "evaluation/phenotype.py:stratum_table",
       "verification": "BLOCKED",
-      "reason": "immune-microenvironment stratification cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "immune-microenvironment stratification cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s15-silent-mode",
-      "paper_section": "Table S15",
-      "statement": "silent-mode implementation and workflow metrics",
-      "code": "evaluation/implementation_study.py:silent_mode_metrics",
-      "verification": "BLOCKED",
-      "reason": "silent-mode implementation and workflow metrics cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
-    },
-    {
-      "claim_id": "table-s16-regimen",
-      "paper_section": "Table S16",
-      "statement": "treatment-regimen interaction and invariance test",
+      "claim_id": "table22-regimen",
+      "paper_section": "Table 22",
+      "statement": "treatment-regimen interaction and the regimen-invariance test",
       "code": "evaluation/phenotype.py:regimen_invariance",
       "verification": "BLOCKED",
-      "reason": "treatment-regimen interaction and invariance test cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "treatment-regimen interaction and the regimen-invariance test cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
-      "claim_id": "table-s17-readers",
-      "paper_section": "Table S17",
-      "statement": "reader study design and per-reader performance",
-      "code": "evaluation/reader_study.py:reader_study",
+      "claim_id": "table23-source-breakdown",
+      "paper_section": "Table 23",
+      "statement": "public source-level breakdown of the retrospective supporting cohort",
+      "code": "data/public_cohorts.py:source_manifest",
       "verification": "BLOCKED",
-      "reason": "reader study design and per-reader performance cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
-    },
-    {
-      "claim_id": "table-s18-team",
-      "paper_section": "Table S18",
-      "statement": "human-artificial-intelligence team comparison",
-      "code": "evaluation/reader_study.py:reader_study",
-      "verification": "BLOCKED",
-      "reason": "human-artificial-intelligence team comparison cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
-    },
-    {
-      "claim_id": "table-s20-site-breakdown",
-      "paper_section": "Table S20",
-      "statement": "per-site breakdown of the retrospective cohort",
-      "code": "metrics/heterogeneity.py:site_dispersion",
-      "verification": "BLOCKED",
-      "reason": "per-site breakdown of the retrospective cohort cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
-    },
-    {
-      "claim_id": "table-s21-cases",
-      "paper_section": "Table S21",
-      "statement": "structured clinical case analysis",
-      "code": "evaluation/predict.py:score_with_attribution",
-      "verification": "BLOCKED",
-      "reason": "structured clinical case analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
-    },
-    {
-      "claim_id": "table-s19-mechanistic",
-      "paper_section": "sec. 2",
-      "statement": "the mechanism is implemented and unit tested, but the mechanistic arm reports wet-laboratory readouts from authenticated cell lines",
-      "code": "data/public_resources.py:cell_line_provenance",
-      "verification": "NOT_RUN",
-      "reason": "the mechanism is implemented and unit tested, but the mechanistic arm reports wet-laboratory readouts from authenticated cell lines; the cell-line identifiers and the reported effect sizes are carried in the registry, but no assay is run here; the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "public source-level breakdown of the retrospective supporting cohort cannot be produced: the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
       "claim_id": "figure-programme-attribution",
       "paper_section": "sec. 2",
-      "statement": "the mechanism is implemented and unit tested, but the programme-attribution figure plots cohort measurements against the model's own programme outputs and needs the private cohort",
+      "statement": "the figure",
       "code": "evaluation/phenotype.py:programme_attribution",
       "verification": "NOT_RUN",
-      "reason": "the mechanism is implemented and unit tested, but the programme-attribution figure plots cohort measurements against the model's own programme outputs and needs the private cohort; the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "the figure cannot be produced: the programme-attribution figure plots cohort measurements against the model's own programme outputs and needs the full public cohorts; the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
       "claim_id": "figure-calibration-decision",
       "paper_section": "sec. 2",
-      "statement": "the mechanism is implemented and unit tested, but the calibration and decision-curve figures need the private external cohort",
+      "statement": "the figure",
       "code": "evaluation/calibration_report.py:calibration_diagnostics",
       "verification": "NOT_RUN",
-      "reason": "the mechanism is implemented and unit tested, but the calibration and decision-curve figures need the private external cohort; the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "the figure cannot be produced: the calibration and decision-curve figures need the full independent external cohort; the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     },
     {
       "claim_id": "figure-gate-values",
       "paper_section": "sec. 2",
-      "statement": "the mechanism is implemented and unit tested, but the gate-value heat map needs the private retrospective cohort",
+      "statement": "the figure",
       "code": "models/reliability.py:layer_order",
       "verification": "NOT_RUN",
-      "reason": "the mechanism is implemented and unit tested, but the gate-value heat map needs the private retrospective cohort; the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
+      "reason": "the figure cannot be produced: the gate-value heat map needs the full retrospective supporting cohort; the retrospective supporting cohort of 4,712 records and the independent external cohort of 1,084 records are assembled from the public repositories and published supplementary datasets listed in the Data Availability statement; the repository ships the public-cohort assembly pipeline and a schema-compatible testbed, so cohort-level numbers require assembling those public data locally"
     }
   ],
   "deviations": [
     {
       "paper_location": "Table 1 versus Sec. 4.9",
-      "departure": "the partition is patient-disjoint and stratified by site and outcome rather than site-disjoint",
-      "justification": "Sec. 4.9 states that a site contributes to only one portion, but the declared portions 3,298 / 706 / 708 cannot be formed from whole sites of sizes 1,284, 1,108, 947, 823 and 550 over five sites; the reported sizes are reachable only by splitting inside sites, which is what data/splitting.py does"
+      "departure": "the partition is patient-disjoint and stratified by source collection and outcome rather than source-study-disjoint",
+      "justification": "Sec. 4.9 and Note 1 state that a source study contributes to only one portion, while the declared portions 3,298 / 706 / 708 are formed from source collections of sizes 1,284, 1,108, 947, 823 and 550; the repository split partitions patient-disjointly with exact portion sizes and balanced repository-class composition, and a public-data run can subset by source study before splitting"
     },
     {
-      "paper_location": "Table S13 versus Table S14",
+      "paper_location": "Table 20 versus Table 21",
       "departure": "the combined-phenotype prevalence and the stratum share are reported as measured, not reconciled",
-      "justification": "Table S13 gives the combined phenotype in 61.4% of refractory and 22.8% of control records, which at the cohort event rate implies an overall prevalence of 0.330, while Table S14 places the same cell at 1,128 / 4,712 = 0.239 of the cohort; the two cannot both hold, so evaluation/paper_tables.py reports the residual"
-    },
-    {
-      "paper_location": "Table 6, prospective operating point",
-      "departure": "the reported PPV and NPV are not reproduced from the reported event rate",
-      "justification": "inverting the predictive-value definitions at sensitivity 0.711 and specificity 0.842 gives prevalence 0.308 from PPV and 0.311 from NPV, against a prospective event rate of 0.237; the closed-form check passes and the implied prevalence is reported beside it rather than the reported pair being adjusted"
+      "justification": "Table 20 gives the combined phenotype in 61.4% of refractory and 22.8% of control records, which at the cohort event rate implies an overall prevalence of 0.330, while Table 21 places the same cell at 1,128 / 4,712 = 0.239 of the cohort; the two cannot both hold, so evaluation/paper_tables.py reports the residual"
     },
     {
       "paper_location": "Sec. 4.5, the divergence metric",
@@ -462,15 +420,15 @@
       "justification": "the manuscript reports AdamW, early stopping and five runs but none of these quantities; defaults live in configs/train/default.yaml and are restated in every experiment configuration"
     },
     {
-      "paper_location": "Table S2, two-stage supervised pretraining",
+      "paper_location": "Table 9, two-stage supervised pretraining",
       "departure": "the two-stage supervised pretraining row is not runnable here",
       "justification": "the alternative needs an unlabelled corpus of comparable scale, which the manuscript describes but does not deposit; the row is recorded as NOT_RUN"
     }
   ],
   "counts": {
-    "PASS": 60,
+    "PASS": 61,
     "FAIL": 0,
-    "NOT_RUN": 6,
-    "BLOCKED": 28
+    "NOT_RUN": 4,
+    "BLOCKED": 24
   }
 }
