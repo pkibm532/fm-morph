@@ -18,7 +18,7 @@ class DataConfig:
 
     cohort_source: str = "synthetic"
     synthetic_patients: int = 4712
-    prospective_patients: int = 768
+    prospective_patients: int = 0
     external_patients: int = 1084
     split_seed: int = 20260101
     development: int = 3298

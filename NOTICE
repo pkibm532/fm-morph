@@ -41,19 +41,15 @@ every bundled dependency stays visible.
 
 11. mypy. MIT License. https://github.com/python/mypy
 
-12. The de-identified multi-centre clinical cohort described in the manuscript
-    (4,712 retrospective, 768 prospective and 1,084 independent external records
-    over five sites in three regions) is a private resource. It is held by the
-    contributing sites, is not distributed through any repository, carries no
-    public licence and is not included in or reconstructable from anything in
-    this repository. Derived matrices are available from the corresponding author
-    on reasonable request under the contributing sites' data-sharing agreements.
-
-13. Cell-line repository identifiers of the mechanistic arm (786-O / CRL-1932,
-    A-498 / HTB-44, Caki-1 / HTB-46, ACHN / CRL-1611) are recorded in
-    src/fm_morph/registry.py for provenance. The lines were obtained from a
-    public repository; no cell material, no assay readout and no image is
-    redistributed here.
+12. The retrospective supporting cohort and the independent external cohort
+    described in the manuscript are assembled from publicly available,
+    openly accessible data with no access restrictions (TCGA-KIRC, CPTAC-CCRCC,
+    ICGC RECA-EU, public GEO and ArrayExpress series, cBioPortal studies and
+    JAVELIN Renal 101 supplementary transcriptomes). Accession numbers and
+    contributed record counts are listed in the manuscript Data Availability
+    statement and Table 6. No private patient records, no prospective or
+    silent-mode cohort and no wet-laboratory material are included in or
+    distributed with this repository.
 
 Third-party names, dataset titles, DOIs and package names are the property of
 their issuing bodies. The licences of the external resources govern any use of

@@ -230,7 +230,7 @@ def stage_paper_to_code(runner: Runner) -> None:
     runner.check(
         "claim-run-dispersion",
         "paper_to_code",
-        "the five per-run AUROCs of Table S7 give mean 0.785 and sample s.d. 0.0046",
+        "the five per-run AUROCs of Table S7 give mean 0.786 and sample s.d. 0.0046",
         dispersion,
     )
 

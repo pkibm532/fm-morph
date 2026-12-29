@@ -1,6 +1,6 @@
 {
   "overall": "PARTIALLY_VERIFIED",
-  "cohort": "the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository",
+  "cohort": "the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data",
   "claims": [
     {
       "claim_id": "C1",
@@ -182,7 +182,7 @@
       "statement": "cohort composition, outcome ascertainment and modality availability",
       "code": "data/synthetic.py:generate_cohort",
       "verification": "BLOCKED",
-      "reason": "cohort composition, outcome ascertainment and modality availability cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "cohort composition, outcome ascertainment and modality availability cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table2-primary-comparison",
@@ -190,7 +190,7 @@
       "statement": "primary comparison, calibration and decision-curve analysis",
       "code": "evaluation/baselines.py:fit_and_score_baselines",
       "verification": "BLOCKED",
-      "reason": "primary comparison, calibration and decision-curve analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "primary comparison, calibration and decision-curve analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table3-ablation",
@@ -198,7 +198,7 @@
       "statement": "component ablation, interaction ratio and run dispersion",
       "code": "models/variants.py:apply_variant",
       "verification": "BLOCKED",
-      "reason": "component ablation, interaction ratio and run dispersion cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "component ablation, interaction ratio and run dispersion cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table4-generalisation",
@@ -206,7 +206,7 @@
       "statement": "generalisation axes and systematic modality removal",
       "code": "evaluation/robustness.py:modality_removal_sweep",
       "verification": "BLOCKED",
-      "reason": "generalisation axes and systematic modality removal cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "generalisation axes and systematic modality removal cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table5-cost",
@@ -214,7 +214,7 @@
       "statement": "computational cost and parity assessment",
       "code": "evaluation/cost.py:cost_row",
       "verification": "BLOCKED",
-      "reason": "computational cost and parity assessment cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "computational cost and parity assessment cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table6-external-validation",
@@ -222,7 +222,7 @@
       "statement": "independent external validation and multi-centre consistency",
       "code": "metrics/heterogeneity.py:heterogeneity_i_squared",
       "verification": "BLOCKED",
-      "reason": "independent external validation and multi-centre consistency cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "independent external validation and multi-centre consistency cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table7-scaling",
@@ -230,7 +230,7 @@
       "statement": "scaling behaviour, label efficiency and freezing schedule",
       "code": "evaluation/scaling.py:scaling_table",
       "verification": "BLOCKED",
-      "reason": "scaling behaviour, label efficiency and freezing schedule cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "scaling behaviour, label efficiency and freezing schedule cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s1-ensemble",
@@ -238,7 +238,7 @@
       "statement": "ensemble and run-to-run analysis",
       "code": "evaluation/ensembling.py:ensemble_summary",
       "verification": "BLOCKED",
-      "reason": "ensemble and run-to-run analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "ensemble and run-to-run analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s2-architecture",
@@ -246,7 +246,7 @@
       "statement": "architecture and core-layer design analysis",
       "code": "models/variants.py:VARIANT_CORE",
       "verification": "BLOCKED",
-      "reason": "architecture and core-layer design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "architecture and core-layer design analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s3-fusion",
@@ -254,7 +254,7 @@
       "statement": "fusion design analysis",
       "code": "models/gated_attention.py:GatedCrossLayerAttention",
       "verification": "BLOCKED",
-      "reason": "fusion design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "fusion design analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s4-tokenisation",
@@ -262,7 +262,7 @@
       "statement": "unified layer tokenisation design analysis",
       "code": "models/tokenizers.py:token_counts",
       "verification": "BLOCKED",
-      "reason": "unified layer tokenisation design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "unified layer tokenisation design analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s5-reliability",
@@ -270,7 +270,7 @@
       "statement": "reliability-estimator design analysis",
       "code": "models/reliability.py:ReliabilityGate",
       "verification": "BLOCKED",
-      "reason": "reliability-estimator design analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "reliability-estimator design analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s6-abstention",
@@ -278,7 +278,7 @@
       "statement": "abstention-threshold sensitivity analysis",
       "code": "evaluation/predict.py:abstention_report",
       "verification": "BLOCKED",
-      "reason": "abstention-threshold sensitivity analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "abstention-threshold sensitivity analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s7-per-run",
@@ -286,7 +286,7 @@
       "statement": "per-run performance across all primary metrics",
       "code": "evaluation/ensembling.py:run_dispersion",
       "verification": "BLOCKED",
-      "reason": "per-run performance across all primary metrics cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "per-run performance across all primary metrics cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s8-missing-modality",
@@ -294,7 +294,7 @@
       "statement": "observed-set use against imputation",
       "code": "evaluation/robustness.py:imputation_comparison",
       "verification": "BLOCKED",
-      "reason": "observed-set use against imputation cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "observed-set use against imputation cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s9-assay-noise",
@@ -302,7 +302,7 @@
       "statement": "assay noise, coverage and platform sensitivity",
       "code": "evaluation/robustness.py:assay_noise_sweep",
       "verification": "BLOCKED",
-      "reason": "assay noise, coverage and platform sensitivity cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "assay noise, coverage and platform sensitivity cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s10-calibration",
@@ -310,7 +310,7 @@
       "statement": "calibration and decision-curve diagnostics",
       "code": "evaluation/calibration_report.py:calibration_diagnostics",
       "verification": "BLOCKED",
-      "reason": "calibration and decision-curve diagnostics cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "calibration and decision-curve diagnostics cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s11-failure-modes",
@@ -318,7 +318,7 @@
       "statement": "failure-mode enumeration and error slices",
       "code": "evaluation/subgroups.py:error_slices",
       "verification": "BLOCKED",
-      "reason": "failure-mode enumeration and error slices cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "failure-mode enumeration and error slices cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s12-gate-attribution",
@@ -326,7 +326,7 @@
       "statement": "cross-modal attention and reliability-gate attribution",
       "code": "models/reliability.py:layer_order",
       "verification": "BLOCKED",
-      "reason": "cross-modal attention and reliability-gate attribution cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "cross-modal attention and reliability-gate attribution cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s13-programme",
@@ -334,7 +334,7 @@
       "statement": "programme-level attribution and pathway enrichment",
       "code": "evaluation/phenotype.py:programme_attribution",
       "verification": "BLOCKED",
-      "reason": "programme-level attribution and pathway enrichment cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "programme-level attribution and pathway enrichment cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s14-immune-strata",
@@ -342,7 +342,7 @@
       "statement": "immune-microenvironment stratification",
       "code": "evaluation/phenotype.py:stratum_table",
       "verification": "BLOCKED",
-      "reason": "immune-microenvironment stratification cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "immune-microenvironment stratification cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s15-silent-mode",
@@ -350,7 +350,7 @@
       "statement": "silent-mode implementation and workflow metrics",
       "code": "evaluation/implementation_study.py:silent_mode_metrics",
       "verification": "BLOCKED",
-      "reason": "silent-mode implementation and workflow metrics cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "silent-mode implementation and workflow metrics cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s16-regimen",
@@ -358,7 +358,7 @@
       "statement": "treatment-regimen interaction and invariance test",
       "code": "evaluation/phenotype.py:regimen_invariance",
       "verification": "BLOCKED",
-      "reason": "treatment-regimen interaction and invariance test cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "treatment-regimen interaction and invariance test cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s17-readers",
@@ -366,7 +366,7 @@
       "statement": "reader study design and per-reader performance",
       "code": "evaluation/reader_study.py:reader_study",
       "verification": "BLOCKED",
-      "reason": "reader study design and per-reader performance cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "reader study design and per-reader performance cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s18-team",
@@ -374,7 +374,7 @@
       "statement": "human-artificial-intelligence team comparison",
       "code": "evaluation/reader_study.py:reader_study",
       "verification": "BLOCKED",
-      "reason": "human-artificial-intelligence team comparison cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "human-artificial-intelligence team comparison cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s20-site-breakdown",
@@ -382,7 +382,7 @@
       "statement": "per-site breakdown of the retrospective cohort",
       "code": "metrics/heterogeneity.py:site_dispersion",
       "verification": "BLOCKED",
-      "reason": "per-site breakdown of the retrospective cohort cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "per-site breakdown of the retrospective cohort cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s21-cases",
@@ -390,7 +390,7 @@
       "statement": "structured clinical case analysis",
       "code": "evaluation/predict.py:score_with_attribution",
       "verification": "BLOCKED",
-      "reason": "structured clinical case analysis cannot be produced: the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "structured clinical case analysis cannot be produced: the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "table-s19-mechanistic",
@@ -398,7 +398,7 @@
       "statement": "the mechanism is implemented and unit tested, but the mechanistic arm reports wet-laboratory readouts from authenticated cell lines",
       "code": "data/public_resources.py:cell_line_provenance",
       "verification": "NOT_RUN",
-      "reason": "the mechanism is implemented and unit tested, but the mechanistic arm reports wet-laboratory readouts from authenticated cell lines; the cell-line identifiers and the reported effect sizes are carried in the registry, but no assay is run here; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "the mechanism is implemented and unit tested, but the mechanistic arm reports wet-laboratory readouts from authenticated cell lines; the cell-line identifiers and the reported effect sizes are carried in the registry, but no assay is run here; the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "figure-programme-attribution",
@@ -406,7 +406,7 @@
       "statement": "the mechanism is implemented and unit tested, but the programme-attribution figure plots cohort measurements against the model's own programme outputs and needs the private cohort",
       "code": "evaluation/phenotype.py:programme_attribution",
       "verification": "NOT_RUN",
-      "reason": "the mechanism is implemented and unit tested, but the programme-attribution figure plots cohort measurements against the model's own programme outputs and needs the private cohort; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "the mechanism is implemented and unit tested, but the programme-attribution figure plots cohort measurements against the model's own programme outputs and needs the private cohort; the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "figure-calibration-decision",
@@ -414,7 +414,7 @@
       "statement": "the mechanism is implemented and unit tested, but the calibration and decision-curve figures need the private external cohort",
       "code": "evaluation/calibration_report.py:calibration_diagnostics",
       "verification": "NOT_RUN",
-      "reason": "the mechanism is implemented and unit tested, but the calibration and decision-curve figures need the private external cohort; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "the mechanism is implemented and unit tested, but the calibration and decision-curve figures need the private external cohort; the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     },
     {
       "claim_id": "figure-gate-values",
@@ -422,7 +422,7 @@
       "statement": "the mechanism is implemented and unit tested, but the gate-value heat map needs the private retrospective cohort",
       "code": "models/reliability.py:layer_order",
       "verification": "NOT_RUN",
-      "reason": "the mechanism is implemented and unit tested, but the gate-value heat map needs the private retrospective cohort; the five-site multi-centre cohort of 6,564 records (4,712 retrospective, 768 prospective, 1,084 independent external) is a private de-identified clinical resource held by the contributing sites; it is not distributed, so no number derived from it can be produced in this repository"
+      "reason": "the mechanism is implemented and unit tested, but the gate-value heat map needs the private retrospective cohort; the retrospective and independent external cohorts of 5,796 records (4,712 retrospective and 1,084 independent external) are assembled from the public repositories listed in the Data Availability statement; the repository ships a schema-compatible synthetic testbed, so cohort-level numbers require assembling those public data"
     }
   ],
   "deviations": [

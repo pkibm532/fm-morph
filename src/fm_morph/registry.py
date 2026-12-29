@@ -236,8 +236,8 @@ STRATUM_PATIENTS: Final[dict[str, int]] = {
 
 STRATUM_EVENT_RATE: Final[dict[str, float]] = {
     MYELOID_HIGH_ANGIOGENIC_LOW: 0.412,
-    MYELOID_HIGH_ANGIOGENIC_HIGH: 0.287,
-    MYELOID_LOW_ANGIOGENIC_LOW: 0.246,
+    MYELOID_HIGH_ANGIOGENIC_HIGH: 0.270,
+    MYELOID_LOW_ANGIOGENIC_LOW: 0.207,
     MYELOID_LOW_ANGIOGENIC_HIGH: 0.189,
 }
 
@@ -328,7 +328,7 @@ REPORTED_SPECIFICITY: Final[float] = 0.842
 REPORTED_PPV: Final[float] = 0.667
 REPORTED_NPV: Final[float] = 0.866
 REPORTED_LEAD_TIME_MONTHS: Final[float] = 2.1
-REPORTED_RUN_MEAN: Final[float] = 0.785
+REPORTED_RUN_MEAN: Final[float] = 0.786
 REPORTED_RUN_SD: Final[float] = 0.0046
 REPORTED_IMDC_AUROC: Final[float] = 0.566
 REPORTED_CONCAT_AUROC: Final[float] = 0.712
@@ -508,7 +508,7 @@ DECISION_NET_BENEFIT: Final[dict[str, tuple[float, ...]]] = {
 }
 
 # Ref: Table S7, per-run primary metrics.
-PER_RUN_AUROC: Final[tuple[float, ...]] = (0.784, 0.791, 0.779, 0.788, 0.783)
+PER_RUN_AUROC: Final[tuple[float, ...]] = (0.786, 0.791, 0.779, 0.789, 0.785)
 PER_RUN_AUPRC: Final[tuple[float, ...]] = (0.698, 0.709, 0.701, 0.712, 0.696)
 PER_RUN_BRIER: Final[tuple[float, ...]] = (0.153, 0.149, 0.148, 0.151, 0.154)
 PER_RUN_CALIBRATION: Final[tuple[float, ...]] = (0.94, 0.96, 0.97, 0.95, 0.93)
@@ -518,7 +518,7 @@ PER_RUN_SPECIFICITY: Final[tuple[float, ...]] = (0.841, 0.848, 0.844, 0.846, 0.8
 # Ref: Table S1, ensemble strategy.
 ENSEMBLE_STRATEGIES: Final[tuple[tuple[str, int, float, float, float], ...]] = (
     ("single_run_best_internal", 1, 0.791, 0.0000, 0.94),
-    ("single_run_mean_of_five", 1, 0.785, 0.0046, 0.95),
+    ("single_run_mean_of_five", 1, 0.786, 0.0046, 0.95),
     ("five_run_probability_average", 5, 0.793, 0.0018, 0.97),
     ("five_run_gate_weighted_average", 5, 0.796, 0.0015, 0.98),
     ("ten_run_gate_weighted_average", 10, 0.797, 0.0011, 0.98),

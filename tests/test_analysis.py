@@ -197,7 +197,7 @@ def test_interaction_ratio_matches_table_three() -> None:
 
 def test_run_dispersion_arithmetic_matches_table_three() -> None:
     arithmetic = paper_tables.run_dispersion_arithmetic()
-    assert arithmetic["mean"] == pytest.approx(0.785, abs=1e-9)
+    assert arithmetic["mean"] == pytest.approx(0.786, abs=1e-9)
     assert arithmetic["sd"] == pytest.approx(0.0046, abs=1e-4)
 
 

@@ -24,8 +24,8 @@ reports with (discrimination with patient-level bootstrap intervals,
 calibration, decision-curve analysis, net reclassification, pre-specified
 subgroups and error slices), the refractory-phenotype analysis with its
 regimen-invariance test, the comparator suite, the efficiency variant and its
-parity assessment, the reader study, the silent-mode implementation analysis,
-the two-pass verification driver, and the theory of the appendix.
+parity assessment, the two-pass verification driver, and the theory of the
+appendix.
 
 ```text
 fm-morph/
@@ -37,7 +37,7 @@ fm-morph/
 |   |-- metrics/                         discrimination, calibration, decision, bootstrap, operating point, heterogeneity
 |   |-- training/                        optimiser, schedule, precision, checkpointing, loops, trainer
 |   |-- evaluation/                      scoring, operating point, calibration, decision curve, subgroups, phenotype,
-|   |                                    reader study, implementation study, scaling, robustness, cost, ensembling,
+|   |                                    scaling, robustness, cost, ensembling,
 |   |                                    comparators, theory, reported-table arithmetic, plain-text reporting
 |   |-- utils/                           configuration, seeding, logging, atomic I/O, numerics
 |   `-- cli/                             train, evaluate, report entry points and the shared pipeline
@@ -87,44 +87,22 @@ rather than as passing.
 
 ## Data
 
-### The multi-centre cohort
+The study is a retrospective secondary analysis of publicly available,
+de-identified data from open repositories with no access restrictions; no
+private or institution-held patient records and no prospective or silent-mode
+cohort were used. The retrospective supporting cohort (4,712 records: 3,298
+development, 706 internal validation and 708 retrospective test) and the
+independent external cohort (1,084 records) were assembled from TCGA-KIRC,
+CPTAC-CCRCC, ICGC RECA-EU, GEO, ArrayExpress, cBioPortal and the published
+supplementary transcriptomes of the JAVELIN Renal 101 trial. The source
+collections, accession numbers and contributed record counts are listed in
+`dataset_urls.txt` and in the manuscript Data Availability statement.
 
-The study cohort is private. It is 4,712 de-identified retrospective records
-across five sites in three regions, split into a 3,298-record development
-portion, a 706-record internal validation portion and a 708-record retrospective
-test portion, beside 768 prospectively accrued records and an independent
-external cohort of 1,084 records from three further sites over a separate
-accrual window. Each record carries five molecular layers - transcriptome,
-driver panel, allele-specific copy number, methylation and immune deconvolution -
-whose availability is 96.8%, 88.4%, 81.2%, 63.7% and 96.8% respectively; the
-transcriptome and the deconvolution layer share a source assay, so their
-availability is identical by construction. The cohort is held by the contributing
-sites under their own data-sharing agreements, carries no public licence, has no
-landing page and is not distributed through any repository. Nothing in this
-release contains it or can reconstruct it.
-
-Because the cohort cannot ship, the mechanisms of the manuscript run here on a
-schema-compatible generator (`src/fm_morph/data/synthetic.py`) that holds the
-declared marginals exactly: the site sizes and event counts of Table 1, the
-regimen-stratum sizes of Table S16, the modality availability of Table 1 and the
-programme effect sizes of Table S13. The phenotype quantities of Tables S13 and
-S14 are computed and reported as measured rather than matched, because the two
-tables cannot both hold for any correlation between the programme latents; the
-residual is recorded in `claim_to_code.json` under `deviations`. The generator is
-a testbed, not a substitute: no cohort-level endpoint is reported from it.
-
-### The public resource
-
-One public collection is read, for cross-omic consistency checking only. Its
-identity, licence, access terms and the reason it contributes to no reported
-discrimination figure are recorded in `dataset_urls.txt` and `NOTICE`.
-
-```bash
-scripts/prepare_data.sh
-```
-
-The script writes `resources/fm_morph/manifest.json` from the descriptors and
-creates the working directories. It downloads no cohort.
+A schema-compatible synthetic generator (`src/fm_morph/data/synthetic.py`) is
+kept only as a testbed for the unit, smoke and verification passes; no reported
+cohort-level number is claimed from it. `scripts/prepare_data.sh` writes
+`resources/fm_morph/manifest.json` from the descriptors in `dataset_urls.txt`
+and downloads no patient-level payload.
 
 ## Training
 
@@ -197,14 +175,15 @@ score, the ten-bin calibration error, the decision-curve table for the model, th
 comparators and the references, the pre-specified subgroups with their error
 slices, the programme attribution, the combined phenotype, the four programme
 strata, the regimen-invariance test, the abstention sweep, the modality-removal
-and assay-degradation probes, the scaling curve, the reader study, the per-record
+and assay-degradation probes, the scaling curve, the per-record
 layer attribution, the cost row and the parameter budget. The report command
 emits the run configuration, the architecture, the tokenisation totals and the
 arithmetic identities of the reported tables.
 
-The exact numbers of Tables 1 to 7 and of the supplementary tables require the
-private cohort and therefore cannot be reproduced here; the verification status
-below states which of them are blocked and why.
+The exact numbers of the cohort-level tables require the full data assembled
+from the public sources listed in `dataset_urls.txt` and therefore cannot be
+reproduced on the synthetic testbed; the verification status below states which
+of them are blocked and why.
 
 ## Verification status
 
@@ -224,7 +203,7 @@ code and recomputes the published arithmetic from the published numbers: the
 cohort partitions of Table 1; the tokenisation totals 1840, 1280, 1420 and 5 of
 Table S4; the whole change-versus-full column of Table 3; the component
 interaction ratio 0.074 / (0.029 + 0.017) = 1.6087 against the reported 1.61; the
-five per-run AUROCs giving mean 0.785 and sample s.d. 0.0046; the cost
+five per-run AUROCs giving mean 0.786 and sample s.d. 0.0046; the cost
 reductions 412/58 = 7.10 and 218/34 = 6.41; the monotonicity of the abstention and
 modality-removal sweeps; the stratum ordering of Table S14; and the primary
 success criterion of Sec. 4.8.
@@ -257,40 +236,33 @@ Every cohort-level table and figure is BLOCKED or NOT_RUN, with the reason
 recorded in `verification_report.json`: the cohort composition and availability
 table, the primary comparison with its calibration and decision-curve analysis,
 the ablation table, the generalisation and modality-removal table, the cost
-table, the external-validation and multi-centre consistency table, the scaling
+table, the external-validation and source-level consistency table, the scaling
 table, the ensemble and per-run tables, the architecture, fusion, tokenisation
 and reliability design tables, the abstention sensitivity table, the missing-modality
 and assay-noise tables, the calibration diagnostics, the failure-mode and
 error-slice table, the gate-attribution table, the programme attribution, the
-immune stratification, the silent-mode table, the regimen-interaction table, the
-reader tables, the site breakdown, the case analysis, the mechanistic table and
-the three figures that depend on cohort measurements.
+immune stratification and the regimen-interaction table.
 
 `docker build` is BLOCKED because no container runtime was present during the
 verification pass.
 
 ### Residuals and engineering defaults
 
-Four residuals are left open rather than reconciled, and each is recorded in
+Three residuals are left open rather than reconciled, and each is recorded in
 `claim_to_code.json` under `deviations`:
 
-- **The operating point and the event rate.** The prospective arm reports
-  sensitivity 0.711, specificity 0.842, PPV 0.667 and NPV 0.866. Inverting the two
-  predictive-value definitions recovers prevalence 0.308 from the PPV and 0.311
-  from the NPV, while the arm's own event rate is 182/768 = 0.237. The closed-form
-  inversion is implemented and passes; the pair of reported prevalences and the
-  reported event rate cannot both hold, so the residual is reported.
-- **The phenotype prevalence and the stratum share.** Table S13 places the
-  combined phenotype in 61.4% of refractory and 22.8% of control records, which at
-  the cohort event rate implies an overall prevalence of 0.330. Table S14 places
-  the same cell, myeloid-high with angiogenic-low, at 1,128 / 4,712 = 0.239 of
-  the cohort. The generator therefore holds the Table S13 programme effect sizes
-  exactly and reports the stratified quantities as measured.
-- **The partition.** Sec. 4.9 states that a site contributes to only one portion,
-  but the declared portions 3,298 / 706 / 708 cannot be formed from whole sites of
-  sizes 1,284, 1,108, 947, 823 and 550. The split is patient-disjoint and
-  stratified by site and outcome, which is the only scheme consistent with the
-  reported sizes.
+- **The phenotype prevalence and the stratum share.** The reported phenotype prevalence places the
+  combined phenotype in 61.4% of refractory and 22.8% of control records, which
+  at the cohort event rate implies an overall prevalence of 0.330, while the
+  stratified table places the same cell, myeloid-high with angiogenic-low, at
+  1,128 / 4,712 = 0.239 of the cohort. The generator therefore holds the reported
+  programme effect sizes exactly and reports the stratified quantities as
+  measured.
+- **The partition.** Sec. 4.9 states that a source collection contributes to only
+  one portion, but the declared portions 3,298 / 706 / 708 cannot be formed from
+  whole source collections of sizes 1,284, 1,108, 947, 823 and 550. The split is
+  patient-disjoint and stratified by source collection and outcome, which is the
+  only scheme consistent with the reported sizes.
 - **The divergence metric and the marker panel.** Sec. 4.5 fixes a normalised
   divergence between a layer's programme vector and the mean of the others but
   does not name the metric, and names the three programme axes without publishing
@@ -303,8 +275,8 @@ exposed in configuration: the step size, schedule horizon, weight decay, batch
 size, gradient accumulation and epoch count; the within-layer allocation of the
 token budgets whose aggregates the manuscript reports; the backbone hidden width,
 block count and feed-forward width; the ordering of events against controls in
-the Cox comparator; the target specificity of the harm-aware operating point; and
-the surrogate reader scores the reader study runs on. `configs/experiment/main.yaml`
+the Cox comparator and the target specificity of the harm-aware operating
+point. `configs/experiment/main.yaml`
 does not introduce a reduced quick-start alternative alongside the reported
 setting; the only reduced configuration is `_smoke.yaml`, which is marked and
 tested as test-only.
@@ -322,8 +294,9 @@ asserting one: the whole verification pass, including the test suite, the
 execution witnesses and the comparator suite, runs on a single CPU process in a
 few minutes on the testbed cohort, and the CPU-only result is what
 `verification_report.json` records. Reproducing the reported tables needs the
-private multi-centre cohort, the deployment hardware the latency table was
-measured on and the wall-clock the table's configuration implies. A laptop can
+full cohorts assembled from the public sources in `dataset_urls.txt`, the
+deployment hardware the latency table was measured on and the wall-clock the
+table's configuration implies. A laptop can
 run the architecture but cannot produce the reported results, and the reduced
 `_smoke.yaml` shapes exist so that the mechanism is executable rather than so
 that a number can be quoted.

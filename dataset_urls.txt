@@ -7,7 +7,7 @@ not match the resource, are recorded in the final section with the reason they a
 absent rather than being guessed at.
 
 -------------------------------------------------------------------------------
-Public resource used for cross-omic consistency checking
+Public resources
 -------------------------------------------------------------------------------
 
 The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma collection (TCGA-KIRC)
@@ -38,17 +38,48 @@ The Cancer Genome Atlas Kidney Renal Clear Cell Carcinoma collection (TCGA-KIRC)
                    is downloaded or redistributed by this repository.
 
 -------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+Additional public data resources named in the manuscript Data Availability
+-------------------------------------------------------------------------------
+
+Clinical Proteomic Tumor Analysis Consortium clear-cell collection (CPTAC-CCRCC)
+    Landing page   https://www.cancerimagingarchive.net/collection/cptac-ccrcc/
+    Access         open public release; 110 tumours; cross-omic consistency check
+ICGC RECA-EU
+    Portal         https://platform.icgc-argo.org/
+Gene Expression Omnibus (GEO)
+    Portal         https://www.ncbi.nlm.nih.gov/geo/
+    Series used    GSE73731, GSE53757, GSE40435, GSE17895, GSE65615, GSE46699,
+                   GSE66272, GSE6344, GSE53000, GSE105261, GSE15641, GSE36895,
+                   GSE85258, GSE4125 (external sources F, G and H) and the
+                   additional open series contributing to Collection 1
+ArrayExpress
+    Portal         https://www.ebi.ac.uk/arrayexpress/
+    Series used    E-MTAB-1980 (external source H)
+cBioPortal
+    Portal         https://www.cbioportal.org/
+JAVELIN Renal 101 published supplementary transcriptomes
+    Access         published supplementary files of the trial (Collection 5)
+The Cancer Cell Line Encyclopedia / Dependency Map (CCLE / DepMap)
+    Portal         https://depmap.org/portal/
+
+-------------------------------------------------------------------------------
 Resources that are not listed, and why
 -------------------------------------------------------------------------------
 
-The multi-centre clinical cohort of the manuscript - 4,712 retrospective, 768
-prospective and 1,084 independent external records over five sites in three
-regions - is a private de-identified clinical resource. It has no public landing
-page, no public licence and no distribution channel, and it is not contained in
-or reconstructable from anything in this repository. The generator in
-src/fm_morph/data/synthetic.py is a schema-compatible substitute whose latent
-structure is known in closed form; it is not the cohort and no cohort-level
-number is reported from it.
+The retrospective supporting cohort (4,712 records: 3,298 development, 706
+internal validation and 708 retrospective test) and the independent external
+cohort (1,084 records) are assembled exclusively from publicly available,
+openly accessible data with no access restrictions; no private or
+institution-held patient records and no prospective or silent-mode records
+were used. The source collections are TCGA-KIRC, CPTAC-CCRCC, ICGC RECA-EU,
+public GEO and ArrayExpress ccRCC series, cBioPortal RCC studies and the
+published supplementary transcriptomes of JAVELIN Renal 101, with accession
+numbers and contributed record counts listed in the manuscript Data
+Availability statement and Table 6. A schema-compatible synthetic generator
+(src/fm_morph/data/synthetic.py) is retained only as a smoke and verification
+testbed and supplies no reported cohort-level endpoint.
 
 The Clinical Proteomic Tumor Analysis Consortium clear-cell collection
 (CPTAC-CCRCC), landing page https://www.cancerimagingarchive.net/collection/cptac-ccrcc/,
